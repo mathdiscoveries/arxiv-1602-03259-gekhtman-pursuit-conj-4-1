@@ -4,7 +4,7 @@
   "target": "GekhtmanPursuit",
   "spec_module": "Challenge",
   "spec_sha256": "5bbdbd4146c9d28402a9b41d0bc0869edf501714c1fd86bac743f2a3542c4e5f",
-  "sources_sha256": "b09ee163112aba91d2c624b9aa797db6962297baaa938c9c25cc58dfe8171af8",
+  "sources_sha256": "882053f3a9beec0d2eb81f5deb75bcb72a4ec3741f247f36a7ed24577bd21e55",
   "claims": [
     {
       "claim_id": "C1",
@@ -402,5 +402,6 @@
     "note": "axiom_reports counts standalone #print axioms queries in GekhtmanPursuit/Verify.lean, covering 5 compared and 116 supporting declarations while excluding Sanity.lean theorems and unqueried internal helpers. The inventory alone supplies no axiom results."
   },
   "open_problems": [],
-  "external_hypotheses": []
+  "external_hypotheses": [],
+  "shipped_source_files": 8
 }

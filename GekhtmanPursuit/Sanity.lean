@@ -23,17 +23,20 @@ import Mathlib.Tactic.Ring
 /-!
 # Specification Sanity and Non-Vacuity Tests for `GekhtmanPursuit`
 
-Verifies hypothesis satisfiability, concrete positive evaluations, and negative/boundary
-tests directly against the public specification definitions of `GekhtmanPursuit`.
+Provides 3 hypothesis-satisfiability witnesses (for the 3 conditional compared theorems
+parameterized by `M : WarpedMetric` with `M.warp = gekhtmanWarp`), 2 existential
+conclusion-instantiation checks (for the 2 closed existential compared theorems),
+concrete positive evaluations, and negative/boundary tests directly against the public
+specification definitions of `GekhtmanPursuit`.
 -/
 
 @[expose] public section
 
 namespace GekhtmanPursuit.Sanity
 
-/-! ### Hypothesis-Satisfiability Witnesses -/
+/-! ### Hypothesis-Satisfiability and Conclusion-Instantiation Witnesses -/
 
-/-- Hypothesis-satisfiability witness for `gekhtman_metric_smooth_and_ge_one`. -/
+/-- Existential conclusion-instantiation check for the closed theorem `gekhtman_metric_smooth_and_ge_one`. -/
 theorem gekhtman_metric_smooth_and_ge_one_nonvacuous :
     ∃ (M : WarpedMetric) (_ : M.warp = gekhtmanWarp), True := by
   obtain ⟨M, hM, _, _, _⟩ := gekhtman_metric_smooth_and_ge_one
@@ -57,7 +60,7 @@ theorem cyclic_pursuit_infinite_winding_nonvacuous :
   obtain ⟨M, hM, _, _, _⟩ := gekhtman_metric_smooth_and_ge_one
   exact ⟨M, hM, trivial⟩
 
-/-- Hypothesis-satisfiability witness for `refutation_gekhtman_conjecture_4_1`. -/
+/-- Existential conclusion-instantiation check for the closed theorem `refutation_gekhtman_conjecture_4_1`. -/
 theorem refutation_gekhtman_conjecture_4_1_nonvacuous :
     ∃ (M : WarpedMetric) (N : ℕ) (_ : 3 ≤ N) (α : ℝ → T3Point)
       (_ : IsClosedGeodesic M α) (_ : IsT3Loop α), True := by

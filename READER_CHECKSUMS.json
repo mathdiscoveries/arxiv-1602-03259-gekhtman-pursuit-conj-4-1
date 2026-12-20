@@ -449,18 +449,135 @@
       ]
     },
     {
+      "path": "GekhtmanPursuit/Sanity.lean",
+      "source_sha256": "93a706d446f16fe31d1cbdbfa8beb19e5defcd1caaa2e002de729db3c31058ae",
+      "source_lines": 454,
+      "reader_sha256": "93a706d446f16fe31d1cbdbfa8beb19e5defcd1caaa2e002de729db3c31058ae",
+      "reader_lines": 454,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4afa5e42440d2051cdde5e70cce0ee73c3eef545bfa7b1bb64d63613cbb20785",
+      "dossier_code_sha256": "3fc9d6dd81193c5fa9869dca46967fcd1971664b3c11aedd9b4470a7a3fda571",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "mod_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "mod_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "mod_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "GekhtmanPursuit/fidelity.json",
       "source_sha256": "8b16cbd7a0e97ba8125de6546d40b92214840e7d96a81d3e63e226ed1426507e",
       "source_lines": 428,
-      "reader_sha256": "d9ab6de51eef24d8fa30faf754e22d9dbab86c8e20c50c45196c0c21a22db703",
-      "reader_lines": 406,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "c0611a59cc0b7088a3655039f31132e405c36d0282ce02c395cfe4f49b9c70a9",
+      "reader_lines": 407,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "GekhtmanPursuit/receipt.json",
-      "source_sha256": "428bd7e0326e6216042a24782586208faafd6196f0e487ca89fb709e7b757f0a",
-      "source_lines": 2695,
-      "reader_sha256": "90e6a13c066b0f42a76e0f143edb09a1d4247a11d404f80a6da7196f74d1731f",
+      "source_sha256": "2a601f594b1654f2e9e6a33084e8bea4c9d118f35fa2d2e6d2b53d8552f3ae10",
+      "source_lines": 2692,
+      "reader_sha256": "c6bbb5378cfce1c90256192f05bf1bbb881c2b8fe3bdd2016fb55b78aa936735",
       "reader_lines": 2422,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
