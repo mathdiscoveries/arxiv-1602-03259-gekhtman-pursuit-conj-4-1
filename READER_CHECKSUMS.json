@@ -3,18 +3,464 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
   "files": [
     {
+      "path": "GekhtmanPursuit/Dynamics.lean",
+      "source_sha256": "5ad2b442bc82c6ae1425d0eabbb89f3e8a09d3388628404e25c3d15aeb176be2",
+      "source_lines": 1602,
+      "reader_sha256": "5ad2b442bc82c6ae1425d0eabbb89f3e8a09d3388628404e25c3d15aeb176be2",
+      "reader_lines": 1602,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "990b8e1fbfd7e9aa99fe37d7c49c1a207b23889ed2a5bf103ad8036a1538017a",
+      "dossier_code_sha256": "6e3f383394173eb5c76a0ca6c64283dc680f6bad5ea9561511febd36d9f031e9",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "mod_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "mod_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "mod_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          764,
+          false,
+          "decl_doc"
+        ],
+        [
+          778,
+          false,
+          "mod_doc"
+        ],
+        [
+          778,
+          false,
+          "decl_doc"
+        ],
+        [
+          780,
+          false,
+          "decl_doc"
+        ],
+        [
+          862,
+          false,
+          "decl_doc"
+        ],
+        [
+          919,
+          false,
+          "decl_doc"
+        ],
+        [
+          978,
+          false,
+          "decl_doc"
+        ],
+        [
+          1001,
+          false,
+          "mod_doc"
+        ],
+        [
+          1002,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GekhtmanPursuit/GeodesicBVP.lean",
+      "source_sha256": "aeff27df8c48a7503d7888dc716fe8b39ca6d2190e6a326fd5046f5f09a6cfae",
+      "source_lines": 3176,
+      "reader_sha256": "aeff27df8c48a7503d7888dc716fe8b39ca6d2190e6a326fd5046f5f09a6cfae",
+      "reader_lines": 3176,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a2bf4769d579b3d6c9f8049ce721773b8f0f89e1c98879b20ae50ea16aac60d5",
+      "dossier_code_sha256": "15559d5081c1484550bdd2164a553103baa483fccc033d68211eea023de4d559",
+      "dossier_doc_slots": [
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          535,
+          false,
+          "mod_doc"
+        ],
+        [
+          535,
+          false,
+          "decl_doc"
+        ],
+        [
+          542,
+          false,
+          "decl_doc"
+        ],
+        [
+          610,
+          false,
+          "decl_doc"
+        ],
+        [
+          625,
+          false,
+          "decl_doc"
+        ],
+        [
+          632,
+          false,
+          "decl_doc"
+        ],
+        [
+          706,
+          false,
+          "decl_doc"
+        ],
+        [
+          776,
+          false,
+          "decl_doc"
+        ],
+        [
+          799,
+          false,
+          "decl_doc"
+        ],
+        [
+          866,
+          false,
+          "decl_doc"
+        ],
+        [
+          1369,
+          false,
+          "decl_doc"
+        ],
+        [
+          1921,
+          false,
+          "mod_doc"
+        ],
+        [
+          1936,
+          false,
+          "decl_doc"
+        ],
+        [
+          1984,
+          false,
+          "decl_doc"
+        ],
+        [
+          1999,
+          false,
+          "decl_doc"
+        ],
+        [
+          2470,
+          false,
+          "mod_doc"
+        ],
+        [
+          2470,
+          false,
+          "decl_doc"
+        ],
+        [
+          2474,
+          false,
+          "decl_doc"
+        ],
+        [
+          2507,
+          false,
+          "decl_doc"
+        ],
+        [
+          2522,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GekhtmanPursuit/InjRadius.lean",
+      "source_sha256": "5bc88593b2359710e73b0828a90be9781773ed8ac7265dc56ad22b29789ab187",
+      "source_lines": 1822,
+      "reader_sha256": "5bc88593b2359710e73b0828a90be9781773ed8ac7265dc56ad22b29789ab187",
+      "reader_lines": 1822,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5a75b06722383b36cd732ae6eb7631e939e1922c5aca822f7454757f642b3377",
+      "dossier_code_sha256": "e6bd15da4cc681ea64eeb40d50d7360bcc175314d33a6f30482d882577309f34",
+      "dossier_doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "mod_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          495,
+          false,
+          "decl_doc"
+        ],
+        [
+          577,
+          false,
+          "decl_doc"
+        ],
+        [
+          677,
+          false,
+          "decl_doc"
+        ],
+        [
+          1196,
+          false,
+          "decl_doc"
+        ],
+        [
+          1640,
+          false,
+          "mod_doc"
+        ],
+        [
+          1640,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "GekhtmanPursuit/fidelity.json",
-      "source_sha256": "306c8bda77f105d9007c337e7247992c6fc7e5d0dd53f0f09ede8e011f0beb56",
-      "source_lines": 416,
-      "reader_sha256": "8c0153e96cb3159da754aac068a1fe5b2de972c43f15a24e9577bee6852e9364",
-      "reader_lines": 403,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "source_sha256": "8b16cbd7a0e97ba8125de6546d40b92214840e7d96a81d3e63e226ed1426507e",
+      "source_lines": 428,
+      "reader_sha256": "d9ab6de51eef24d8fa30faf754e22d9dbab86c8e20c50c45196c0c21a22db703",
+      "reader_lines": 406,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "GekhtmanPursuit/receipt.json",
-      "source_sha256": "73ca0f80a87dd3b29774462c1a709d8242865c9f16814503630cc7ed2b07bcd9",
-      "source_lines": 2690,
-      "reader_sha256": "c12a170fba7453e4dab52543252c213a36c7669f024a046ff7f80caf4054b41c",
+      "source_sha256": "428bd7e0326e6216042a24782586208faafd6196f0e487ca89fb709e7b757f0a",
+      "source_lines": 2695,
+      "reader_sha256": "90e6a13c066b0f42a76e0f143edb09a1d4247a11d404f80a6da7196f74d1731f",
       "reader_lines": 2422,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },

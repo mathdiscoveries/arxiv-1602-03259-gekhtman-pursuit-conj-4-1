@@ -25,9 +25,10 @@ import Mathlib.Topology.Sequences
 Constructs the global symmetric `N`-agent cyclic geodesic pursuit flow on `(T³, M)`
 (`M.warp = gekhtmanWarp`), proves positive invariance of the phase strip
 `5π/4 ≤ y(t) - 1 / x(t) ≤ 17π/12` with `0 < x(t) < ε₀`, deduces `y(t) → +∞` and
-`x(t) → 0⁺` (Theorem 4: `cyclic_pursuit_infinite_winding`), proves uniform subsequential
-convergence of the constant-speed concatenated pursuit loops `β^t` to every fiber closed
-geodesic `s ↦ (0, y*, z* + 2π s)`, and proves failure of convergence modulo rotations of
+`x(t) → 0⁺` (Theorem 4: `cyclic_pursuit_infinite_winding`), proves that for every base level `y*`
+there exist times `t_k → +∞` and a fiber phase `z*` along which the constant-speed concatenated
+pursuit loops `β^t` converge uniformly on `[0, 1]` to the fiber closed geodesic
+`s ↦ (0, y*, z* + 2π s)`, and proves failure of convergence modulo rotations of
 the parameter circle to any loop `α` on `T³` (Theorem 5:
 `refutation_gekhtman_conjecture_4_1`).
 -/

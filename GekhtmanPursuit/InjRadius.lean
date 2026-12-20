@@ -1274,9 +1274,9 @@ lemma curveEnergy_ge_geoCurveGen {M : WarpedMetric} (B : MetricBounds M)
   linarith only [hfiber_CS, hfiber_γ, hinv_conv, hibp, hg_diff_bound, hpoinc_mul, hbase_diff, hEη_split, hEγ_split]
 
 set_option maxHeartbeats 800000 in
-/-- Global length minimization and strict uniqueness of `geoCurveGen` among all `C¹` curves
-on `(T³, M)` from `(b₀, z₀)` to `(b₁, z₀ + Δz)` whenever a `(0, 0, 0)`-class `C¹` curve
-of length `< r ≤ π` exists. -/
+/-- Global length minimization of `geoCurveGen` among all `C¹` curves and strict uniqueness among
+constant-speed minimizers on `[0, 1]` on `(T³, M)` from `(b₀, z₀)` to `(b₁, z₀ + Δz)` whenever a
+`(0, 0, 0)`-class `C¹` curve of length `< r ≤ π` exists. -/
 lemma geoCurveGen_isUniqueShortestGeodesic {M : WarpedMetric} (B : MetricBounds M)
     {r : ℝ} (hr_pi : r ≤ Real.pi)
     (b₀ b₁ : BasePoint) (z₀ : ℝ) {Δz : ℝ}

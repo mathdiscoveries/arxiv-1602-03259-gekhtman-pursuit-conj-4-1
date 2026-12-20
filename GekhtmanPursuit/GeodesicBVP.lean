@@ -31,10 +31,10 @@ to `(b, z + h)` for all sufficiently small `h = 2π / N` (`M.warp ≥ 1`):
 - Explicit Dirichlet Green's operator `greenOp` on `[0, 1]` with `‖greenOp f‖_∞ ≤ (1/8) ‖f‖_∞`.
 - Global `(1/2)`-contraction `bvpOp` on `C([0, 1], ℝ²)` yielding unique fixed point `u_b`,
   `C²` constant-speed geodesic `geoCurve`, and globally Lipschitz unit pursuit velocity `pursuitVel`.
-- Global length minimization and strict uniqueness across all `C¹` curves in all homotopy classes
-  via fiber Cauchy–Schwarz, pointwise Lipschitz Taylor expansion, integration by parts,
-  Poincaré's inequality, and `ε`-arclength reparametrization (proving Theorem 2:
-  `unique_shortest_fiber_geodesic`).
+- Global length minimization across all `C¹` curves in all homotopy classes and strict uniqueness
+  among constant-speed minimizers on `[0, 1]` via fiber Cauchy–Schwarz, pointwise Lipschitz Taylor
+  expansion, integration by parts, Poincaré's inequality, and `ε`-arclength reparametrization
+  (proving Theorem 2: `unique_shortest_fiber_geodesic`).
 - Uniform velocity asymptotic `V(b) = -(h / 2) ∇a(b) + o(exp(-1/x))` as `x ↓ 0` directly from
   `‖u_b‖_∞ ≤ 2 ‖T_b 0‖_∞` (proving Theorem 3: `pursuit_velocity_asymptotic`).
 -/
@@ -1492,8 +1492,8 @@ lemma curveEnergy_ge_geoCurve {M : WarpedMetric} (B : MetricBounds M) {h : ℝ}
           mul_le_mul_of_nonneg_right hJ2_conv hEv_nn
   linarith only [hfiber_CS, hfiber_γ, hinv_conv, hibp, hg_diff_bound, hpoinc_mul, hbase_diff, hEη_split, hEγ_split]
 
-/-- Global length minimization and strict uniqueness of `geoCurve` among all `C¹` curves
-on `(T³, M)` from `(b, z)` to `(b, z + h)`! -/
+/-- Global length minimization of `geoCurve` among all `C¹` curves and strict uniqueness among
+constant-speed minimizers on `[0, 1]` on `(T³, M)` from `(b, z)` to `(b, z + h)`. -/
 lemma geoCurve_isUniqueShortestGeodesic {M : WarpedMetric} (B : MetricBounds M) {h : ℝ}
     (hh_pos : 0 < h) (hsmall : h ^ 2 * B.Kbvp ≤ 1 / 2)
     (hconv : h ^ 2 * B.Amax ^ 4 * (12 * B.M1 ^ 2 + 4 * B.M2) ≤ 1)
