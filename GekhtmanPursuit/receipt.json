@@ -1,0 +1,2422 @@
+{
+  "status": "PASS",
+  "verify_file": "GekhtmanPursuit/Verify.lean",
+  "print_axioms_statements": 121,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 65,
+      "kind": "junk_value_api",
+      "declaration": "GekhtmanPursuit.IsC1Curve",
+      "api": "deriv",
+      "snippet": "(∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt γ (deriv γ s) s) ∧",
+      "details": [
+        "deriv"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 111,
+      "kind": "junk_value_api",
+      "declaration": "GekhtmanPursuit.IsClosedGeodesic",
+      "api": "deriv",
+      "snippet": "(∀ s : ℝ, deriv (fun t => (deriv α t).1) s =",
+      "details": [
+        "deriv"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 74,
+      "kind": "junk_value_api",
+      "declaration": "GekhtmanPursuit.IsConstSpeed",
+      "api": "deriv",
+      "snippet": "∀ s ∈ Set.Icc (0 : ℝ) 1, gNorm M (γ s) (deriv γ s) = L",
+      "details": [
+        "deriv"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 135,
+      "kind": "division_operator",
+      "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+      "snippet": "((1 / curveLength M (seg i t)) • deriv (seg i t) 0) (Set.Ici (0 : ℝ)) t) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 135,
+      "kind": "junk_value_api",
+      "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+      "api": "deriv",
+      "snippet": "((1 / curveLength M (seg i t)) • deriv (seg i t) 0) (Set.Ici (0 : ℝ)) t) ∧",
+      "details": [
+        "deriv"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 177,
+      "kind": "junk_value_api",
+      "declaration": "GekhtmanPursuit.baseGrad",
+      "api": "deriv",
+      "snippet": "(deriv (fun x => a (x, b.2)) b.1, deriv (fun y => a (b.1, y)) b.2)",
+      "details": [
+        "deriv"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 70,
+      "kind": "junk_value_api",
+      "declaration": "GekhtmanPursuit.curveLength",
+      "api": "deriv",
+      "snippet": "∫ s in (0 : ℝ)..1, gNorm M (γ s) (deriv γ s)",
+      "details": [
+        "deriv",
+        "intervalIntegral"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 229,
+      "kind": "division_operator",
+      "declaration": "GekhtmanPursuit.cyclic_pursuit_infinite_winding",
+      "snippet": "fun i t => (x t, y t, z t + (i.1 : ℝ) * (2 * Real.pi / (N : ℝ)))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 61,
+      "kind": "junk_value_api",
+      "declaration": "GekhtmanPursuit.gNorm",
+      "api": "Real.sqrt",
+      "snippet": "Real.sqrt (gNormSq M p v)",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 173,
+      "kind": "division_operator",
+      "declaration": "GekhtmanPursuit.gekhtmanWarp",
+      "snippet": "(1 + (4 / 5 : ℝ) * Real.sin (b.2 - (wrapPi b.1)⁻¹))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 187,
+      "kind": "division_operator",
+      "declaration": "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one",
+      "snippet": "(∀ x y : ℝ, 0 < x → x < 1 / 2 →",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 143,
+      "kind": "nat_truncating_sub",
+      "declaration": "GekhtmanPursuit.pursuitLoop",
+      "snippet": "let u : ℝ := s - (Int.floor s : ℝ)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 209,
+      "kind": "division_operator",
+      "declaration": "GekhtmanPursuit.pursuit_velocity_asymptotic",
+      "snippet": "let h : ℝ := 2 * Real.pi / (N : ℝ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 216,
+      "kind": "junk_value_api",
+      "declaration": "GekhtmanPursuit.pursuit_velocity_asymptotic",
+      "api": "deriv",
+      "snippet": "|(deriv γ 0).1 / L + (h / 2) * g.1| ≤ δ * Real.exp (-1 / x) ∧",
+      "details": [
+        "deriv"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 93,
+      "kind": "junk_value_api",
+      "declaration": "GekhtmanPursuit.t3Dist",
+      "api": "sInf",
+      "snippet": "sInf {L : ℝ | ∃ (γ : ℝ → T3Point) (k : ℤ × ℤ × ℤ),",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 197,
+      "kind": "division_operator",
+      "declaration": "GekhtmanPursuit.unique_shortest_fiber_geodesic",
+      "snippet": "let h : ℝ := 2 * Real.pi / (N : ℝ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 166,
+      "kind": "division_operator",
+      "declaration": "GekhtmanPursuit.wrapPi",
+      "snippet": "x - 2 * Real.pi * (round (x / (2 * Real.pi)) : ℝ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 5,
+    "exact_lean_claims": 5,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 5,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "GekhtmanPursuit",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "GekhtmanPursuit/Sanity.lean",
+  "source_files": 8,
+  "sources_sha256": "9ccc17d6789dd9c50ba56ae9617b62cbdceaeceac73002e44f1720fb049c6f36",
+  "per_file_sha256": {
+    "GekhtmanPursuit.lean": "276641560b8efa34e90cc115238b7f8e933ab1a5bff8fcdf5fb25475fe9acdd0",
+    "GekhtmanPursuit/Defs.lean": "85fde354d289d338be2c6aefcaa47bbb116599357e758931d7612fc5cd8ba53a",
+    "GekhtmanPursuit/Dynamics.lean": "990b8e1fbfd7e9aa99fe37d7c49c1a207b23889ed2a5bf103ad8036a1538017a",
+    "GekhtmanPursuit/GeodesicBVP.lean": "a2bf4769d579b3d6c9f8049ce721773b8f0f89e1c98879b20ae50ea16aac60d5",
+    "GekhtmanPursuit/InjRadius.lean": "5a75b06722383b36cd732ae6eb7631e939e1922c5aca822f7454757f642b3377",
+    "GekhtmanPursuit/Metric.lean": "d030d6208b9f66747c4b99ebc9d9fcf9375137188cc454c6ea1645badde5a840",
+    "GekhtmanPursuit/Sanity.lean": "4afa5e42440d2051cdde5e70cce0ee73c3eef545bfa7b1bb64d63613cbb20785",
+    "GekhtmanPursuit/Verify.lean": "f5fba02dbfc86e0357ced6892a3b99cad85433190c0c7b85e4c576d63452f97d"
+  },
+  "inputs_sha256": {
+    "GekhtmanPursuit/Verify.lean": "f5fba02dbfc86e0357ced6892a3b99cad85433190c0c7b85e4c576d63452f97d",
+    "GekhtmanPursuit.lean": "276641560b8efa34e90cc115238b7f8e933ab1a5bff8fcdf5fb25475fe9acdd0",
+    "GekhtmanPursuit/Defs.lean": "85fde354d289d338be2c6aefcaa47bbb116599357e758931d7612fc5cd8ba53a",
+    "GekhtmanPursuit/Dynamics.lean": "990b8e1fbfd7e9aa99fe37d7c49c1a207b23889ed2a5bf103ad8036a1538017a",
+    "GekhtmanPursuit/GeodesicBVP.lean": "a2bf4769d579b3d6c9f8049ce721773b8f0f89e1c98879b20ae50ea16aac60d5",
+    "GekhtmanPursuit/InjRadius.lean": "5a75b06722383b36cd732ae6eb7631e939e1922c5aca822f7454757f642b3377",
+    "GekhtmanPursuit/Metric.lean": "d030d6208b9f66747c4b99ebc9d9fcf9375137188cc454c6ea1645badde5a840",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "b384a30dec9d44cc08b29e5ba203dce3136059b2bc8594bc8bb2983b4d8dcb7a"
+  },
+  "per_file_code_signatures": {
+    "GekhtmanPursuit.lean": {
+      "code_sha256": "4be96041865fc11d4685d01ad47e0ce9b619029e80688d1b5e41fdf11b10c5bc",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GekhtmanPursuit/Defs.lean": {
+      "code_sha256": "5dfa128426ea272dab1dce7382c32d13908e8e764aee38af3701bc155d7bab99",
+      "code_lines": 94,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GekhtmanPursuit/Dynamics.lean": {
+      "code_sha256": "6e3f383394173eb5c76a0ca6c64283dc680f6bad5ea9561511febd36d9f031e9",
+      "code_lines": 1465,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "mod_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "mod_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "mod_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          764,
+          false,
+          "decl_doc"
+        ],
+        [
+          778,
+          false,
+          "mod_doc"
+        ],
+        [
+          778,
+          false,
+          "decl_doc"
+        ],
+        [
+          780,
+          false,
+          "decl_doc"
+        ],
+        [
+          862,
+          false,
+          "decl_doc"
+        ],
+        [
+          919,
+          false,
+          "decl_doc"
+        ],
+        [
+          978,
+          false,
+          "decl_doc"
+        ],
+        [
+          1001,
+          false,
+          "mod_doc"
+        ],
+        [
+          1002,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GekhtmanPursuit/GeodesicBVP.lean": {
+      "code_sha256": "15559d5081c1484550bdd2164a553103baa483fccc033d68211eea023de4d559",
+      "code_lines": 2987,
+      "doc_slots": [
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          535,
+          false,
+          "mod_doc"
+        ],
+        [
+          535,
+          false,
+          "decl_doc"
+        ],
+        [
+          542,
+          false,
+          "decl_doc"
+        ],
+        [
+          610,
+          false,
+          "decl_doc"
+        ],
+        [
+          625,
+          false,
+          "decl_doc"
+        ],
+        [
+          632,
+          false,
+          "decl_doc"
+        ],
+        [
+          706,
+          false,
+          "decl_doc"
+        ],
+        [
+          776,
+          false,
+          "decl_doc"
+        ],
+        [
+          799,
+          false,
+          "decl_doc"
+        ],
+        [
+          866,
+          false,
+          "decl_doc"
+        ],
+        [
+          1369,
+          false,
+          "decl_doc"
+        ],
+        [
+          1921,
+          false,
+          "mod_doc"
+        ],
+        [
+          1936,
+          false,
+          "decl_doc"
+        ],
+        [
+          1984,
+          false,
+          "decl_doc"
+        ],
+        [
+          1999,
+          false,
+          "decl_doc"
+        ],
+        [
+          2470,
+          false,
+          "mod_doc"
+        ],
+        [
+          2470,
+          false,
+          "decl_doc"
+        ],
+        [
+          2474,
+          false,
+          "decl_doc"
+        ],
+        [
+          2507,
+          false,
+          "decl_doc"
+        ],
+        [
+          2522,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GekhtmanPursuit/InjRadius.lean": {
+      "code_sha256": "e6bd15da4cc681ea64eeb40d50d7360bcc175314d33a6f30482d882577309f34",
+      "code_lines": 1727,
+      "doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "mod_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          495,
+          false,
+          "decl_doc"
+        ],
+        [
+          577,
+          false,
+          "decl_doc"
+        ],
+        [
+          677,
+          false,
+          "decl_doc"
+        ],
+        [
+          1196,
+          false,
+          "decl_doc"
+        ],
+        [
+          1640,
+          false,
+          "mod_doc"
+        ],
+        [
+          1640,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GekhtmanPursuit/Metric.lean": {
+      "code_sha256": "66026b96713ce417c4c4ca1a1ac129eb3dd8b90021cde432ad87c753e6a70230",
+      "code_lines": 944,
+      "doc_slots": [
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "mod_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "mod_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "mod_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          469,
+          false,
+          "decl_doc"
+        ],
+        [
+          757,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GekhtmanPursuit/Sanity.lean": {
+      "code_sha256": "3fc9d6dd81193c5fa9869dca46967fcd1971664b3c11aedd9b4470a7a3fda571",
+      "code_lines": 365,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "mod_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "mod_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "mod_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GekhtmanPursuit/Verify.lean": {
+      "code_sha256": "345e3f4e270a6b61a23a00e578318fcc931d87f96f5da4c991735af4558d51a8",
+      "code_lines": 123,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "b384a30dec9d44cc08b29e5ba203dce3136059b2bc8594bc8bb2983b4d8dcb7a",
+    "lakefile.toml": "43e1fdffebba4c320ea6399f87b5abf8e50c74936829e71249ba7c4e1a9e208a"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "GekhtmanPursuit.Sanity.sanity_fiber_geodesic_isT3Loop",
+      "GekhtmanPursuit.Sanity.sanity_chiCutoff_values",
+      "GekhtmanPursuit.Sanity.sanity_gekhtmanWarp_concrete_value",
+      "GekhtmanPursuit.Sanity.sanity_neg_warpedMetric_nonpos",
+      "GekhtmanPursuit.Sanity.sanity_neg_curveLength_const",
+      "GekhtmanPursuit.Sanity.sanity_pos_baseGrad_const",
+      "GekhtmanPursuit.Sanity.pursuit_velocity_asymptotic_nonvacuous",
+      "GekhtmanPursuit.Sanity.sanity_neg_baseGrad_const",
+      "GekhtmanPursuit.Sanity.sanity_pos_curveLength_const",
+      "GekhtmanPursuit.Sanity.sanity_gekhtmanWarp_at_zero",
+      "GekhtmanPursuit.Sanity.sanity_antipodal_y_dist_not_lt_pi",
+      "GekhtmanPursuit.Sanity.unique_shortest_fiber_geodesic_nonvacuous",
+      "GekhtmanPursuit.Sanity.sanity_t3Dist_self",
+      "GekhtmanPursuit.Sanity.sanity_neg_gNormSq_flat",
+      "GekhtmanPursuit.Sanity.sanity_gekhtmanWarp_not_const_one",
+      "GekhtmanPursuit.Sanity.sanity_wrong_endpoint_not_shortest",
+      "GekhtmanPursuit.Sanity.sanity_pos_hasInjRadius_gekhtman",
+      "GekhtmanPursuit.Sanity.sanity_pos_isC1Curve_const",
+      "GekhtmanPursuit.Sanity.sanity_neg_isCyclicPursuit_const",
+      "GekhtmanPursuit.Sanity.sanity_pos_isConstSpeed_const",
+      "GekhtmanPursuit.Sanity.sanity_neg_isClosedGeodesic_const",
+      "GekhtmanPursuit.Sanity.sanity_neg_chiCutoff_zero",
+      "GekhtmanPursuit.Sanity.refutation_gekhtman_conjecture_4_1_nonvacuous",
+      "GekhtmanPursuit.Sanity.sanity_neg_isUniqueShortestGeodesic_wrong",
+      "GekhtmanPursuit.Sanity.sanity_neg_wrapPi_zero",
+      "GekhtmanPursuit.Sanity.sanity_pos_isClosedGeodesic_fiber",
+      "GekhtmanPursuit.Sanity.sanity_pos_convergesModRot_flat",
+      "GekhtmanPursuit.Sanity.sanity_neg_gNorm_flat",
+      "GekhtmanPursuit.Sanity.sanity_pos_isUniqueShortestGeodesic",
+      "GekhtmanPursuit.Sanity.sanity_pos_gNormSq_flat",
+      "GekhtmanPursuit.Sanity.cyclic_pursuit_infinite_winding_nonvacuous",
+      "GekhtmanPursuit.Sanity.sanity_pos_gNorm_flat",
+      "GekhtmanPursuit.Sanity.sanity_linear_not_isT3Loop",
+      "GekhtmanPursuit.Sanity.sanity_pos_t3Shift_zero",
+      "GekhtmanPursuit.Sanity.sanity_neg_convergesModRot_antipodal",
+      "GekhtmanPursuit.Sanity.sanity_neg_isConstSpeed_const",
+      "GekhtmanPursuit.Sanity.gekhtman_metric_smooth_and_ge_one_nonvacuous",
+      "GekhtmanPursuit.Sanity.sanity_neg_isC1Curve_step",
+      "GekhtmanPursuit.Sanity.sanity_pos_pursuitLoop_const",
+      "GekhtmanPursuit.Sanity.sanity_neg_pursuitLoop_const",
+      "GekhtmanPursuit.Sanity.sanity_pos_isShortestGeodesic_const",
+      "GekhtmanPursuit.Sanity.sanity_neg_t3Shift_unit",
+      "GekhtmanPursuit.Sanity.sanity_refutation_excludes_all_closed_geodesics",
+      "GekhtmanPursuit.Sanity.sanity_neg_hasInjRadius_flat_gt_pi"
+    ],
+    "nonvacuous_witnesses": 4,
+    "positive_tests": 20,
+    "negative_tests": 19,
+    "errors": []
+  },
+  "declarations_verified": 121,
+  "axioms_stdout_sha256": "f5e1050b54edda6ff78ed34e56c6f0705643a7d1c66deb1290ec867d7e75c07d",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "GekhtmanPursuit.chiCutoff_nonneg": "∀ (t : Real), Real.instLE.le 0 (GekhtmanPursuit.chiCutoff t)",
+      "GekhtmanPursuit.chiCutoff_le_one": "∀ (t : Real), Real.instLE.le (GekhtmanPursuit.chiCutoff t) 1",
+      "GekhtmanPursuit.chiCutoff_eq_one": "∀ {t : Real}, Real.instLE.le (abs t) (1 / 2) → Eq (GekhtmanPursuit.chiCutoff t) 1",
+      "GekhtmanPursuit.chiCutoff_eq_zero": "∀ {t : Real}, Real.instLE.le (3 / 4) (abs t) → Eq (GekhtmanPursuit.chiCutoff t) 0",
+      "GekhtmanPursuit.chiCutoff_contDiff": "∀ {n : ENat}, ContDiff Real (WithTop.some n) GekhtmanPursuit.chiCutoff",
+      "GekhtmanPursuit.expSinGlue_zero_of_nonpos": "∀ (P Q : Polynomial Real) {t : Real}, Real.instLE.le t 0 → Eq (GekhtmanPursuit.expSinGlue P Q t) 0",
+      "GekhtmanPursuit.tendsto_expSinGlue_zero": "∀ (P Q : Polynomial Real), Filter.Tendsto (GekhtmanPursuit.expSinGlue P Q) (nhds 0) (nhds 0)",
+      "GekhtmanPursuit.hasDerivAt_expSinGlue": "∀ (P Q : Polynomial Real) (t : Real),   HasDerivAt (GekhtmanPursuit.expSinGlue P Q)     (GekhtmanPursuit.expSinGlue       (instHMul.hMul (instHPow.hPow Polynomial.X 2)         (instHSub.hSub (instHSub.hSub P (LinearMap.instFunLike.coe Polynomial.derivative P)) Q))       (instHMul.hMul (instHPow.hPow Polynomial.X 2)         (instHAdd.hAdd (instHSub.hSub Q (LinearMap.instFunLike.coe Polynomial.derivative Q)) P))       t)     t",
+      "GekhtmanPursuit.differentiable_expSinGlue": "∀ (P Q : Polynomial Real), Differentiable Real (GekhtmanPursuit.expSinGlue P Q)",
+      "GekhtmanPursuit.contDiff_expSinGlue": "∀ {n : ENat} (P Q : Polynomial Real), ContDiff Real (WithTop.some n) (GekhtmanPursuit.expSinGlue P Q)",
+      "GekhtmanPursuit.aLocal_eq_separated": "∀ (b : GekhtmanPursuit.BasePoint),   Eq (GekhtmanPursuit.aLocal b)     (instHMul.hMul (GekhtmanPursuit.chiCutoff b.fst)       (instHSub.hSub         (instHAdd.hAdd (expNegInvGlue b.fst)           (instHMul.hMul (instHMul.hMul (4 / 5) (Real.sin b.snd)) (GekhtmanPursuit.expSinGlue 1 0 b.fst)))         (instHMul.hMul (instHMul.hMul (4 / 5) (Real.cos b.snd)) (GekhtmanPursuit.expSinGlue 0 1 b.fst))))",
+      "GekhtmanPursuit.contDiff_aLocal": "∀ {n : ENat}, ContDiff Real (WithTop.some n) GekhtmanPursuit.aLocal",
+      "GekhtmanPursuit.aLocal_nonneg": "∀ (b : GekhtmanPursuit.BasePoint), Real.instLE.le 0 (GekhtmanPursuit.aLocal b)",
+      "GekhtmanPursuit.aLocal_le_one": "∀ (b : GekhtmanPursuit.BasePoint), Real.instLE.le (GekhtmanPursuit.aLocal b) 1",
+      "GekhtmanPursuit.aLocal_zero_of_ge": "∀ {b : GekhtmanPursuit.BasePoint}, Real.instLE.le (3 / 4) (abs b.fst) → Eq (GekhtmanPursuit.aLocal b) 0",
+      "GekhtmanPursuit.aLocal_zero_of_nonpos": "∀ {b : GekhtmanPursuit.BasePoint}, Real.instLE.le b.fst 0 → Eq (GekhtmanPursuit.aLocal b) 0",
+      "GekhtmanPursuit.wrapPi_add_int_mul_two_pi": "∀ (x : Real) (k : Int),   Eq (GekhtmanPursuit.wrapPi (instHAdd.hAdd x (instHMul.hMul (instHMul.hMul 2 Real.pi) k.cast)))     (GekhtmanPursuit.wrapPi x)",
+      "GekhtmanPursuit.wrapPi_add_two_pi": "∀ (x : Real), Eq (GekhtmanPursuit.wrapPi (instHAdd.hAdd x (instHMul.hMul 2 Real.pi))) (GekhtmanPursuit.wrapPi x)",
+      "GekhtmanPursuit.abs_wrapPi_le_pi": "∀ (x : Real), Real.instLE.le (abs (GekhtmanPursuit.wrapPi x)) Real.pi",
+      "GekhtmanPursuit.wrapPi_eq_sub_of_abs_lt_pi": "∀ {x : Real} {k : Int},   Real.instLT.lt (abs (instHSub.hSub x (instHMul.hMul (instHMul.hMul 2 Real.pi) k.cast))) Real.pi →     Eq (GekhtmanPursuit.wrapPi x) (instHSub.hSub x (instHMul.hMul (instHMul.hMul 2 Real.pi) k.cast))",
+      "GekhtmanPursuit.wrapPi_eq_self": "∀ {x : Real}, Real.instLT.lt (abs x) Real.pi → Eq (GekhtmanPursuit.wrapPi x) x",
+      "GekhtmanPursuit.gekhtmanWarp_eq_one_add_aLocal": "∀ (b : GekhtmanPursuit.BasePoint),   Eq (GekhtmanPursuit.gekhtmanWarp b)     (instHAdd.hAdd 1 (GekhtmanPursuit.aLocal { fst := GekhtmanPursuit.wrapPi b.fst, snd := b.snd }))",
+      "GekhtmanPursuit.gekhtmanWarp_periodic_x": "∀ (x y : Real),   Eq (GekhtmanPursuit.gekhtmanWarp { fst := instHAdd.hAdd x (instHMul.hMul 2 Real.pi), snd := y })     (GekhtmanPursuit.gekhtmanWarp { fst := x, snd := y })",
+      "GekhtmanPursuit.gekhtmanWarp_periodic_y": "∀ (x y : Real),   Eq (GekhtmanPursuit.gekhtmanWarp { fst := x, snd := instHAdd.hAdd y (instHMul.hMul 2 Real.pi) })     (GekhtmanPursuit.gekhtmanWarp { fst := x, snd := y })",
+      "GekhtmanPursuit.gekhtmanWarp_ge_one": "∀ (b : GekhtmanPursuit.BasePoint), Real.instLE.le 1 (GekhtmanPursuit.gekhtmanWarp b)",
+      "GekhtmanPursuit.gekhtmanWarp_le_two": "∀ (b : GekhtmanPursuit.BasePoint), Real.instLE.le (GekhtmanPursuit.gekhtmanWarp b) 2",
+      "GekhtmanPursuit.gekhtmanWarp_eq_on_small": "∀ {x y : Real},   Real.instLT.lt 0 x →     Real.instLT.lt x (1 / 2) →       Eq (GekhtmanPursuit.gekhtmanWarp { fst := x, snd := y })         (instHAdd.hAdd 1           (instHMul.hMul (Real.exp (instHDiv.hDiv (-1) x))             (instHAdd.hAdd 1 (instHMul.hMul (4 / 5) (Real.sin (instHSub.hSub y (instHDiv.hDiv 1 x)))))))",
+      "GekhtmanPursuit.gekhtmanWarp_contDiff": "∀ {n : ENat}, ContDiff Real (WithTop.some n) GekhtmanPursuit.gekhtmanWarp",
+      "GekhtmanPursuit.gekhtmanWarp_zero_x": "∀ (y : Real), Eq (GekhtmanPursuit.gekhtmanWarp { fst := 0, snd := y }) 1",
+      "GekhtmanPursuit.deriv_gekhtmanWarp_x_at_zero": "∀ (y : Real), Eq (deriv (fun x => GekhtmanPursuit.gekhtmanWarp { fst := x, snd := y }) 0) 0",
+      "GekhtmanPursuit.deriv_gekhtmanWarp_y_at_zero": "∀ (y : Real), Eq (deriv (fun y' => GekhtmanPursuit.gekhtmanWarp { fst := 0, snd := y' }) y) 0",
+      "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one": "Exists fun M =>   And (Eq M.warp GekhtmanPursuit.gekhtmanWarp)     (And (∀ (b : GekhtmanPursuit.BasePoint), And (Real.instLE.le 1 (M.warp b)) (Real.instLE.le (M.warp b) 2))       (And         (∀ (x y : Real),           Real.instLT.lt 0 x →             Real.instLT.lt x (1 / 2) →               Eq (M.warp { fst := x, snd := y })                 (instHAdd.hAdd 1                   (instHMul.hMul (Real.exp (instHDiv.hDiv (-1) x))                     (instHAdd.hAdd 1 (instHMul.hMul (4 / 5) (Real.sin (instHSub.hSub y (instHDiv.hDiv 1 x))))))))         (∀ (y₀ z₀ : Real),           GekhtmanPursuit.IsClosedGeodesic M fun s =>             { fst := 0, snd := { fst := y₀, snd := instHAdd.hAdd z₀ (instHMul.hMul (instHMul.hMul 2 Real.pi) s) } })))",
+      "GekhtmanPursuit.hasDerivAt_gekhtmanWarp_x_small": "∀ {x y : Real},   Real.instLT.lt 0 x →     Real.instLT.lt x (1 / 2) →       HasDerivAt (fun x' => GekhtmanPursuit.gekhtmanWarp { fst := x', snd := y })         (instHDiv.hDiv           (instHMul.hMul (Real.exp (instHDiv.hDiv (-1) x))             (instHAdd.hAdd 1               (instHMul.hMul (4 / 5)                 (instHAdd.hAdd (Real.sin (instHSub.hSub y (instHDiv.hDiv 1 x)))                   (Real.cos (instHSub.hSub y (instHDiv.hDiv 1 x)))))))           (instHPow.hPow x 2))         x",
+      "GekhtmanPursuit.hasDerivAt_gekhtmanWarp_y_small": "∀ {x y : Real},   Real.instLT.lt 0 x →     Real.instLT.lt x (1 / 2) →       HasDerivAt (fun y' => GekhtmanPursuit.gekhtmanWarp { fst := x, snd := y' })         (instHMul.hMul (instHMul.hMul (4 / 5) (Real.exp (instHDiv.hDiv (-1) x)))           (Real.cos (instHSub.hSub y (instHDiv.hDiv 1 x))))         y",
+      "GekhtmanPursuit.baseGrad_gekhtmanWarp_small": "∀ {x y : Real},   Real.instLT.lt 0 x →     Real.instLT.lt x (1 / 2) →       Eq (GekhtmanPursuit.baseGrad GekhtmanPursuit.gekhtmanWarp { fst := x, snd := y })         {           fst :=             instHDiv.hDiv               (instHMul.hMul (Real.exp (instHDiv.hDiv (-1) x))                 (instHAdd.hAdd 1                   (instHMul.hMul (4 / 5)                     (instHAdd.hAdd (Real.sin (instHSub.hSub y (instHDiv.hDiv 1 x)))                       (Real.cos (instHSub.hSub y (instHDiv.hDiv 1 x)))))))               (instHPow.hPow x 2),           snd :=             instHMul.hMul (instHMul.hMul (4 / 5) (Real.exp (instHDiv.hDiv (-1) x)))               (Real.cos (instHSub.hSub y (instHDiv.hDiv 1 x))) }",
+      "GekhtmanPursuit.abs_baseGrad_gekhtmanWarp_small": "∀ {x y : Real},   Real.instLT.lt 0 x →     Real.instLT.lt x (1 / 2) →       And         (Real.instLE.le (abs (GekhtmanPursuit.baseGrad GekhtmanPursuit.gekhtmanWarp { fst := x, snd := y }).fst)           (instHDiv.hDiv (instHMul.hMul 3 (Real.exp (instHDiv.hDiv (-1) x))) (instHPow.hPow x 2)))         (Real.instLE.le (abs (GekhtmanPursuit.baseGrad GekhtmanPursuit.gekhtmanWarp { fst := x, snd := y }).snd)           (Real.exp (instHDiv.hDiv (-1) x)))",
+      "GekhtmanPursuit.baseGrad_gekhtmanWarp_lip_strip": "∀ {x₁ x₂ : Real},   Real.instLT.lt 0 x₁ →     Real.instLE.le x₁ x₂ →       Real.instLT.lt x₂ (1 / 2) →         ∀ {b₁ b₂ : GekhtmanPursuit.BasePoint},           Set.instMembership.mem (Set.Icc x₁ x₂) b₁.fst →             Set.instMembership.mem (Set.Icc x₁ x₂) b₂.fst →               have L := instHDiv.hDiv (instHMul.hMul 20 (Real.exp (instHDiv.hDiv (-1) x₂))) (instHPow.hPow x₁ 4);               And                 (Real.instLE.le                   (abs                     (instHSub.hSub (GekhtmanPursuit.baseGrad GekhtmanPursuit.gekhtmanWarp b₁).fst                       (GekhtmanPursuit.baseGrad GekhtmanPursuit.gekhtmanWarp b₂).fst))                   (instHMul.hMul L                     (instHAdd.hAdd (abs (instHSub.hSub b₁.fst b₂.fst)) (abs (instHSub.hSub b₁.snd b₂.snd)))))                 (Real.instLE.le                   (abs                     (instHSub.hSub (GekhtmanPursuit.baseGrad GekhtmanPursuit.gekhtmanWarp b₁).snd                       (GekhtmanPursuit.baseGrad GekhtmanPursuit.gekhtmanWarp b₂).snd))                   (instHMul.hMul L                     (instHAdd.hAdd (abs (instHSub.hSub b₁.fst b₂.fst)) (abs (instHSub.hSub b₁.snd b₂.snd)))))",
+      "GekhtmanPursuit.warpedMetric_global_C2_bounds": "∀ (M : GekhtmanPursuit.WarpedMetric),   Exists fun Amax =>     Exists fun M1 =>       Exists fun M2 =>         And (Real.instLT.lt 0 Amax)           (And (Real.instLT.lt 0 M1)             (And (Real.instLT.lt 0 M2)               (And (∀ (b : GekhtmanPursuit.BasePoint), Real.instLE.le (M.warp b) Amax)                 (And                   (∀ (b : GekhtmanPursuit.BasePoint),                     And (Real.instLE.le (abs (GekhtmanPursuit.baseGrad M.warp b).fst) M1)                       (Real.instLE.le (abs (GekhtmanPursuit.baseGrad M.warp b).snd) M1))                   (∀ (b₁ b₂ : GekhtmanPursuit.BasePoint),                     And                       (Real.instLE.le (abs (instHSub.hSub (M.warp b₁) (M.warp b₂)))                         (instHMul.hMul M1                           (instHAdd.hAdd (abs (instHSub.hSub b₁.fst b₂.fst)) (abs (instHSub.hSub b₁.snd b₂.snd)))))                       (And                         (Real.instLE.le                           (abs                             (instHSub.hSub (GekhtmanPursuit.baseGrad M.warp b₁).fst                               (GekhtmanPursuit.baseGrad M.warp b₂).fst))                           (instHMul.hMul M2                             (instHAdd.hAdd (abs (instHSub.hSub b₁.fst b₂.fst)) (abs (instHSub.hSub b₁.snd b₂.snd)))))                         (Real.instLE.le                           (abs                             (instHSub.hSub (GekhtmanPursuit.baseGrad M.warp b₁).snd                               (GekhtmanPursuit.baseGrad M.warp b₂).snd))                           (instHMul.hMul M2                             (instHAdd.hAdd (abs (instHSub.hSub b₁.fst b₂.fst))                               (abs (instHSub.hSub b₁.snd b₂.snd)))))))))))",
+      "GekhtmanPursuit.clamp01_of_mem": "∀ {s : Real}, Set.instMembership.mem (Set.Icc 0 1) s → Eq (GekhtmanPursuit.clamp01 s).val s",
+      "GekhtmanPursuit.continuous_clamp01": "Continuous GekhtmanPursuit.clamp01",
+      "GekhtmanPursuit.greenScalar_zero": "∀ (f : Real → Real), Eq (GekhtmanPursuit.greenScalar f 0) 0",
+      "GekhtmanPursuit.greenScalar_one": "∀ (f : Real → Real), Eq (GekhtmanPursuit.greenScalar f 1) 0",
+      "GekhtmanPursuit.greenScalarDeriv_zero": "∀ (f : Real → Real),   Eq (GekhtmanPursuit.greenScalarDeriv f 0)     (Real.instNeg.neg       (intervalIntegral (fun t => instHMul.hMul (instHSub.hSub 1 t) (f t)) 0 1 Real.measureSpace.volume))",
+      "GekhtmanPursuit.hasDerivAt_greenScalar": "∀ {f : Real → Real},   Continuous f → ∀ (s : Real), HasDerivAt (GekhtmanPursuit.greenScalar f) (GekhtmanPursuit.greenScalarDeriv f s) s",
+      "GekhtmanPursuit.hasDerivAt_greenScalarDeriv": "∀ {f : Real → Real}, Continuous f → ∀ (s : Real), HasDerivAt (GekhtmanPursuit.greenScalarDeriv f) (f s) s",
+      "GekhtmanPursuit.abs_greenScalar_le": "∀ {f : Real → Real},   Continuous f →     ∀ {M : Real},       Real.instLE.le 0 M →         (∀ (t : Real), Set.instMembership.mem (Set.Icc 0 1) t → Real.instLE.le (abs (f t)) M) →           ∀ {s : Real},             Set.instMembership.mem (Set.Icc 0 1) s →               Real.instLE.le (abs (GekhtmanPursuit.greenScalar f s)) (instHMul.hMul (1 / 8) M)",
+      "GekhtmanPursuit.hasDerivAt_greenOp": "∀ {f : Real → GekhtmanPursuit.BasePoint},   Continuous f → ∀ (s : Real), HasDerivAt (GekhtmanPursuit.greenOp f) (GekhtmanPursuit.greenOpDeriv f s) s",
+      "GekhtmanPursuit.hasDerivAt_greenOpDeriv": "∀ {f : Real → GekhtmanPursuit.BasePoint},   Continuous f → ∀ (s : Real), HasDerivAt (GekhtmanPursuit.greenOpDeriv f) (f s) s",
+      "GekhtmanPursuit.greenOp_zero": "∀ (f : Real → GekhtmanPursuit.BasePoint), Eq (GekhtmanPursuit.greenOp f 0) { fst := 0, snd := 0 }",
+      "GekhtmanPursuit.greenOp_one": "∀ (f : Real → GekhtmanPursuit.BasePoint), Eq (GekhtmanPursuit.greenOp f 1) { fst := 0, snd := 0 }",
+      "GekhtmanPursuit.continuous_evalPath": "∀ (b : GekhtmanPursuit.BasePoint) (u : GekhtmanPursuit.LoopSpace), Continuous (GekhtmanPursuit.evalPath b u)",
+      "GekhtmanPursuit.continuous_baseGrad": "∀ (M : GekhtmanPursuit.WarpedMetric), Continuous (GekhtmanPursuit.baseGrad M.warp)",
+      "GekhtmanPursuit.continuous_bvpAccel": "∀ (M : GekhtmanPursuit.WarpedMetric) (h : Real) (b : GekhtmanPursuit.BasePoint) (u : GekhtmanPursuit.LoopSpace),   Continuous (GekhtmanPursuit.bvpAccel M h b u)",
+      "GekhtmanPursuit.MetricBounds.Kbvp_pos": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M), Real.instLT.lt 0 B.Kbvp",
+      "GekhtmanPursuit.invA2Int_bounds": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b : GekhtmanPursuit.BasePoint)   (u : GekhtmanPursuit.LoopSpace),   And (Real.instLE.le (instHDiv.hDiv 1 (instHPow.hPow B.Amax 2)) (GekhtmanPursuit.invA2Int M b u))     (Real.instLE.le (GekhtmanPursuit.invA2Int M b u) 1)",
+      "GekhtmanPursuit.angMom_bounds": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real},   Real.instLE.le 0 h →     ∀ (b : GekhtmanPursuit.BasePoint) (u : GekhtmanPursuit.LoopSpace),       And (Real.instLE.le h (GekhtmanPursuit.angMom M h b u))         (Real.instLE.le (GekhtmanPursuit.angMom M h b u) (instHMul.hMul h (instHPow.hPow B.Amax 2)))",
+      "GekhtmanPursuit.dist_bvpOp_le": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real},   Real.instLE.le 0 h →     ∀ (b₁ b₂ : GekhtmanPursuit.BasePoint) (u₁ u₂ : GekhtmanPursuit.LoopSpace),       Real.instLE.le         ((ContinuousMap.instPseudoMetricSpace (Set.Icc 0 1).Elem GekhtmanPursuit.BasePoint).dist           (GekhtmanPursuit.bvpOp M h b₁ u₁) (GekhtmanPursuit.bvpOp M h b₂ u₂))         (instHMul.hMul (instHMul.hMul (instHPow.hPow h 2) B.Kbvp)           (instHAdd.hAdd (Prod.pseudoMetricSpaceMax.dist b₁ b₂)             ((ContinuousMap.instPseudoMetricSpace (Set.Icc 0 1).Elem GekhtmanPursuit.BasePoint).dist u₁ u₂)))",
+      "GekhtmanPursuit.bvpOp_contractingWith": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real},   Real.instLE.le 0 h →     Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2) →       ∀ (b : GekhtmanPursuit.BasePoint), ContractingWith (1 / 2) (GekhtmanPursuit.bvpOp M h b)",
+      "GekhtmanPursuit.bvpFixed_eq": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh : Real.instLE.le 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)) (b : GekhtmanPursuit.BasePoint),   Eq (GekhtmanPursuit.bvpOp M h b (GekhtmanPursuit.bvpFixed B hh hsmall b)) (GekhtmanPursuit.bvpFixed B hh hsmall b)",
+      "GekhtmanPursuit.norm_bvpFixed_le": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh : Real.instLE.le 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)) (b : GekhtmanPursuit.BasePoint),   Real.instLE.le     ((ContinuousMap.instPseudoMetricSpace (Set.Icc 0 1).Elem GekhtmanPursuit.BasePoint).dist 0       (GekhtmanPursuit.bvpFixed B hh hsmall b))     (instHMul.hMul (instHMul.hMul (instHMul.hMul (1 / 4) (instHPow.hPow h 2)) B.Amax)       (Real.instMax.max (abs (GekhtmanPursuit.baseGrad M.warp b).fst) (abs (GekhtmanPursuit.baseGrad M.warp b).snd)))",
+      "GekhtmanPursuit.dist_bvpFixed_le": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh : Real.instLE.le 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)) (b₁ b₂ : GekhtmanPursuit.BasePoint),   Real.instLE.le     ((ContinuousMap.instPseudoMetricSpace (Set.Icc 0 1).Elem GekhtmanPursuit.BasePoint).dist       (GekhtmanPursuit.bvpFixed B hh hsmall b₁) (GekhtmanPursuit.bvpFixed B hh hsmall b₂))     (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow h 2)) B.Kbvp) (Prod.pseudoMetricSpaceMax.dist b₁ b₂))",
+      "GekhtmanPursuit.geoCurve_base_eq_evalPath": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh : Real.instLE.le 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)) (b : GekhtmanPursuit.BasePoint)   (z : Real) {s : Real},   Set.instMembership.mem (Set.Icc 0 1) s →     Eq       { fst := (GekhtmanPursuit.geoCurve B hh hsmall b z s).fst,         snd := (GekhtmanPursuit.geoCurve B hh hsmall b z s).snd.fst }       (GekhtmanPursuit.evalPath b (GekhtmanPursuit.bvpFixed B hh hsmall b) s)",
+      "GekhtmanPursuit.hasDerivAt_geoCurve": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh : Real.instLE.le 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)) (b : GekhtmanPursuit.BasePoint)   (z s : Real), HasDerivAt (GekhtmanPursuit.geoCurve B hh hsmall b z) (GekhtmanPursuit.geoCurveDeriv B hh hsmall b s) s",
+      "GekhtmanPursuit.geoCurve_isC1": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh : Real.instLE.le 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)) (b : GekhtmanPursuit.BasePoint)   (z : Real), GekhtmanPursuit.IsC1Curve (GekhtmanPursuit.geoCurve B hh hsmall b z)",
+      "GekhtmanPursuit.geoCurve_endpoints": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh : Real.instLE.le 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)) (b : GekhtmanPursuit.BasePoint)   (z : Real),   And (Eq (GekhtmanPursuit.geoCurve B hh hsmall b z 0) { fst := b.fst, snd := { fst := b.snd, snd := z } })     (Eq (GekhtmanPursuit.geoCurve B hh hsmall b z 1)       { fst := b.fst, snd := { fst := b.snd, snd := instHAdd.hAdd z h } })",
+      "GekhtmanPursuit.geoCurve_const_speed": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh : Real.instLE.le 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)) (b : GekhtmanPursuit.BasePoint)   (z : Real),   GekhtmanPursuit.IsConstSpeed M (GekhtmanPursuit.geoCurve B hh hsmall b z)     (GekhtmanPursuit.curveLength M (GekhtmanPursuit.geoCurve B hh hsmall b z))",
+      "GekhtmanPursuit.curveLength_geoCurve_sq": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh : Real.instLE.le 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)) (b : GekhtmanPursuit.BasePoint)   (z : Real),   Eq (instHPow.hPow (GekhtmanPursuit.curveLength M (GekhtmanPursuit.geoCurve B hh hsmall b z)) 2)     (GekhtmanPursuit.curveEnergy M (GekhtmanPursuit.geoCurve B hh hsmall b z))",
+      "GekhtmanPursuit.poincare_Icc_zero_one": "∀ {f f' : Real → Real},   (∀ (s : Real), Set.instMembership.mem (Set.Icc 0 1) s → HasDerivAt f (f' s) s) →     ContinuousOn f' (Set.Icc 0 1) →       Eq (f 0) 0 →         Real.instLE.le (intervalIntegral (fun s => instHPow.hPow (f s) 2) 0 1 Real.measureSpace.volume)           (intervalIntegral (fun s => instHPow.hPow (f' s) 2) 0 1 Real.measureSpace.volume)",
+      "GekhtmanPursuit.curveEnergy_ge_geoCurve": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh : Real.instLE.le 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)),   Real.instLE.le       (instHMul.hMul (instHMul.hMul (instHPow.hPow h 2) (instHPow.hPow B.Amax 4))         (instHAdd.hAdd (instHMul.hMul 12 (instHPow.hPow B.M1 2)) (instHMul.hMul 4 B.M2)))       1 →     ∀ (b : GekhtmanPursuit.BasePoint) (z : Real) {η : Real → GekhtmanPursuit.T3Point},       GekhtmanPursuit.IsC1Curve η →         Eq (η 0) { fst := b.fst, snd := { fst := b.snd, snd := z } } →           Eq (η 1) { fst := b.fst, snd := { fst := b.snd, snd := instHAdd.hAdd z h } } →             have γ := GekhtmanPursuit.geoCurve B hh hsmall b z;             Real.instLE.le               (instHAdd.hAdd (GekhtmanPursuit.curveEnergy M γ)                 (instHMul.hMul (1 / 2)                   (intervalIntegral                     (fun s =>                       instHAdd.hAdd (instHPow.hPow (instHSub.hSub (deriv η s).fst (deriv γ s).fst) 2)                         (instHPow.hPow (instHSub.hSub (deriv η s).snd.fst (deriv γ s).snd.fst) 2))                     0 1 Real.measureSpace.volume)))               (GekhtmanPursuit.curveEnergy M η)",
+      "GekhtmanPursuit.geoCurve_isUniqueShortestGeodesic": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh_pos : Real.instLT.lt 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)),   Real.instLE.le       (instHMul.hMul (instHMul.hMul (instHPow.hPow h 2) (instHPow.hPow B.Amax 4))         (instHAdd.hAdd (instHMul.hMul 12 (instHPow.hPow B.M1 2)) (instHMul.hMul 4 B.M2)))       1 →     Real.instLT.lt (instHMul.hMul h (instHAdd.hAdd B.Amax 1)) (instHMul.hMul 2 Real.pi) →       ∀ (b : GekhtmanPursuit.BasePoint) (z : Real),         have γ := GekhtmanPursuit.geoCurve B ⋯ hsmall b z;         And           (GekhtmanPursuit.IsUniqueShortestGeodesic M { fst := b.fst, snd := { fst := b.snd, snd := z } }             { fst := b.fst, snd := { fst := b.snd, snd := instHAdd.hAdd z h } } γ)           (And (Real.instLE.le h (GekhtmanPursuit.curveLength M γ))             (Real.instLE.le (GekhtmanPursuit.curveLength M γ) (instHMul.hMul h (M.warp b))))",
+      "GekhtmanPursuit.exists_metricBounds_gekhtman": "∀ (M : GekhtmanPursuit.WarpedMetric), Eq M.warp GekhtmanPursuit.gekhtmanWarp → Exists fun B => Eq B.Amax 2",
+      "GekhtmanPursuit.exists_N0_for_bounds": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M),   Exists fun N₀ =>     And (instLENat.le 3 N₀)       (∀ (N : Nat),         instLENat.le N₀ N →           have h := instHDiv.hDiv (instHMul.hMul 2 Real.pi) N.cast;           And (Real.instLT.lt 0 h)             (And (Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2))               (And                 (Real.instLE.le                   (instHMul.hMul (instHMul.hMul (instHPow.hPow h 2) (instHPow.hPow B.Amax 4))                     (instHAdd.hAdd (instHMul.hMul 12 (instHPow.hPow B.M1 2)) (instHMul.hMul 4 B.M2)))                   1)                 (Real.instLT.lt (instHMul.hMul h (instHAdd.hAdd B.Amax 1)) (instHMul.hMul 2 Real.pi)))))",
+      "GekhtmanPursuit.unique_shortest_fiber_geodesic": "∀ (M : GekhtmanPursuit.WarpedMetric),   Eq M.warp GekhtmanPursuit.gekhtmanWarp →     Exists fun N₀ =>       And (instLENat.le 3 N₀)         (∀ (N : Nat),           instLENat.le N₀ N →             have h := instHDiv.hDiv (instHMul.hMul 2 Real.pi) N.cast;             ∀ (b : GekhtmanPursuit.BasePoint) (z : Real),               Exists fun γ =>                 And                   (GekhtmanPursuit.IsUniqueShortestGeodesic M { fst := b.fst, snd := { fst := b.snd, snd := z } }                     { fst := b.fst, snd := { fst := b.snd, snd := instHAdd.hAdd z h } } γ)                   (And (Real.instLE.le h (GekhtmanPursuit.curveLength M γ))                     (Real.instLE.le (GekhtmanPursuit.curveLength M γ) (instHMul.hMul h (M.warp b)))))",
+      "GekhtmanPursuit.pursuit_velocity_asymptotic": "∀ (M : GekhtmanPursuit.WarpedMetric),   Eq M.warp GekhtmanPursuit.gekhtmanWarp →     Exists fun N₀ =>       And (instLENat.le 3 N₀)         (∀ (N : Nat),           instLENat.le N₀ N →             have h := instHDiv.hDiv (instHMul.hMul 2 Real.pi) N.cast;             ∀ (δ : Real),               Real.instLT.lt 0 δ →                 Exists fun ε =>                   And (Real.instLT.lt 0 ε)                     (∀ (x y z : Real) (γ : Real → GekhtmanPursuit.T3Point),                       Real.instLT.lt 0 x →                         Real.instLT.lt x ε →                           GekhtmanPursuit.IsShortestGeodesic M { fst := x, snd := { fst := y, snd := z } }                               { fst := x, snd := { fst := y, snd := instHAdd.hAdd z h } } γ →                             have L := GekhtmanPursuit.curveLength M γ;                             have g := GekhtmanPursuit.baseGrad M.warp { fst := x, snd := y };                             And                               (Real.instLE.le                                 (abs                                   (instHAdd.hAdd (instHDiv.hDiv (deriv γ 0).fst L)                                     (instHMul.hMul (instHDiv.hDiv h 2) g.fst)))                                 (instHMul.hMul δ (Real.exp (instHDiv.hDiv (-1) x))))                               (Real.instLE.le                                 (abs                                   (instHAdd.hAdd (instHDiv.hDiv (deriv γ 0).snd.fst L)                                     (instHMul.hMul (instHDiv.hDiv h 2) g.snd)))                                 (instHMul.hMul δ (Real.exp (instHDiv.hDiv (-1) x))))))",
+      "GekhtmanPursuit.pursuitVel_norm_le_one": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh_pos : Real.instLT.lt 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)),   Real.instLE.le       (instHMul.hMul (instHMul.hMul (instHPow.hPow h 2) (instHPow.hPow B.Amax 4))         (instHAdd.hAdd (instHMul.hMul 12 (instHPow.hPow B.M1 2)) (instHMul.hMul 4 B.M2)))       1 →     Real.instLT.lt (instHMul.hMul h (instHAdd.hAdd B.Amax 1)) (instHMul.hMul 2 Real.pi) →       ∀ (b : GekhtmanPursuit.BasePoint),         And (Real.instLE.le (abs (GekhtmanPursuit.pursuitVel B ⋯ hsmall b).fst) 1)           (And (Real.instLE.le (abs (GekhtmanPursuit.pursuitVel B ⋯ hsmall b).snd.fst) 1)             (Real.instLE.le (abs (GekhtmanPursuit.pursuitVel B ⋯ hsmall b).snd.snd) 1))",
+      "GekhtmanPursuit.pursuitVel_eq_for_any_z": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh : Real.instLE.le 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)) (b : GekhtmanPursuit.BasePoint)   (z : Real),   Eq     (instHSMul.hSMul (instHDiv.hDiv 1 (GekhtmanPursuit.curveLength M (GekhtmanPursuit.geoCurve B hh hsmall b z)))       (deriv (GekhtmanPursuit.geoCurve B hh hsmall b z) 0))     (GekhtmanPursuit.pursuitVel B hh hsmall b)",
+      "GekhtmanPursuit.pursuitVel_lipschitz": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {h : Real} (hh_pos : Real.instLT.lt 0 h)   (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow h 2) B.Kbvp) (1 / 2)),   Real.instLE.le       (instHMul.hMul (instHMul.hMul (instHPow.hPow h 2) (instHPow.hPow B.Amax 4))         (instHAdd.hAdd (instHMul.hMul 12 (instHPow.hPow B.M1 2)) (instHMul.hMul 4 B.M2)))       1 →     Real.instLT.lt (instHMul.hMul h (instHAdd.hAdd B.Amax 1)) (instHMul.hMul 2 Real.pi) →       Exists fun K => LipschitzWith K fun p => GekhtmanPursuit.pursuitVel B ⋯ hsmall { fst := p.fst, snd := p.snd.fst }",
+      "GekhtmanPursuit.t3Shift_add": "∀ (p : GekhtmanPursuit.T3Point) (k₁ k₂ : Prod Int (Prod Int Int)),   Eq (GekhtmanPursuit.t3Shift (GekhtmanPursuit.t3Shift p k₁) k₂)     (GekhtmanPursuit.t3Shift p       { fst := instHAdd.hAdd k₁.fst k₂.fst,         snd := { fst := instHAdd.hAdd k₁.snd.fst k₂.snd.fst, snd := instHAdd.hAdd k₁.snd.snd k₂.snd.snd } })",
+      "GekhtmanPursuit.isShortestGeodesic_t3Shift_right": "∀ {M : GekhtmanPursuit.WarpedMetric} {p q : GekhtmanPursuit.T3Point} {k₀ : Prod Int (Prod Int Int)}   {γ : Real → GekhtmanPursuit.T3Point},   Iff (GekhtmanPursuit.IsShortestGeodesic M p (GekhtmanPursuit.t3Shift q k₀) γ)     (GekhtmanPursuit.IsShortestGeodesic M p q γ)",
+      "GekhtmanPursuit.isUniqueShortestGeodesic_t3Shift_right": "∀ {M : GekhtmanPursuit.WarpedMetric} {p q : GekhtmanPursuit.T3Point} {k₀ : Prod Int (Prod Int Int)}   {γ : Real → GekhtmanPursuit.T3Point},   Iff (GekhtmanPursuit.IsUniqueShortestGeodesic M p (GekhtmanPursuit.t3Shift q k₀) γ)     (GekhtmanPursuit.IsUniqueShortestGeodesic M p q γ)",
+      "GekhtmanPursuit.coord_diff_le_curveLength": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {η : Real → GekhtmanPursuit.T3Point},   GekhtmanPursuit.IsC1Curve η →     And (Real.instLE.le (abs (instHSub.hSub (η 1).fst (η 0).fst)) (GekhtmanPursuit.curveLength M η))       (And (Real.instLE.le (abs (instHSub.hSub (η 1).snd.fst (η 0).snd.fst)) (GekhtmanPursuit.curveLength M η))         (Real.instLE.le (abs (instHSub.hSub (η 1).snd.snd (η 0).snd.snd)) (GekhtmanPursuit.curveLength M η)))",
+      "GekhtmanPursuit.continuous_evalPathGen": "∀ (b₀ b₁ : GekhtmanPursuit.BasePoint) (u : GekhtmanPursuit.LoopSpace), Continuous (GekhtmanPursuit.evalPathGen b₀ b₁ u)",
+      "GekhtmanPursuit.continuous_bvpAccelGen": "∀ (M : GekhtmanPursuit.WarpedMetric) (b₀ b₁ : GekhtmanPursuit.BasePoint) (Δz : Real) (u : GekhtmanPursuit.LoopSpace),   Continuous (GekhtmanPursuit.bvpAccelGen M b₀ b₁ Δz u)",
+      "GekhtmanPursuit.invA2IntGen_bounds": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   (u : GekhtmanPursuit.LoopSpace),   And (Real.instLE.le (instHDiv.hDiv 1 (instHPow.hPow B.Amax 2)) (GekhtmanPursuit.invA2IntGen M b₀ b₁ u))     (Real.instLE.le (GekhtmanPursuit.invA2IntGen M b₀ b₁ u) 1)",
+      "GekhtmanPursuit.abs_angMomGen_le": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   (Δz : Real) (u : GekhtmanPursuit.LoopSpace),   Real.instLE.le (abs (GekhtmanPursuit.angMomGen M b₀ b₁ Δz u)) (instHMul.hMul (abs Δz) (instHPow.hPow B.Amax 2))",
+      "GekhtmanPursuit.dist_bvpOpGen_le": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   (Δz : Real) (u₁ u₂ : GekhtmanPursuit.LoopSpace),   Real.instLE.le     ((ContinuousMap.instPseudoMetricSpace (Set.Icc 0 1).Elem GekhtmanPursuit.BasePoint).dist       (GekhtmanPursuit.bvpOpGen M b₀ b₁ Δz u₁) (GekhtmanPursuit.bvpOpGen M b₀ b₁ Δz u₂))     (instHMul.hMul (instHMul.hMul (instHPow.hPow Δz 2) B.Kbvp)       ((ContinuousMap.instPseudoMetricSpace (Set.Icc 0 1).Elem GekhtmanPursuit.BasePoint).dist u₁ u₂))",
+      "GekhtmanPursuit.bvpOpGen_contractingWith": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   {Δz : Real},   Real.instLE.le (instHMul.hMul (instHPow.hPow Δz 2) B.Kbvp) (1 / 2) →     ContractingWith (1 / 2) (GekhtmanPursuit.bvpOpGen M b₀ b₁ Δz)",
+      "GekhtmanPursuit.bvpFixedGen_eq": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   {Δz : Real} (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow Δz 2) B.Kbvp) (1 / 2)),   Eq (GekhtmanPursuit.bvpOpGen M b₀ b₁ Δz (GekhtmanPursuit.bvpFixedGen B b₀ b₁ hsmall))     (GekhtmanPursuit.bvpFixedGen B b₀ b₁ hsmall)",
+      "GekhtmanPursuit.geoCurveGen_base_eq_evalPathGen": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   (z₀ : Real) {Δz : Real} (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow Δz 2) B.Kbvp) (1 / 2)) {s : Real},   Set.instMembership.mem (Set.Icc 0 1) s →     Eq       { fst := (GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall s).fst,         snd := (GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall s).snd.fst }       (GekhtmanPursuit.evalPathGen b₀ b₁ (GekhtmanPursuit.bvpFixedGen B b₀ b₁ hsmall) s)",
+      "GekhtmanPursuit.hasDerivAt_geoCurveGen": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   (z₀ : Real) {Δz : Real} (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow Δz 2) B.Kbvp) (1 / 2)) (s : Real),   HasDerivAt (GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall) (GekhtmanPursuit.geoCurveGenDeriv B b₀ b₁ hsmall s) s",
+      "GekhtmanPursuit.geoCurveGen_isC1": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   (z₀ : Real) {Δz : Real} (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow Δz 2) B.Kbvp) (1 / 2)),   GekhtmanPursuit.IsC1Curve (GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall)",
+      "GekhtmanPursuit.geoCurveGen_endpoints": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   (z₀ : Real) {Δz : Real} (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow Δz 2) B.Kbvp) (1 / 2)),   And (Eq (GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall 0) { fst := b₀.fst, snd := { fst := b₀.snd, snd := z₀ } })     (Eq (GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall 1)       { fst := b₁.fst, snd := { fst := b₁.snd, snd := instHAdd.hAdd z₀ Δz } })",
+      "GekhtmanPursuit.geoCurveGen_const_speed": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   (z₀ : Real) {Δz : Real} (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow Δz 2) B.Kbvp) (1 / 2)),   GekhtmanPursuit.IsConstSpeed M (GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall)     (GekhtmanPursuit.curveLength M (GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall))",
+      "GekhtmanPursuit.curveLength_geoCurveGen_sq": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   (z₀ : Real) {Δz : Real} (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow Δz 2) B.Kbvp) (1 / 2)),   Eq (instHPow.hPow (GekhtmanPursuit.curveLength M (GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall)) 2)     (GekhtmanPursuit.curveEnergy M (GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall))",
+      "GekhtmanPursuit.curveEnergy_ge_geoCurveGen": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) (b₀ b₁ : GekhtmanPursuit.BasePoint)   (z₀ : Real) {Δz : Real} (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow Δz 2) B.Kbvp) (1 / 2)),   Real.instLE.le       (instHMul.hMul (instHMul.hMul (instHPow.hPow Δz 2) (instHPow.hPow B.Amax 4))         (instHAdd.hAdd (instHMul.hMul 12 (instHPow.hPow B.M1 2)) (instHMul.hMul 4 B.M2)))       1 →     ∀ {η : Real → GekhtmanPursuit.T3Point},       GekhtmanPursuit.IsC1Curve η →         Eq (η 0) { fst := b₀.fst, snd := { fst := b₀.snd, snd := z₀ } } →           Eq (η 1) { fst := b₁.fst, snd := { fst := b₁.snd, snd := instHAdd.hAdd z₀ Δz } } →             have γ := GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall;             Real.instLE.le               (instHAdd.hAdd (GekhtmanPursuit.curveEnergy M γ)                 (instHMul.hMul (1 / 2)                   (intervalIntegral                     (fun s =>                       instHAdd.hAdd (instHPow.hPow (instHSub.hSub (deriv η s).fst (deriv γ s).fst) 2)                         (instHPow.hPow (instHSub.hSub (deriv η s).snd.fst (deriv γ s).snd.fst) 2))                     0 1 Real.measureSpace.volume)))               (GekhtmanPursuit.curveEnergy M η)",
+      "GekhtmanPursuit.geoCurveGen_isUniqueShortestGeodesic": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M) {r : Real},   Real.instLE.le r Real.pi →     ∀ (b₀ b₁ : GekhtmanPursuit.BasePoint) (z₀ : Real) {Δz : Real}       (hsmall : Real.instLE.le (instHMul.hMul (instHPow.hPow Δz 2) B.Kbvp) (1 / 2)),       Real.instLE.le           (instHMul.hMul (instHMul.hMul (instHPow.hPow Δz 2) (instHPow.hPow B.Amax 4))             (instHAdd.hAdd (instHMul.hMul 12 (instHPow.hPow B.M1 2)) (instHMul.hMul 4 B.M2)))           1 →         ∀ {η₀ : Real → GekhtmanPursuit.T3Point},           GekhtmanPursuit.IsC1Curve η₀ →             Eq (η₀ 0) { fst := b₀.fst, snd := { fst := b₀.snd, snd := z₀ } } →               Eq (η₀ 1) { fst := b₁.fst, snd := { fst := b₁.snd, snd := instHAdd.hAdd z₀ Δz } } →                 Real.instLT.lt (GekhtmanPursuit.curveLength M η₀) r →                   GekhtmanPursuit.IsUniqueShortestGeodesic M { fst := b₀.fst, snd := { fst := b₀.snd, snd := z₀ } }                     { fst := b₁.fst, snd := { fst := b₁.snd, snd := instHAdd.hAdd z₀ Δz } }                     (GekhtmanPursuit.geoCurveGen B b₀ b₁ z₀ hsmall)",
+      "GekhtmanPursuit.exists_hasInjRadius": "∀ {M : GekhtmanPursuit.WarpedMetric} (B : GekhtmanPursuit.MetricBounds M),   Exists fun r => GekhtmanPursuit.HasInjRadius M r",
+      "GekhtmanPursuit.Icc_mem_nhdsGE_of_Ico": "∀ {a b t : Real},   Set.instMembership.mem (Set.Ico a b) t → Filter.instMembership.mem (nhdsWithin t (Set.Ici t)) (Set.Icc a b)",
+      "GekhtmanPursuit.exists_global_autonomous_ODE": "∀ {f : GekhtmanPursuit.T3Point → GekhtmanPursuit.T3Point} {K : NNReal},   LipschitzWith K f →     (∀ (p : GekhtmanPursuit.T3Point), Real.instLE.le (Prod.toNorm.norm (f p)) 1) →       ∀ (p₀ : GekhtmanPursuit.T3Point),         Exists fun φ =>           And (Eq (φ 0) p₀)             (And (∀ (t : Real), Real.instLE.le 0 t → HasDerivWithinAt φ (f (φ t)) (Set.Ici 0) t)               (∀ (t : Real), Real.instLT.lt 0 t → HasDerivAt φ (f (φ t)) t))",
+      "GekhtmanPursuit.phaseA_lt_phaseB": "Real.instLT.lt GekhtmanPursuit.phaseA GekhtmanPursuit.phaseB",
+      "GekhtmanPursuit.sin_phaseA": "Eq (Real.sin GekhtmanPursuit.phaseA) (Real.instNeg.neg (instHDiv.hDiv (Real.sqrt 2) 2))",
+      "GekhtmanPursuit.cos_phaseA": "Eq (Real.cos GekhtmanPursuit.phaseA) (Real.instNeg.neg (instHDiv.hDiv (Real.sqrt 2) 2))",
+      "GekhtmanPursuit.sin_phaseB": "Eq (Real.sin GekhtmanPursuit.phaseB) (Real.instNeg.neg (instHDiv.hDiv (instHAdd.hAdd (Real.sqrt 6) (Real.sqrt 2)) 4))",
+      "GekhtmanPursuit.cos_phaseB": "Eq (Real.cos GekhtmanPursuit.phaseB) (Real.instNeg.neg (instHDiv.hDiv (instHSub.hSub (Real.sqrt 6) (Real.sqrt 2)) 4))",
+      "GekhtmanPursuit.cos_le_neg_quarter_on_strip": "∀ {u : Real},   Set.instMembership.mem (Set.Icc GekhtmanPursuit.phaseA GekhtmanPursuit.phaseB) u →     Real.instLE.le (Real.cos u) (Real.instNeg.neg (1 / 4))",
+      "GekhtmanPursuit.H_phaseA_le": "Real.instLE.le   (instHAdd.hAdd 1     (instHMul.hMul (4 / 5) (instHAdd.hAdd (Real.sin GekhtmanPursuit.phaseA) (Real.cos GekhtmanPursuit.phaseA))))   (Real.instNeg.neg (1 / 10))",
+      "GekhtmanPursuit.H_phaseB_ge": "Real.instLE.le (1 / 100)   (instHAdd.hAdd 1     (instHMul.hMul (4 / 5) (instHAdd.hAdd (Real.sin GekhtmanPursuit.phaseB) (Real.cos GekhtmanPursuit.phaseB))))",
+      "GekhtmanPursuit.exists_lt_of_hasDerivAt_pos": "∀ {f : Real → Real} {T c : Real},   Real.instLT.lt 0 T →     HasDerivAt f c T →       Real.instLT.lt 0 c →         Exists fun t => And (Real.instLT.lt 0 t) (And (Real.instLT.lt t T) (Real.instLT.lt (f t) (f T)))",
+      "GekhtmanPursuit.exists_gt_of_hasDerivAt_neg": "∀ {f : Real → Real} {T c : Real},   Real.instLT.lt 0 T →     HasDerivAt f c T →       Real.instLT.lt c 0 →         Exists fun t => And (Real.instLT.lt 0 t) (And (Real.instLT.lt t T) (Real.instLT.lt (f T) (f t)))",
+      "GekhtmanPursuit.build_pursuit_orbit": "∀ (M : GekhtmanPursuit.WarpedMetric),   Eq M.warp GekhtmanPursuit.gekhtmanWarp → Nonempty (GekhtmanPursuit.PursuitOrbitWitness M)",
+      "GekhtmanPursuit.cyclic_pursuit_infinite_winding": "∀ (M : GekhtmanPursuit.WarpedMetric),   Eq M.warp GekhtmanPursuit.gekhtmanWarp →     Exists fun N =>       Exists fun hN =>         Exists fun x =>           Exists fun y =>             Exists fun z =>               Exists fun seg =>                 have agent := fun i t =>                   { fst := x t,                     snd :=                       { fst := y t,                         snd :=                           instHAdd.hAdd (z t)                             (instHMul.hMul i.val.cast (instHDiv.hDiv (instHMul.hMul 2 Real.pi) N.cast)) } };                 And (GekhtmanPursuit.IsCyclicPursuit M N ⋯ agent seg)                   (And                     (∀ (t : Real),                       Real.instLE.le 0 t →                         ∀ (i : Fin N),                           Real.instLE.le (instHDiv.hDiv (instHMul.hMul 2 Real.pi) N.cast)                             (GekhtmanPursuit.curveLength M (seg i t)))                     (And (∀ (t : Real), Real.instLE.le 0 t → Real.instLT.lt 0 (x t))                       (And (Filter.Tendsto y Filter.atTop Filter.atTop) (Filter.Tendsto x Filter.atTop (nhds 0)))))",
+      "GekhtmanPursuit.abs_wrapPi_le_sub_int": "∀ (t : Real) (m : Int),   Real.instLE.le (abs (GekhtmanPursuit.wrapPi t))     (abs (instHSub.hSub t (instHMul.hMul (instHMul.hMul 2 Real.pi) m.cast)))",
+      "GekhtmanPursuit.distS1_nonneg": "∀ (y₁ y₂ : Real), Real.instLE.le 0 (GekhtmanPursuit.distS1 y₁ y₂)",
+      "GekhtmanPursuit.distS1_symm": "∀ (y₁ y₂ : Real), Eq (GekhtmanPursuit.distS1 y₁ y₂) (GekhtmanPursuit.distS1 y₂ y₁)",
+      "GekhtmanPursuit.distS1_triangle": "∀ (a b c : Real),   Real.instLE.le (GekhtmanPursuit.distS1 a c) (instHAdd.hAdd (GekhtmanPursuit.distS1 a b) (GekhtmanPursuit.distS1 b c))",
+      "GekhtmanPursuit.distS1_add_int": "∀ (a b : Real) (m : Int),   Eq (GekhtmanPursuit.distS1 (instHAdd.hAdd a (instHMul.hMul (instHMul.hMul 2 Real.pi) m.cast)) b)     (GekhtmanPursuit.distS1 a b)",
+      "GekhtmanPursuit.distS1_zero_pi": "Eq (GekhtmanPursuit.distS1 0 Real.pi) Real.pi",
+      "GekhtmanPursuit.t3Dist_le_of_t3Shift": "∀ {M : GekhtmanPursuit.WarpedMetric},   (∀ (b : GekhtmanPursuit.BasePoint), Real.instLE.le (M.warp b) 2) →     ∀ (p q : GekhtmanPursuit.T3Point) (k : Prod Int (Prod Int Int)),       Real.instLE.le (GekhtmanPursuit.t3Dist M p q)         (instHAdd.hAdd           (instHAdd.hAdd (abs (instHSub.hSub (GekhtmanPursuit.t3Shift q k).fst p.fst))             (abs (instHSub.hSub (GekhtmanPursuit.t3Shift q k).snd.fst p.snd.fst)))           (instHMul.hMul 2 (abs (instHSub.hSub (GekhtmanPursuit.t3Shift q k).snd.snd p.snd.snd))))",
+      "GekhtmanPursuit.distS1_le_t3Dist": "∀ (M : GekhtmanPursuit.WarpedMetric) (p q : GekhtmanPursuit.T3Point),   Real.instLE.le (GekhtmanPursuit.distS1 p.snd.fst q.snd.fst) (GekhtmanPursuit.t3Dist M p q)",
+      "GekhtmanPursuit.isT3Loop_add_int": "∀ {α : Real → GekhtmanPursuit.T3Point} {k : Prod Int (Prod Int Int)},   (∀ (s : Real), Eq (α (instHAdd.hAdd s 1)) (GekhtmanPursuit.t3Shift (α s) k)) →     ∀ (s : Real) (n : Int),       Eq (α (instHAdd.hAdd s n.cast))         (GekhtmanPursuit.t3Shift (α s)           { fst := instHMul.hMul n k.fst,             snd := { fst := instHMul.hMul n k.snd.fst, snd := instHMul.hMul n k.snd.snd } })",
+      "GekhtmanPursuit.refutation_gekhtman_conjecture_4_1": "Exists fun M =>   Exists fun N =>     Exists fun hN =>       Exists fun agent =>         Exists fun seg =>           And (GekhtmanPursuit.IsCyclicPursuit M N ⋯ agent seg)             (And               (∀ (t : Real),                 Real.instLE.le 0 t →                   ∀ (i j : Fin N),                     Eq (GekhtmanPursuit.curveLength M (seg i t)) (GekhtmanPursuit.curveLength M (seg j t)))               (And                 (∀ (t : Real),                   Real.instLE.le 0 t →                     Real.instLE.le (instHMul.hMul 2 Real.pi)                       (Finset.univ.sum fun i => GekhtmanPursuit.curveLength M (seg i t)))                 (And                   (∀ (yStar : Real),                     Exists fun seq =>                       Exists fun zStar =>                         And (Filter.Tendsto seq Filter.atTop Filter.atTop)                           (And                             (GekhtmanPursuit.IsClosedGeodesic M fun s =>                               { fst := 0,                                 snd :=                                   { fst := yStar,                                     snd := instHAdd.hAdd zStar (instHMul.hMul (instHMul.hMul 2 Real.pi) s) } })                             (∀ (ε : Real),                               Real.instLT.lt 0 ε →                                 Exists fun K =>                                   ∀ (k : Nat),                                     instLENat.le K k →                                       ∀ (s : Real),                                         Set.instMembership.mem (Set.Icc 0 1) s →                                           Real.instLT.lt                                             (GekhtmanPursuit.t3Dist M (GekhtmanPursuit.pursuitLoop N ⋯ seg (seq k) s)                                               { fst := 0,                                                 snd :=                                                   { fst := yStar,                                                     snd :=                                                       instHAdd.hAdd zStar                                                         (instHMul.hMul (instHMul.hMul 2 Real.pi) s) } })                                             ε)))                   (∀ (α : Real → GekhtmanPursuit.T3Point),                     GekhtmanPursuit.IsT3Loop α →                       Not (GekhtmanPursuit.ConvergesModRot M (GekhtmanPursuit.pursuitLoop N ⋯ seg) α)))))"
+    },
+    "verify_axiom_queries_count": 121,
+    "trusted_definition_surface": [
+      "GekhtmanPursuit.BasePoint (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.ConvergesModRot (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.HasInjRadius (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.IsC1Curve (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.IsC1Curve._proof_1 (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.IsClosedGeodesic (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.IsConstSpeed (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.IsCyclicPursuit (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.IsCyclicPursuit._proof_1 (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.IsShortestGeodesic (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.IsT3Loop (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.IsUniqueShortestGeodesic (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.LoopSpace (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.MetricBounds (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.MetricBounds.Amax (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.MetricBounds.Kbvp (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.MetricBounds.Kbvp._proof_1 (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.MetricBounds.M1 (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.MetricBounds.M2 (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.PursuitOrbitWitness (GekhtmanPursuit.Dynamics)",
+      "GekhtmanPursuit.T3Point (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.WarpedMetric (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.WarpedMetric.warp (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.aLocal (GekhtmanPursuit.Metric)",
+      "GekhtmanPursuit.aLocal._proof_1 (GekhtmanPursuit.Metric)",
+      "GekhtmanPursuit.aLocal._proof_2 (GekhtmanPursuit.Metric)",
+      "GekhtmanPursuit.angMom (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.angMomGen (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.baseGrad (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.bvpAccel (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.bvpAccelGen (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.bvpFixed (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.bvpFixed._proof_1 (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.bvpFixed._proof_2 (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.bvpFixed._proof_3 (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.bvpFixedGen (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.bvpFixedGen._proof_1 (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.bvpFixedGen._proof_2 (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.bvpFixedGen._proof_3 (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.bvpFixedGen._proof_4 (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.bvpOp (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.bvpOp._proof_1 (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.bvpOpGen (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.bvpOpGen._proof_1 (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.chiCutoff (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.chiCutoff._proof_1 (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.clamp01 (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.clamp01._proof_1 (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.curveEnergy (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.curveLength (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.distS1 (GekhtmanPursuit.Dynamics)",
+      "GekhtmanPursuit.evalPath (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.evalPathGen (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.expSinGlue (GekhtmanPursuit.Metric)",
+      "GekhtmanPursuit.gNorm (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.gNormSq (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.gekhtmanWarp (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.gekhtmanWarp._proof_1 (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.geoCurve (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.geoCurveDeriv (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.geoCurveGen (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.geoCurveGenDeriv (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.greenOp (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.greenOpDeriv (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.greenScalar (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.greenScalarDeriv (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.invA2Int (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.invA2IntGen (GekhtmanPursuit.InjRadius)",
+      "GekhtmanPursuit.phaseA (GekhtmanPursuit.Dynamics)",
+      "GekhtmanPursuit.phaseA._proof_1 (GekhtmanPursuit.Dynamics)",
+      "GekhtmanPursuit.phaseA._proof_2 (GekhtmanPursuit.Dynamics)",
+      "GekhtmanPursuit.phaseB (GekhtmanPursuit.Dynamics)",
+      "GekhtmanPursuit.phaseB._proof_1 (GekhtmanPursuit.Dynamics)",
+      "GekhtmanPursuit.phaseB._proof_2 (GekhtmanPursuit.Dynamics)",
+      "GekhtmanPursuit.pursuitLoop (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.pursuitLoop._proof_1 (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.pursuitVel (GekhtmanPursuit.GeodesicBVP)",
+      "GekhtmanPursuit.t3Dist (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.t3Shift (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.t3Shift._proof_1 (GekhtmanPursuit.Defs)",
+      "GekhtmanPursuit.wrapPi (GekhtmanPursuit.Defs)"
+    ],
+    "custom_definition_count": 81,
+    "spec_comparator_checked": 29,
+    "spec_comparator_theorems_checked": 5,
+    "spec_comparator_definitions_checked": 24,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one": "∃ (M : GekhtmanPursuit.WarpedMetric), M.warp = GekhtmanPursuit.gekhtmanWarp ∧ (∀ (b : GekhtmanPursuit.BasePoint), 1 ≤ M.warp b ∧ M.warp b ≤ 2) ∧ (∀ (x y : ℝ), 0 < x → x < 1 / 2 → M.warp (x, y) = 1 + Real.exp (-1 / x) * (1 + 4 / 5 * Real.sin (y - 1 / x))) ∧ ∀ (y₀ z₀ : ℝ), GekhtmanPursuit.IsClosedGeodesic M fun (s : ℝ) => (0, y₀, z₀ + 2 * Real.pi * s)",
+      "GekhtmanPursuit.unique_shortest_fiber_geodesic": "∀ (M : GekhtmanPursuit.WarpedMetric),\n  M.warp = GekhtmanPursuit.gekhtmanWarp →\n    ∃ (N₀ : ℕ),\n      3 ≤ N₀ ∧\n        ∀ (N : ℕ),\n          N₀ ≤ N →\n            have h := 2 * Real.pi / ↑N;\n            ∀ (b : GekhtmanPursuit.BasePoint) (z : ℝ), ∃ (γ : ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsUniqueShortestGeodesic M (b.1, b.2, z) (b.1, b.2, z + h) γ ∧ h ≤ GekhtmanPursuit.curveLength M γ ∧ GekhtmanPursuit.curveLength M γ ≤ h * M.warp b",
+      "GekhtmanPursuit.pursuit_velocity_asymptotic": "∀ (M : GekhtmanPursuit.WarpedMetric),\n  M.warp = GekhtmanPursuit.gekhtmanWarp →\n    ∃ (N₀ : ℕ),\n      3 ≤ N₀ ∧\n        ∀ (N : ℕ),\n          N₀ ≤ N →\n            have h := 2 * Real.pi / ↑N;\n            ∀ (δ : ℝ),\n              0 < δ →\n                ∃ (ε : ℝ),\n                  0 < ε ∧\n                    ∀ (x y z : ℝ) (γ : ℝ → GekhtmanPursuit.T3Point),\n                      0 < x →\n                        x < ε →\n                          GekhtmanPursuit.IsShortestGeodesic M (x, y, z) (x, y, z + h) γ →\n                            have L := GekhtmanPursuit.curveLength M γ;\n                            have g := GekhtmanPursuit.baseGrad M.warp (x, y);\n                            |(deriv γ 0).1 / L + h / 2 * g.1| ≤ δ * Real.exp (-1 / x) ∧ |(deriv γ 0).2.1 / L + h / 2 * g.2| ≤ δ * Real.exp (-1 / x)",
+      "GekhtmanPursuit.cyclic_pursuit_infinite_winding": "∀ (M : GekhtmanPursuit.WarpedMetric),\n  M.warp = GekhtmanPursuit.gekhtmanWarp →\n    ∃ (N : ℕ) (hN : 3 ≤ N) (x : ℝ → ℝ) (y : ℝ → ℝ) (z : ℝ → ℝ) (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point),\n      have agent := fun (i : Fin N) (t : ℝ) => (x t, y t, z t + ↑↑i * (2 * Real.pi / ↑N));\n      GekhtmanPursuit.IsCyclicPursuit M N ⋯ agent seg ∧ (∀ (t : ℝ), 0 ≤ t → ∀ (i : Fin N), 2 * Real.pi / ↑N ≤ GekhtmanPursuit.curveLength M (seg i t)) ∧ (∀ (t : ℝ), 0 ≤ t → 0 < x t) ∧ Filter.Tendsto y Filter.atTop Filter.atTop ∧ Filter.Tendsto x Filter.atTop (nhds 0)",
+      "GekhtmanPursuit.refutation_gekhtman_conjecture_4_1": "∃ (M : GekhtmanPursuit.WarpedMetric) (N : ℕ) (hN : 3 ≤ N) (agent : Fin N → ℝ → GekhtmanPursuit.T3Point) (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsCyclicPursuit M N ⋯ agent seg ∧ (∀ (t : ℝ), 0 ≤ t → ∀ (i j : Fin N), GekhtmanPursuit.curveLength M (seg i t) = GekhtmanPursuit.curveLength M (seg j t)) ∧ (∀ (t : ℝ), 0 ≤ t → 2 * Real.pi ≤ ∑ i : Fin N, GekhtmanPursuit.curveLength M (seg i t)) ∧ (∀ (yStar : ℝ), ∃ (seq : ℕ → ℝ) (zStar : ℝ), Filter.Tendsto seq Filter.atTop Filter.atTop ∧ (GekhtmanPursuit.IsClosedGeodesic M fun (s : ℝ) => (0, yStar, zStar + 2 * Real.pi * s)) ∧ ∀ (ε : ℝ), 0 < ε → ∃ (K : ℕ), ∀ (k : ℕ), K ≤ k → ∀ s ∈ Set.Icc 0 1, GekhtmanPursuit.t3Dist M (GekhtmanPursuit.pursuitLoop N ⋯ seg (seq k) s) (0, yStar, zStar + 2 * Real.pi * s) < ε) ∧ ∀ (α : ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsT3Loop α → ¬GekhtmanPursuit.ConvergesModRot M (GekhtmanPursuit.pursuitLoop N ⋯ seg) α"
+    },
+    "statement_sha256": {
+      "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one": "de36a261c75d72964c4747c023dbcc623b60fb5b584931a62084c96a41479125",
+      "GekhtmanPursuit.unique_shortest_fiber_geodesic": "5337d0ce9a0255f20ea11320cefa1cec889632d08f635c086249dd00b2ed0b95",
+      "GekhtmanPursuit.pursuit_velocity_asymptotic": "c15ad5f71320cca48996f2d520902c4d897617536afa9074ca908e5ea1690e55",
+      "GekhtmanPursuit.cyclic_pursuit_infinite_winding": "ad3a03af193dc67cd4ad413e868d3d75cbafbb1f600be9442687c6b9d1f0c460",
+      "GekhtmanPursuit.refutation_gekhtman_conjecture_4_1": "0dda92fc4782691b6f702a6e24c7538734597028ca94735dd448e89e4659cdf3"
+    },
+    "binders": {
+      "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one": 0,
+      "GekhtmanPursuit.unique_shortest_fiber_geodesic": 2,
+      "GekhtmanPursuit.pursuit_velocity_asymptotic": 2,
+      "GekhtmanPursuit.cyclic_pursuit_infinite_winding": 2,
+      "GekhtmanPursuit.refutation_gekhtman_conjecture_4_1": 0
+    },
+    "witness_coverage": {
+      "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one": "inapplicable",
+      "GekhtmanPursuit.unique_shortest_fiber_geodesic": "required",
+      "GekhtmanPursuit.pursuit_velocity_asymptotic": "required",
+      "GekhtmanPursuit.cyclic_pursuit_infinite_winding": "required",
+      "GekhtmanPursuit.refutation_gekhtman_conjecture_4_1": "inapplicable"
+    },
+    "nonvacuity": {
+      "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one": "True",
+      "GekhtmanPursuit.unique_shortest_fiber_geodesic": "∃ (M : GekhtmanPursuit.WarpedMetric) (_ : M.warp = GekhtmanPursuit.gekhtmanWarp), True",
+      "GekhtmanPursuit.pursuit_velocity_asymptotic": "∃ (M : GekhtmanPursuit.WarpedMetric) (_ : M.warp = GekhtmanPursuit.gekhtmanWarp), True",
+      "GekhtmanPursuit.cyclic_pursuit_infinite_winding": "∃ (M : GekhtmanPursuit.WarpedMetric) (_ : M.warp = GekhtmanPursuit.gekhtmanWarp), True",
+      "GekhtmanPursuit.refutation_gekhtman_conjecture_4_1": "True"
+    },
+    "witnesses": {
+      "GekhtmanPursuit.cyclic_pursuit_infinite_winding": [
+        "GekhtmanPursuit.Sanity.cyclic_pursuit_infinite_winding_nonvacuous",
+        "GekhtmanPursuit.Sanity.gekhtman_metric_smooth_and_ge_one_nonvacuous",
+        "GekhtmanPursuit.Sanity.pursuit_velocity_asymptotic_nonvacuous",
+        "GekhtmanPursuit.Sanity.unique_shortest_fiber_geodesic_nonvacuous"
+      ],
+      "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one": [],
+      "GekhtmanPursuit.pursuit_velocity_asymptotic": [
+        "GekhtmanPursuit.Sanity.cyclic_pursuit_infinite_winding_nonvacuous",
+        "GekhtmanPursuit.Sanity.gekhtman_metric_smooth_and_ge_one_nonvacuous",
+        "GekhtmanPursuit.Sanity.pursuit_velocity_asymptotic_nonvacuous",
+        "GekhtmanPursuit.Sanity.unique_shortest_fiber_geodesic_nonvacuous"
+      ],
+      "GekhtmanPursuit.refutation_gekhtman_conjecture_4_1": [],
+      "GekhtmanPursuit.unique_shortest_fiber_geodesic": [
+        "GekhtmanPursuit.Sanity.cyclic_pursuit_infinite_winding_nonvacuous",
+        "GekhtmanPursuit.Sanity.gekhtman_metric_smooth_and_ge_one_nonvacuous",
+        "GekhtmanPursuit.Sanity.pursuit_velocity_asymptotic_nonvacuous",
+        "GekhtmanPursuit.Sanity.unique_shortest_fiber_geodesic_nonvacuous"
+      ]
+    },
+    "surface": [
+      "GekhtmanPursuit.IsClosedGeodesic",
+      "GekhtmanPursuit.WarpedMetric",
+      "GekhtmanPursuit.WarpedMetric.mk",
+      "GekhtmanPursuit.BasePoint",
+      "GekhtmanPursuit.t3Shift",
+      "GekhtmanPursuit.T3Point",
+      "GekhtmanPursuit.gekhtmanWarp",
+      "GekhtmanPursuit.wrapPi",
+      "GekhtmanPursuit.chiCutoff",
+      "GekhtmanPursuit.curveLength",
+      "GekhtmanPursuit.gNorm",
+      "GekhtmanPursuit.gNormSq",
+      "GekhtmanPursuit.IsUniqueShortestGeodesic",
+      "GekhtmanPursuit.IsShortestGeodesic",
+      "GekhtmanPursuit.IsConstSpeed",
+      "GekhtmanPursuit.IsC1Curve",
+      "GekhtmanPursuit.baseGrad",
+      "GekhtmanPursuit.IsCyclicPursuit",
+      "GekhtmanPursuit.t3Dist",
+      "GekhtmanPursuit.HasInjRadius",
+      "GekhtmanPursuit.ConvergesModRot",
+      "GekhtmanPursuit.IsT3Loop",
+      "GekhtmanPursuit.pursuitLoop"
+    ],
+    "domain_model_surface": [
+      "GekhtmanPursuit.IsClosedGeodesic",
+      "GekhtmanPursuit.WarpedMetric",
+      "GekhtmanPursuit.BasePoint",
+      "GekhtmanPursuit.t3Shift",
+      "GekhtmanPursuit.T3Point",
+      "GekhtmanPursuit.gekhtmanWarp",
+      "GekhtmanPursuit.wrapPi",
+      "GekhtmanPursuit.chiCutoff",
+      "GekhtmanPursuit.curveLength",
+      "GekhtmanPursuit.gNorm",
+      "GekhtmanPursuit.gNormSq",
+      "GekhtmanPursuit.IsUniqueShortestGeodesic",
+      "GekhtmanPursuit.IsShortestGeodesic",
+      "GekhtmanPursuit.IsConstSpeed",
+      "GekhtmanPursuit.IsC1Curve",
+      "GekhtmanPursuit.baseGrad",
+      "GekhtmanPursuit.IsCyclicPursuit",
+      "GekhtmanPursuit.t3Dist",
+      "GekhtmanPursuit.HasInjRadius",
+      "GekhtmanPursuit.ConvergesModRot",
+      "GekhtmanPursuit.IsT3Loop",
+      "GekhtmanPursuit.pursuitLoop"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "GekhtmanPursuit.IsC1Curve",
+        "details": [
+          "deriv"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "GekhtmanPursuit.IsClosedGeodesic",
+        "details": [
+          "deriv"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "GekhtmanPursuit.IsConstSpeed",
+        "details": [
+          "deriv"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+        "details": [
+          "deriv"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "GekhtmanPursuit.baseGrad",
+        "details": [
+          "deriv"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "GekhtmanPursuit.curveLength",
+        "details": [
+          "deriv",
+          "intervalIntegral"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GekhtmanPursuit.cyclic_pursuit_infinite_winding",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "GekhtmanPursuit.gNorm",
+        "details": [
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GekhtmanPursuit.gekhtmanWarp",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "GekhtmanPursuit.pursuitLoop",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GekhtmanPursuit.pursuit_velocity_asymptotic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "GekhtmanPursuit.pursuit_velocity_asymptotic",
+        "details": [
+          "deriv"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "GekhtmanPursuit.t3Dist",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GekhtmanPursuit.unique_shortest_fiber_geodesic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GekhtmanPursuit.wrapPi",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.IsT3Loop"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_fiber_geodesic_isT3Loop",
+        "statement": "∀ (y₀ z₀ : ℝ), GekhtmanPursuit.IsT3Loop fun (s : ℝ) => (0, y₀, z₀ + 2 * Real.pi * s)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.chiCutoff"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_chiCutoff_values",
+        "statement": "GekhtmanPursuit.chiCutoff 0 = 1 ∧ GekhtmanPursuit.chiCutoff 1 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.gekhtmanWarp"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_gekhtmanWarp_concrete_value",
+        "statement": "GekhtmanPursuit.gekhtmanWarp (1 / 4, 4) = 1 + Real.exp (-4)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.WarpedMetric",
+          "GekhtmanPursuit.WarpedMetric.warp"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_warpedMetric_nonpos",
+        "statement": "¬∃ (M : GekhtmanPursuit.WarpedMetric), M.warp (0, 0) ≤ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.curveLength",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_curveLength_const",
+        "statement": "(GekhtmanPursuit.curveLength GekhtmanPursuit.Sanity.flatMetric fun (x : ℝ) => (0, 0, 0)) ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.BasePoint",
+          "GekhtmanPursuit.baseGrad"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_baseGrad_const",
+        "statement": "GekhtmanPursuit.baseGrad (fun (x : GekhtmanPursuit.BasePoint) => 1) (0, 0) = (0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.WarpedMetric",
+          "GekhtmanPursuit.BasePoint",
+          "GekhtmanPursuit.WarpedMetric.warp",
+          "GekhtmanPursuit.gekhtmanWarp"
+        ],
+        "name": "GekhtmanPursuit.Sanity.pursuit_velocity_asymptotic_nonvacuous",
+        "statement": "∃ (M : GekhtmanPursuit.WarpedMetric) (_ : M.warp = GekhtmanPursuit.gekhtmanWarp), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.BasePoint",
+          "GekhtmanPursuit.baseGrad"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_baseGrad_const",
+        "statement": "GekhtmanPursuit.baseGrad (fun (x : GekhtmanPursuit.BasePoint) => 1) (0, 0) ≠ (1, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.curveLength",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_curveLength_const",
+        "statement": "(GekhtmanPursuit.curveLength GekhtmanPursuit.Sanity.flatMetric fun (x : ℝ) => (0, 0, 0)) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.wrapPi",
+          "GekhtmanPursuit.gekhtmanWarp"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_gekhtmanWarp_at_zero",
+        "statement": "GekhtmanPursuit.wrapPi 0 = 0 ∧ GekhtmanPursuit.gekhtmanWarp (0, 0) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.t3Dist"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_antipodal_y_dist_not_lt_pi",
+        "statement": "∀ (M : GekhtmanPursuit.WarpedMetric), ¬GekhtmanPursuit.t3Dist M (0, 0, 0) (0, Real.pi, 0) < Real.pi"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.WarpedMetric",
+          "GekhtmanPursuit.BasePoint",
+          "GekhtmanPursuit.WarpedMetric.warp",
+          "GekhtmanPursuit.gekhtmanWarp"
+        ],
+        "name": "GekhtmanPursuit.Sanity.unique_shortest_fiber_geodesic_nonvacuous",
+        "statement": "∃ (M : GekhtmanPursuit.WarpedMetric) (_ : M.warp = GekhtmanPursuit.gekhtmanWarp), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.WarpedMetric",
+          "GekhtmanPursuit.BasePoint",
+          "GekhtmanPursuit.WarpedMetric.warp",
+          "GekhtmanPursuit.gekhtmanWarp",
+          "GekhtmanPursuit.t3Dist"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_t3Dist_self",
+        "statement": "∀ (p : GekhtmanPursuit.T3Point), ∃ (M : GekhtmanPursuit.WarpedMetric), M.warp = GekhtmanPursuit.gekhtmanWarp ∧ GekhtmanPursuit.t3Dist M p p = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.gNormSq",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_gNormSq_flat",
+        "statement": "GekhtmanPursuit.gNormSq GekhtmanPursuit.Sanity.flatMetric (0, 0, 0) (1, 0, 0) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.BasePoint",
+          "GekhtmanPursuit.gekhtmanWarp"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_gekhtmanWarp_not_const_one",
+        "statement": "¬∀ (b : GekhtmanPursuit.BasePoint), GekhtmanPursuit.gekhtmanWarp b = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.IsShortestGeodesic"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_wrong_endpoint_not_shortest",
+        "statement": "∀ (M : GekhtmanPursuit.WarpedMetric), ¬GekhtmanPursuit.IsShortestGeodesic M (0, 0, 0) (0, 0, 0) fun (x : ℝ) => (1, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.WarpedMetric",
+          "GekhtmanPursuit.BasePoint",
+          "GekhtmanPursuit.WarpedMetric.warp",
+          "GekhtmanPursuit.gekhtmanWarp",
+          "GekhtmanPursuit.HasInjRadius"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_hasInjRadius_gekhtman",
+        "statement": "∃ (M : GekhtmanPursuit.WarpedMetric) (r : ℝ), M.warp = GekhtmanPursuit.gekhtmanWarp ∧ GekhtmanPursuit.HasInjRadius M r"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.IsC1Curve"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_isC1Curve_const",
+        "statement": "GekhtmanPursuit.IsC1Curve fun (x : ℝ) => (0, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.IsCyclicPursuit",
+          "GekhtmanPursuit.Sanity.flatMetric",
+          "GekhtmanPursuit.Sanity.sanity_neg_isCyclicPursuit_const._proof_2"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_isCyclicPursuit_const",
+        "statement": "¬GekhtmanPursuit.IsCyclicPursuit GekhtmanPursuit.Sanity.flatMetric 1 GekhtmanPursuit.Sanity.sanity_neg_isCyclicPursuit_const._proof_2 (fun (x : Fin 1) (x_1 : ℝ) => (0, 0, 0)) fun (x : Fin 1) (x_1 x_2 : ℝ) => (0, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.IsConstSpeed",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_isConstSpeed_const",
+        "statement": "GekhtmanPursuit.IsConstSpeed GekhtmanPursuit.Sanity.flatMetric (fun (x : ℝ) => (0, 0, 0)) 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.IsClosedGeodesic",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_isClosedGeodesic_const",
+        "statement": "¬GekhtmanPursuit.IsClosedGeodesic GekhtmanPursuit.Sanity.flatMetric fun (x : ℝ) => (0, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.chiCutoff"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_chiCutoff_zero",
+        "statement": "GekhtmanPursuit.chiCutoff 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.WarpedMetric",
+          "GekhtmanPursuit.T3Point",
+          "GekhtmanPursuit.IsClosedGeodesic",
+          "GekhtmanPursuit.IsT3Loop"
+        ],
+        "name": "GekhtmanPursuit.Sanity.refutation_gekhtman_conjecture_4_1_nonvacuous",
+        "statement": "∃ (M : GekhtmanPursuit.WarpedMetric) (N : ℕ) (_ : 3 ≤ N) (α : ℝ → GekhtmanPursuit.T3Point) (_ : GekhtmanPursuit.IsClosedGeodesic M α) (_ : GekhtmanPursuit.IsT3Loop α), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.IsUniqueShortestGeodesic",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_isUniqueShortestGeodesic_wrong",
+        "statement": "¬GekhtmanPursuit.IsUniqueShortestGeodesic GekhtmanPursuit.Sanity.flatMetric (0, 0, 0) (0, 0, 0) fun (x : ℝ) => (1, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.wrapPi"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_wrapPi_zero",
+        "statement": "GekhtmanPursuit.wrapPi 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.WarpedMetric",
+          "GekhtmanPursuit.IsClosedGeodesic"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_isClosedGeodesic_fiber",
+        "statement": "∃ (M : GekhtmanPursuit.WarpedMetric), GekhtmanPursuit.IsClosedGeodesic M fun (s : ℝ) => (0, 0, 2 * Real.pi * s)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.ConvergesModRot",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_convergesModRot_flat",
+        "statement": "GekhtmanPursuit.ConvergesModRot GekhtmanPursuit.Sanity.flatMetric (fun (x x_1 : ℝ) => (0, 0, 0)) fun (x : ℝ) => (0, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.gNorm",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_gNorm_flat",
+        "statement": "GekhtmanPursuit.gNorm GekhtmanPursuit.Sanity.flatMetric (0, 0, 0) (1, 0, 0) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.WarpedMetric",
+          "GekhtmanPursuit.T3Point",
+          "GekhtmanPursuit.IsUniqueShortestGeodesic"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_isUniqueShortestGeodesic",
+        "statement": "∃ (M : GekhtmanPursuit.WarpedMetric) (h : ℝ) (γ : ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsUniqueShortestGeodesic M (0, 0, 0) (0, 0, h) γ"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.gNormSq",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_gNormSq_flat",
+        "statement": "GekhtmanPursuit.gNormSq GekhtmanPursuit.Sanity.flatMetric (0, 0, 0) (1, 0, 0) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.WarpedMetric",
+          "GekhtmanPursuit.BasePoint",
+          "GekhtmanPursuit.WarpedMetric.warp",
+          "GekhtmanPursuit.gekhtmanWarp"
+        ],
+        "name": "GekhtmanPursuit.Sanity.cyclic_pursuit_infinite_winding_nonvacuous",
+        "statement": "∃ (M : GekhtmanPursuit.WarpedMetric) (_ : M.warp = GekhtmanPursuit.gekhtmanWarp), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.gNorm",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_gNorm_flat",
+        "statement": "GekhtmanPursuit.gNorm GekhtmanPursuit.Sanity.flatMetric (0, 0, 0) (1, 0, 0) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.IsT3Loop"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_linear_not_isT3Loop",
+        "statement": "¬GekhtmanPursuit.IsT3Loop fun (s : ℝ) => (0, s, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.T3Point",
+          "GekhtmanPursuit.t3Shift"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_t3Shift_zero",
+        "statement": "GekhtmanPursuit.t3Shift (0, 0, 0) (0, 0, 0) = (0, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.ConvergesModRot",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_convergesModRot_antipodal",
+        "statement": "¬GekhtmanPursuit.ConvergesModRot GekhtmanPursuit.Sanity.flatMetric (fun (x x_1 : ℝ) => (0, 0, 0)) fun (x : ℝ) => (0, Real.pi, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.IsConstSpeed",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_isConstSpeed_const",
+        "statement": "¬GekhtmanPursuit.IsConstSpeed GekhtmanPursuit.Sanity.flatMetric (fun (x : ℝ) => (0, 0, 0)) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.WarpedMetric",
+          "GekhtmanPursuit.BasePoint",
+          "GekhtmanPursuit.WarpedMetric.warp",
+          "GekhtmanPursuit.gekhtmanWarp"
+        ],
+        "name": "GekhtmanPursuit.Sanity.gekhtman_metric_smooth_and_ge_one_nonvacuous",
+        "statement": "∃ (M : GekhtmanPursuit.WarpedMetric) (_ : M.warp = GekhtmanPursuit.gekhtmanWarp), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.IsC1Curve"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_isC1Curve_step",
+        "statement": "¬GekhtmanPursuit.IsC1Curve fun (s : ℝ) => (if s ≤ 0 then 0 else 1, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.T3Point",
+          "GekhtmanPursuit.pursuitLoop",
+          "GekhtmanPursuit.Sanity.sanity_neg_isCyclicPursuit_const._proof_2"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_pursuitLoop_const",
+        "statement": "GekhtmanPursuit.pursuitLoop 1 GekhtmanPursuit.Sanity.sanity_neg_isCyclicPursuit_const._proof_2 (fun (x : Fin 1) (x_1 x_2 : ℝ) => (0, 0, 0)) 0 0 = (0, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.T3Point",
+          "GekhtmanPursuit.pursuitLoop",
+          "GekhtmanPursuit.Sanity.sanity_neg_isCyclicPursuit_const._proof_2"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_pursuitLoop_const",
+        "statement": "GekhtmanPursuit.pursuitLoop 1 GekhtmanPursuit.Sanity.sanity_neg_isCyclicPursuit_const._proof_2 (fun (x : Fin 1) (x_1 x_2 : ℝ) => (0, 0, 0)) 0 0 ≠ (1, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.IsShortestGeodesic",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_pos_isShortestGeodesic_const",
+        "statement": "GekhtmanPursuit.IsShortestGeodesic GekhtmanPursuit.Sanity.flatMetric (0, 0, 0) (0, 0, 0) fun (x : ℝ) => (0, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.T3Point",
+          "GekhtmanPursuit.t3Shift"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_t3Shift_unit",
+        "statement": "GekhtmanPursuit.t3Shift (0, 0, 0) (1, 0, 0) ≠ (0, 0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GekhtmanPursuit.WarpedMetric",
+          "GekhtmanPursuit.T3Point",
+          "GekhtmanPursuit.IsCyclicPursuit",
+          "GekhtmanPursuit.Sanity.sanity_refutation_excludes_all_closed_geodesics._proof_2",
+          "GekhtmanPursuit.IsClosedGeodesic",
+          "GekhtmanPursuit.ConvergesModRot",
+          "GekhtmanPursuit.pursuitLoop"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_refutation_excludes_all_closed_geodesics",
+        "statement": "∃ (M : GekhtmanPursuit.WarpedMetric) (N : ℕ) (hN : 3 ≤ N) (agent : Fin N → ℝ → GekhtmanPursuit.T3Point) (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsCyclicPursuit M N ⋯ agent seg ∧ ∀ (α : ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsClosedGeodesic M α → ¬GekhtmanPursuit.ConvergesModRot M (GekhtmanPursuit.pursuitLoop N ⋯ seg) α"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GekhtmanPursuit.HasInjRadius",
+          "GekhtmanPursuit.Sanity.flatMetric"
+        ],
+        "name": "GekhtmanPursuit.Sanity.sanity_neg_hasInjRadius_flat_gt_pi",
+        "statement": "¬GekhtmanPursuit.HasInjRadius GekhtmanPursuit.Sanity.flatMetric (Real.pi + 1)"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "GekhtmanPursuit.Sanity.refutation_gekhtman_conjecture_4_1_nonvacuous",
+        "GekhtmanPursuit.Sanity.sanity_chiCutoff_values",
+        "GekhtmanPursuit.Sanity.sanity_fiber_geodesic_isT3Loop",
+        "GekhtmanPursuit.Sanity.sanity_gekhtmanWarp_at_zero",
+        "GekhtmanPursuit.Sanity.sanity_gekhtmanWarp_concrete_value",
+        "GekhtmanPursuit.Sanity.sanity_pos_baseGrad_const",
+        "GekhtmanPursuit.Sanity.sanity_pos_convergesModRot_flat",
+        "GekhtmanPursuit.Sanity.sanity_pos_curveLength_const",
+        "GekhtmanPursuit.Sanity.sanity_pos_gNormSq_flat",
+        "GekhtmanPursuit.Sanity.sanity_pos_gNorm_flat",
+        "GekhtmanPursuit.Sanity.sanity_pos_hasInjRadius_gekhtman",
+        "GekhtmanPursuit.Sanity.sanity_pos_isC1Curve_const",
+        "GekhtmanPursuit.Sanity.sanity_pos_isClosedGeodesic_fiber",
+        "GekhtmanPursuit.Sanity.sanity_pos_isConstSpeed_const",
+        "GekhtmanPursuit.Sanity.sanity_pos_isShortestGeodesic_const",
+        "GekhtmanPursuit.Sanity.sanity_pos_isUniqueShortestGeodesic",
+        "GekhtmanPursuit.Sanity.sanity_pos_pursuitLoop_const",
+        "GekhtmanPursuit.Sanity.sanity_pos_t3Shift_zero",
+        "GekhtmanPursuit.Sanity.sanity_refutation_excludes_all_closed_geodesics",
+        "GekhtmanPursuit.Sanity.sanity_t3Dist_self"
+      ],
+      "negative": [
+        "GekhtmanPursuit.Sanity.sanity_antipodal_y_dist_not_lt_pi",
+        "GekhtmanPursuit.Sanity.sanity_gekhtmanWarp_not_const_one",
+        "GekhtmanPursuit.Sanity.sanity_linear_not_isT3Loop",
+        "GekhtmanPursuit.Sanity.sanity_neg_baseGrad_const",
+        "GekhtmanPursuit.Sanity.sanity_neg_chiCutoff_zero",
+        "GekhtmanPursuit.Sanity.sanity_neg_convergesModRot_antipodal",
+        "GekhtmanPursuit.Sanity.sanity_neg_curveLength_const",
+        "GekhtmanPursuit.Sanity.sanity_neg_gNormSq_flat",
+        "GekhtmanPursuit.Sanity.sanity_neg_gNorm_flat",
+        "GekhtmanPursuit.Sanity.sanity_neg_hasInjRadius_flat_gt_pi",
+        "GekhtmanPursuit.Sanity.sanity_neg_isC1Curve_step",
+        "GekhtmanPursuit.Sanity.sanity_neg_isClosedGeodesic_const",
+        "GekhtmanPursuit.Sanity.sanity_neg_isConstSpeed_const",
+        "GekhtmanPursuit.Sanity.sanity_neg_isCyclicPursuit_const",
+        "GekhtmanPursuit.Sanity.sanity_neg_isUniqueShortestGeodesic_wrong",
+        "GekhtmanPursuit.Sanity.sanity_neg_pursuitLoop_const",
+        "GekhtmanPursuit.Sanity.sanity_neg_t3Shift_unit",
+        "GekhtmanPursuit.Sanity.sanity_neg_wrapPi_zero",
+        "GekhtmanPursuit.Sanity.sanity_wrong_endpoint_not_shortest"
+      ]
+    }
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "c37b788615fcc567e5bf8e5dc84b854f6c1e1e1f5ba04b68e14ff4d27a59483a",
+      "reader_sha256": "b384a30dec9d44cc08b29e5ba203dce3136059b2bc8594bc8bb2983b4d8dcb7a",
+      "reason": "manifest-name-sync"
+    }
+  }
+}

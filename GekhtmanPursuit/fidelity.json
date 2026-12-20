@@ -1,0 +1,403 @@
+{
+  "schema_version": 2,
+  "target": "GekhtmanPursuit",
+  "discipline": "pure-math",
+  "sources_sha256": "9ccc17d6789dd9c50ba56ae9617b62cbdceaeceac73002e44f1720fb049c6f36",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 121,
+    "specification_definitions": 22,
+    "compared_theorems": 5,
+    "supporting": 116,
+    "note": "axiom_reports counts standalone #print axioms queries in GekhtmanPursuit/Verify.lean. These cover 5 compared and 116 supporting declarations. They exclude Sanity.lean theorems and unqueried internal helpers. The 22 specification definitions are counted separately."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "Constructs the smooth (`C^∞`) `2π`-periodic warped-product Riemannian metric `g = dx² + dy² + a(x, y)² dz²` on `T³` with `1 ≤ a ≤ 2`, exact local formula `1 + exp(-1/x)(1 + (4/5) sin(y - 1/x))` on `0 < x < 1/2`, and closed fiber geodesics `s ↦ (0, y₀, z₀ + 2π s)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one",
+      "lean_statement_sha256": "de36a261c75d72964c4747c023dbcc623b60fb5b584931a62084c96a41479125",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "Proves existence and strict global uniqueness across all `C¹` curves in all homotopy classes of the minimizing constant-speed geodesic segment from `(b, z)` to `(b, z + h)` for all sufficiently large `N ≥ 3` (`h = 2π / N`), with length in `[h, h a(b)]`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "GekhtmanPursuit.unique_shortest_fiber_geodesic",
+      "lean_statement_sha256": "5337d0ce9a0255f20ea11320cefa1cec889632d08f635c086249dd00b2ed0b95",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GekhtmanPursuit.Sanity.unique_shortest_fiber_geodesic_nonvacuous"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "Proves the uniform asymptotic `V(b) = -(h / 2) ∇a(b) + o(exp(-1/x))` as `x ↓ 0`, uniformly in `y`, for the actual minimizing geodesic initial tangent direction (eq. (1) of `evidence/proof.md`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "GekhtmanPursuit.pursuit_velocity_asymptotic",
+      "lean_statement_sha256": "c15ad5f71320cca48996f2d520902c4d897617536afa9074ca908e5ea1690e55",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GekhtmanPursuit.Sanity.pursuit_velocity_asymptotic_nonvacuous"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "Proves global existence of a non-colliding symmetric `N`-agent cyclic geodesic pursuit solution on `(T³, M)` admissible below a global injectivity-radius lower bound `r ≤ inj(T³, M)` (`HasInjRadius M r` with `t3Dist < r` for all `t ≥ 0`), with consecutive segment lengths `≥ 2π / N`, `0 < x(t)` for all `t ≥ 0`, `y(t) → +∞`, and `x(t) → 0⁺`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "GekhtmanPursuit.cyclic_pursuit_infinite_winding",
+      "lean_statement_sha256": "ad3a03af193dc67cd4ad413e868d3d75cbafbb1f600be9442687c6b9d1f0c460",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GekhtmanPursuit.Sanity.cyclic_pursuit_infinite_winding_nonvacuous"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "Full refutation of Conjecture 4.1 on compact smooth Riemannian manifolds: existence of a smooth warped-product 3-torus `(T³, M)`, `N ≥ 3`, and a global non-collapsing cyclic geodesic pursuit solution admissible below a global injectivity-radius lower bound `r ≤ inj(T³, M)` (`HasInjRadius M r` with `t3Dist < r` for all `t ≥ 0`), with equal consecutive segment lengths `curveLength M (seg i t) = curveLength M (seg j t)` at every `t ≥ 0` (so `pursuitLoop` is constant-speed on `ℝ / ℤ`), total pursuit loop length `≥ 2π` for all `t ≥ 0`, such that for every `y* ∈ ℝ` there exist times `seq k → +∞` and a fiber phase `z* ∈ ℝ` for which `s ↦ (0, y*, z* + 2π s)` is a closed geodesic and `pursuitLoop` converges uniformly on `[0, 1]` to it along `seq`, and `pursuitLoop` fails to converge modulo parameter-circle rotations to any loop `α` on `T³` (and in particular to any closed geodesic).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "GekhtmanPursuit.refutation_gekhtman_conjecture_4_1",
+      "lean_statement_sha256": "0dda92fc4782691b6f702a6e24c7538734597028ca94735dd448e89e4659cdf3",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "GekhtmanPursuit.IsC1Curve",
+      "kind": "junk_value_api",
+      "justification": "HasDerivAt γ (deriv γ s) s requires an actual derivative at each s in [0,1]. A default zero at a point of nondifferentiability cannot furnish this proof. ContinuousOn then controls the derivative up to the endpoints."
+    },
+    {
+      "declaration": "GekhtmanPursuit.IsClosedGeodesic",
+      "kind": "junk_value_api",
+      "justification": "ContDiff ℝ 2 α gives differentiable velocity components. The smooth warp has both partials and its squared composition with the base times the vertical velocity is C¹. All second derivatives and the momentum derivative therefore exist."
+    },
+    {
+      "declaration": "GekhtmanPursuit.IsConstSpeed",
+      "kind": "junk_value_api",
+      "justification": "A bare speed equality would allow missing derivatives at speed zero."
+    },
+    {
+      "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+      "kind": "division_operator",
+      "justification": "For each i and t ≥ 0 a separate conjunct gives 0 < curveLength M (seg i t). This covers both the right derivative at zero and the full derivative at every positive time."
+    },
+    {
+      "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+      "kind": "junk_value_api",
+      "justification": "For every relevant i,t the unique shortest segment is C¹ with a full derivative at segment parameter zero. The time equations require HasDerivWithinAt or HasDerivAt, so an undefined time derivative cannot pass."
+    },
+    {
+      "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+      "kind": "modulo_operator",
+      "justification": "The proof hN supplies 0 < N. For i < N the natural remainder of i+1 is i+1 until the last agent, then zero. Nat.mod_lt supplies the index bound. C4 and C5 require N ≥ 3."
+    },
+    {
+      "declaration": "GekhtmanPursuit.baseGrad",
+      "kind": "junk_value_api",
+      "justification": "The C3 argument is M.warp. Each slice is a composition of the smooth warp with an affine coordinate inclusion, so both derivatives exist wherever used."
+    },
+    {
+      "declaration": "GekhtmanPursuit.curveLength",
+      "kind": "junk_value_api",
+      "justification": "Every competitor in t3Dist or the minimizing inequality has IsC1Curve, as do all selected segments via IsShortestGeodesic. Continuous velocity, curve and warp give continuous speed by the polynomial and square root formulas. It is interval integrable on [0,1]."
+    },
+    {
+      "declaration": "GekhtmanPursuit.cyclic_pursuit_infinite_winding",
+      "kind": "division_operator",
+      "justification": "The existential proof 3 ≤ N makes the real cast of N positive. The offset i·2π/N and the length lower bound use the same strictly positive real step."
+    },
+    {
+      "declaration": "GekhtmanPursuit.gNorm",
+      "kind": "junk_value_api",
+      "justification": "The radicand is the sum of two real squares and a product of two real squares, hence nonnegative. Strict warp positivity makes zero equivalent to the zero tangent vector."
+    },
+    {
+      "declaration": "GekhtmanPursuit.gekhtmanWarp",
+      "kind": "division_operator",
+      "justification": "The coefficient 4/5 is real with positive denominator. At wrapped x = 0, expNegInvGlue 0 = 0 annihilates the entire sine term, so the inverse convention cannot change the value 1. On the active positive side the inverse is ordinary."
+    },
+    {
+      "declaration": "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one",
+      "kind": "division_operator",
+      "justification": "The strip condition uses real 1/2. Both −1/x and 1/x are under 0 < x, and the coefficient denominator 5 is positive. The global warp equality handles x = 0 separately."
+    },
+    {
+      "declaration": "GekhtmanPursuit.pursuitLoop",
+      "kind": "nat_truncating_sub",
+      "justification": "hN ensures N ≥ 1, so N − 1 is the true last index. Even for negative s, u = s − floor(s) lies in [0,1), so floor(Nu) lies from 0 through N − 1. The local subtraction Nu − j is real and gives zero at each join."
+    },
+    {
+      "declaration": "GekhtmanPursuit.pursuit_velocity_asymptotic",
+      "kind": "division_operator",
+      "justification": "N ≥ N₀ ≥ 3, x > 0 and 2 > 0. A length-zero constant-speed C¹ minimizer would have zero derivative everywhere by positive definiteness, hence be constant. Its vertical displacement h + 2πk cannot be zero since 0 < h < 2π and k is integral. Thus L > 0 independently of any choice of threshold in C2."
+    },
+    {
+      "declaration": "GekhtmanPursuit.pursuit_velocity_asymptotic",
+      "kind": "junk_value_api",
+      "justification": "IsShortestGeodesic includes IsC1Curve at 0, so both components of deriv γ 0 are actual initial velocities. The base gradient also has genuine derivatives by M.smooth."
+    },
+    {
+      "declaration": "GekhtmanPursuit.t3Dist",
+      "kind": "junk_value_api",
+      "justification": "The straight lifted segment from p to q with zero shift is an admissible C¹ competitor for every pair. All candidate lengths are nonnegative by the forward integral of a nonnegative norm. The real infimum is thus taken over a nonempty set bounded below."
+    },
+    {
+      "declaration": "GekhtmanPursuit.unique_shortest_fiber_geodesic",
+      "kind": "division_operator",
+      "justification": "For each quantified N, N ≥ N₀ ≥ 3. The positive real cast makes h = 2π/N positive, at most 2π/3 and strictly smaller than a full turn."
+    },
+    {
+      "declaration": "GekhtmanPursuit.wrapPi",
+      "kind": "division_operator",
+      "justification": "Real.pi_pos gives 2π > 0. The real quotient is well defined before rounding, including at zero and negative angles. The subtracted integer multiple is cast back to ℝ."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "GekhtmanPursuit.BasePoint",
+      "discipline": "pure-math",
+      "canonical_reference": "A. Hatcher, Algebraic Topology, §1.3, covering spaces and path lifting. Product cover of two circles.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "An arbitrary real pair lifts the base. Its second coordinate may wind without bound. The warp descends by periodicity in both variables."
+    },
+    {
+      "decl": "GekhtmanPursuit.T3Point",
+      "discipline": "pure-math",
+      "canonical_reference": "A. Hatcher, Algebraic Topology, §1.3, covering spaces and path lifting. Universal cover of the three-torus.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Equality is equality of real triples. Paths start at a specified lift, endpoints range over the lattice orbit and distances compare projections. Distinct triples can represent the same torus point."
+    },
+    {
+      "decl": "GekhtmanPursuit.t3Shift",
+      "discipline": "pure-math",
+      "canonical_reference": "A. Hatcher, Algebraic Topology, §1.3, covering spaces and path lifting. Deck group of the product circle cover.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Independent signed integers act by addition of 2π in each coordinate per turn. This covers every lift of the same endpoint and preserves the metric."
+    },
+    {
+      "decl": "GekhtmanPursuit.WarpedMetric",
+      "discipline": "pure-math",
+      "canonical_reference": "J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., Riemannian metrics and warped products. D. Gekhtman, Cyclic Pursuit on Compact Manifolds, arXiv:1602.03259v5, §4, Conjecture 4.1, Pacific J. Math. 289(1) (2017), 153–168, doi:10.2140/pjm.2017.289.153.",
+      "restrictions": [
+        "The example uses a smooth warped-product Riemannian metric on a compact 3-torus."
+      ],
+      "stated_in": [
+        "definition",
+        "README.md",
+        "project.description"
+      ],
+      "fidelity": "qualified",
+      "notes": "The constructor takes one function, smoothness at the embedded infinity order, two periods and strict positivity. The resulting diagonal tensor descends to the compact quotient. The tighter bounds belong to C1.",
+      "restriction_excerpts": [
+        "Smooth (`C^∞`) warped-product Riemannian metric `dx² + dy² + warp(x, y)² dz²` on\nthe compact 3-torus `T³ = (ℝ / 2πℤ)³`.",
+        "smooth (`C^∞`) compact warped-product 3-torus `(T³, dx² + dy² + a(x, y)² dz²)`",
+        "smooth warped-product 3-torus (T^3, dx^2 + dy^2 + a(x, y)^2 dz^2)"
+      ]
+    },
+    {
+      "decl": "GekhtmanPursuit.gNormSq",
+      "discipline": "pure-math",
+      "canonical_reference": "J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., Metric tensors and squared speed.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The quadratic form is diag(1,1,a²) on coordinate velocities, positive definite since a > 0. No ambient product norm is substituted."
+    },
+    {
+      "decl": "GekhtmanPursuit.gNorm",
+      "discipline": "pure-math",
+      "canonical_reference": "J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., Riemannian vector length.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The nonnegative root of the metric quadratic form is homogeneous in speed and vanishes precisely for the zero vector."
+    },
+    {
+      "decl": "GekhtmanPursuit.IsC1Curve",
+      "discipline": "pure-math",
+      "canonical_reference": "Standard real analysis, C¹ paths on a closed interval and tangent extension.",
+      "restrictions": [
+        "The representative on ℝ must have two-sided derivatives even at 0 and 1."
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "The derivative exists everywhere on the interval and is continuous relative to it. Any standard one-sided C¹ path extends by its two affine endpoint tangents without changing its length or endpoint velocities."
+    },
+    {
+      "decl": "GekhtmanPursuit.curveLength",
+      "discipline": "pure-math",
+      "canonical_reference": "J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., Arc length of C¹ paths.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "On the C¹ competitors and segments the integral of the continuous metric speed has the standard value. A zero velocity is allowed. The formula alone does not assign geometric length to arbitrary irregular maps."
+    },
+    {
+      "decl": "GekhtmanPursuit.IsConstSpeed",
+      "discipline": "pure-math",
+      "canonical_reference": "J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., Constant-speed parametrization.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "It tests speed L pointwise including both endpoints. The shortest-segment predicate supplies differentiability separately and takes L equal to length because the interval has width one."
+    },
+    {
+      "decl": "GekhtmanPursuit.IsShortestGeodesic",
+      "discipline": "pure-math",
+      "canonical_reference": "J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., Length minimization and normal neighborhoods. D. Gekhtman, Cyclic Pursuit on Compact Manifolds, arXiv:1602.03259v5, §4, Conjecture 4.1, Pacific J. Math. 289(1) (2017), 153–168, doi:10.2140/pjm.2017.289.153, eq. (2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Fix the starting lift and allow all terminal shifts for both the candidate and competitors. Only the candidate must have constant speed. A constant-speed minimizer is locally a normal geodesic, including the stationary case at equal points."
+    },
+    {
+      "decl": "GekhtmanPursuit.IsUniqueShortestGeodesic",
+      "discipline": "pure-math",
+      "canonical_reference": "J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., Uniqueness of minimizing geodesic segments. A. Hatcher, Algebraic Topology, §1.3, covering spaces and path lifting. ",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "EqOn compares all constant-speed minimizers on the closed interval. Lifts with the same start are unique. Competitors traversing the same image at variable speed need not agree at matching times."
+    },
+    {
+      "decl": "GekhtmanPursuit.t3Dist",
+      "discipline": "pure-math",
+      "canonical_reference": "J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., Riemannian distance and Hopf–Rinow. A. Hatcher, Algebraic Topology, §1.3, covering spaces and path lifting. ",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Every lifted competitor projects isometrically along the path and every minimizing geodesic lifts. Compactness supplies a smooth minimizer, so the C¹ infimum equals the ordinary distance, with zero between deck-equivalent triples."
+    },
+    {
+      "decl": "GekhtmanPursuit.HasInjRadius",
+      "discipline": "pure-math",
+      "canonical_reference": "J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., Cut locus and injectivity radius. D. Gekhtman, Cyclic Pursuit on Compact Manifolds, arXiv:1602.03259v5, §4, Conjecture 4.1, Pacific J. Math. 289(1) (2017), 153–168, doi:10.2140/pjm.2017.289.153, initial separation in §4.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "One r > 0 covers every pair with d < r, with no condition at equality. For fixed p the unique minimizing initial vector varies continuously on the open ball. Invariance of domain and closedness relative to the tangent ball give the entire tangent ball, excluding earlier cuts. This characterizes a lower bound, without asserting maximality."
+    },
+    {
+      "decl": "GekhtmanPursuit.IsClosedGeodesic",
+      "discipline": "pure-math",
+      "canonical_reference": "J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., Geodesic equation for a warped product. D. Gekhtman, Cyclic Pursuit on Compact Manifolds, arXiv:1602.03259v5, §4, Conjecture 4.1, Pacific J. Math. 289(1) (2017), 153–168, doi:10.2140/pjm.2017.289.153.",
+      "restrictions": [
+        "Period one in the quotient with a nonzero deck shift."
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "The C² equations are B″ = a ∇a (Z′)² and (a²Z′)′ = 0. A zero shift forces constant Z by conserved momentum and then a periodic affine base is constant. The displayed fibers use shift (0,0,1). C5 rules out limits even with zero shift."
+    },
+    {
+      "decl": "GekhtmanPursuit.IsCyclicPursuit",
+      "discipline": "pure-math",
+      "canonical_reference": "D. Gekhtman, Cyclic Pursuit on Compact Manifolds, arXiv:1602.03259v5, §4, Conjecture 4.1, Pacific J. Math. 289(1) (2017), 153–168, doi:10.2140/pjm.2017.289.153, eq. (2) and the two capture rules.",
+      "restrictions": [
+        "All successor lengths stay positive and strictly below one global injectivity-radius bound at every nonnegative time."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "The successor wraps in Fin N. A minimizing segment on the unit interval has initial velocity log_p(q), divided by its positive length here. Time zero uses a right derivative. The smooth off-diagonal law inside the radius gives smooth motion. The two capture implications have false antecedents."
+    },
+    {
+      "decl": "GekhtmanPursuit.pursuitLoop",
+      "discipline": "pure-math",
+      "canonical_reference": "D. Gekhtman, Cyclic Pursuit on Compact Manifolds, arXiv:1602.03259v5, §4, Conjecture 4.1, Pacific J. Math. 289(1) (2017), 153–168, doi:10.2140/pjm.2017.289.153, constant-speed concatenation preceding Conjecture 4.1.",
+      "restrictions": [
+        "Equal time slots give constant speed for equal-length consecutive segments."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "README.md",
+        "project.description"
+      ],
+      "fidelity": "qualified",
+      "notes": "Each piece uses width 1/N and speed N times its length. At each join the next start and previous endpoint project together, including the return to agent zero. C5 supplies the needed equality for every time."
+    },
+    {
+      "decl": "GekhtmanPursuit.IsT3Loop",
+      "discipline": "pure-math",
+      "canonical_reference": "A. Hatcher, Algebraic Topology, §1.3, covering spaces and path lifting. D. Gekhtman, Cyclic Pursuit on Compact Manifolds, arXiv:1602.03259v5, §4, Conjecture 4.1, Pacific J. Math. 289(1) (2017), 153–168, doi:10.2140/pjm.2017.289.153, domain of eq. (3).",
+      "restrictions": [
+        "The lift is 1-periodic modulo a deck translation fixed for all real parameters."
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "The predicate checks periodicity up to a fixed lattice vector including zero. It also admits discontinuous maps. Every continuous circle loop lifts on ℝ with constant deck increment by connectedness. Quantifying negatively over this larger class strengthens C5.",
+      "restriction_excerpts": [
+        "`1`-periodic modulo a deck translation `k ∈ ℤ³`.",
+        "∃ k : ℤ × ℤ × ℤ, ∀ s : ℝ, α (s + 1) = t3Shift (α s) k"
+      ]
+    },
+    {
+      "decl": "GekhtmanPursuit.ConvergesModRot",
+      "discipline": "pure-math",
+      "canonical_reference": "D. Gekhtman, Cyclic Pursuit on Compact Manifolds, arXiv:1602.03259v5, §4, Conjecture 4.1, Pacific J. Math. 289(1) (2017), 153–168, doi:10.2140/pjm.2017.289.153, eq. (3).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For each tolerance and every sufficiently late real time one rotation works simultaneously for all s in [0,1]. Halving the tolerance passes from pointwise inequalities with a common bound to a strict supremum bound. Periodicity identifies the endpoints."
+    },
+    {
+      "decl": "GekhtmanPursuit.chiCutoff",
+      "discipline": "pure-math",
+      "canonical_reference": "Standard real analysis, smooth bump functions, Mathlib Real.smoothTransition.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The input 2 − 4t² reaches at least one for |t| ≤ 1/2 and at most zero for |t| ≥ 1/√2. The support lies strictly inside (−1,1)."
+    },
+    {
+      "decl": "GekhtmanPursuit.wrapPi",
+      "discipline": "pure-math",
+      "canonical_reference": "Standard real analysis, principal angle reduction by nearest integer, Mathlib round.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Subtracting 2π round(x/(2π)) chooses a representative in [−π,π). At the seam either endpoint gives the same warp because the cutoff vanishes in a neighborhood."
+    },
+    {
+      "decl": "GekhtmanPursuit.gekhtmanWarp",
+      "discipline": "pure-math",
+      "canonical_reference": "Standard real analysis, flat extension by exp(−1/x) and smooth cutoffs. J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., warped products.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "A specific warp for the counterexample. The glued factor is zero on the nonpositive half and flat at zero despite the oscillating phase. For 0 < x < 1/2 the representative is x and the cutoff is one. C1 certifies smoothness, both periods and the range."
+    },
+    {
+      "decl": "GekhtmanPursuit.baseGrad",
+      "discipline": "pure-math",
+      "canonical_reference": "J. M. Lee, Introduction to Riemannian Manifolds, 2nd ed., Gradient in Cartesian coordinates for the Euclidean base.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The two real slice derivatives are the components of the gradient because the base tensor is the identity. C3 supplies smoothness of the input warp."
+    }
+  ]
+}

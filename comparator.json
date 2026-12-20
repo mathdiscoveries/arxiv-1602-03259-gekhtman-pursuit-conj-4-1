@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one",
+    "GekhtmanPursuit.unique_shortest_fiber_geodesic",
+    "GekhtmanPursuit.pursuit_velocity_asymptotic",
+    "GekhtmanPursuit.cyclic_pursuit_infinite_winding",
+    "GekhtmanPursuit.refutation_gekhtman_conjecture_4_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

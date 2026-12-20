@@ -1,0 +1,440 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.BasePoint",
+      "type": "Type",
+      "value": "ℝ × ℝ"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.ConvergesModRot",
+      "type": "GekhtmanPursuit.WarpedMetric → (ℝ → ℝ → GekhtmanPursuit.T3Point) → (ℝ → GekhtmanPursuit.T3Point) → Prop",
+      "value": "fun (M : GekhtmanPursuit.WarpedMetric) (β : ℝ → ℝ → GekhtmanPursuit.T3Point) (α : ℝ → GekhtmanPursuit.T3Point) =>\n  ∀ (ε : ℝ),\n    0 < ε → ∃ (T : ℝ), ∀ (t : ℝ), T ≤ t → ∃ (c : ℝ), ∀ s ∈ Set.Icc 0 1, GekhtmanPursuit.t3Dist M (β t s) (α (s + c)) < ε"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.HasInjRadius",
+      "type": "GekhtmanPursuit.WarpedMetric → ℝ → Prop",
+      "value": "fun (M : GekhtmanPursuit.WarpedMetric) (r : ℝ) =>\n  0 < r ∧\n    ∀ (p q : GekhtmanPursuit.T3Point),\n      GekhtmanPursuit.t3Dist M p q < r →\n        ∃ (γ : ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsUniqueShortestGeodesic M p q γ"
+    },
+    {
+      "equations": [
+        {
+          "name": "GekhtmanPursuit.IsC1Curve.eq_1",
+          "statement": "∀ (γ : ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsC1Curve γ = ((∀ s ∈ Set.Icc 0 1, HasDerivAt γ (deriv γ s) s) ∧ ContinuousOn (deriv γ) (Set.Icc 0 1))"
+        }
+      ],
+      "kind": "def",
+      "name": "GekhtmanPursuit.IsC1Curve",
+      "type": "(ℝ → GekhtmanPursuit.T3Point) → Prop",
+      "value": "fun (γ : ℝ → GekhtmanPursuit.T3Point) =>\n  (∀ s ∈ Set.Icc 0 1, HasDerivAt γ (deriv γ s) s) ∧ ContinuousOn (deriv γ) (Set.Icc 0 1)"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.IsClosedGeodesic",
+      "type": "GekhtmanPursuit.WarpedMetric → (ℝ → GekhtmanPursuit.T3Point) → Prop",
+      "value": "fun (M : GekhtmanPursuit.WarpedMetric) (α : ℝ → GekhtmanPursuit.T3Point) =>\n  ContDiff ℝ 2 α ∧\n    (∃ (k : ℤ × ℤ × ℤ), k ≠ (0, 0, 0) ∧ ∀ (s : ℝ), α (s + 1) = GekhtmanPursuit.t3Shift (α s) k) ∧\n      (∀ (s : ℝ),\n          deriv (fun (t : ℝ) => (deriv α t).1) s =\n            M.warp ((α s).1, (α s).2.1) * deriv (fun (x : ℝ) => M.warp (x, (α s).2.1)) (α s).1 * (deriv α s).2.2 ^ 2) ∧\n        (∀ (s : ℝ),\n            deriv (fun (t : ℝ) => (deriv α t).2.1) s =\n              M.warp ((α s).1, (α s).2.1) * deriv (fun (y : ℝ) => M.warp ((α s).1, y)) (α s).2.1 *\n                (deriv α s).2.2 ^ 2) ∧\n          ∀ (s : ℝ), deriv (fun (t : ℝ) => M.warp ((α t).1, (α t).2.1) ^ 2 * (deriv α t).2.2) s = 0"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.IsConstSpeed",
+      "type": "GekhtmanPursuit.WarpedMetric → (ℝ → GekhtmanPursuit.T3Point) → ℝ → Prop",
+      "value": "fun (M : GekhtmanPursuit.WarpedMetric) (γ : ℝ → GekhtmanPursuit.T3Point) (L : ℝ) =>\n  ∀ s ∈ Set.Icc 0 1, GekhtmanPursuit.gNorm M (γ s) (deriv γ s) = L"
+    },
+    {
+      "equations": [
+        {
+          "name": "GekhtmanPursuit.IsCyclicPursuit.eq_1",
+          "statement": "∀ (M : GekhtmanPursuit.WarpedMetric) (N : ℕ) (hN : 0 < N) (agent : Fin N → ℝ → GekhtmanPursuit.T3Point) (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsCyclicPursuit M N hN agent seg = ((∃ (r : ℝ), GekhtmanPursuit.HasInjRadius M r ∧ ∀ (i : Fin N) (t : ℝ), 0 ≤ t → GekhtmanPursuit.t3Dist M (agent i t) (agent ⟨((↑i : ℕ) + 1) % N, ⋯⟩ t) < r) ∧ (∀ (i : Fin N) (t : ℝ), 0 ≤ t → GekhtmanPursuit.IsUniqueShortestGeodesic M (agent i t) (agent ⟨((↑i : ℕ) + 1) % N, ⋯⟩ t) (seg i t)) ∧ (∀ (i : Fin N) (t : ℝ), 0 ≤ t → 0 < GekhtmanPursuit.curveLength M (seg i t)) ∧ (∀ (i : Fin N) (t : ℝ), 0 ≤ t → HasDerivWithinAt (agent i) ((1 / GekhtmanPursuit.curveLength M (seg i t)) • deriv (seg i t) 0) (Set.Ici 0) t) ∧ ∀ (i : Fin N) (t : ℝ), 0 < t → HasDerivAt (agent i) ((1 / GekhtmanPursuit.curveLength M (seg i t)) • deriv (seg i t) 0) t)"
+        }
+      ],
+      "kind": "def",
+      "name": "GekhtmanPursuit.IsCyclicPursuit",
+      "type": "GekhtmanPursuit.WarpedMetric →\n  (N : ℕ) → 0 < N → (Fin N → ℝ → GekhtmanPursuit.T3Point) → (Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point) → Prop",
+      "value": "fun (M : GekhtmanPursuit.WarpedMetric) (N : ℕ) (hN : 0 < N) (agent : Fin N → ℝ → GekhtmanPursuit.T3Point)\n    (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point) =>\n  (∃ (r : ℝ),\n      GekhtmanPursuit.HasInjRadius M r ∧\n        ∀ (i : Fin N) (t : ℝ), 0 ≤ t → GekhtmanPursuit.t3Dist M (agent i t) (agent ⟨(↑i + 1) % N, ⋯⟩ t) < r) ∧\n    (∀ (i : Fin N) (t : ℝ),\n        0 ≤ t → GekhtmanPursuit.IsUniqueShortestGeodesic M (agent i t) (agent ⟨(↑i + 1) % N, ⋯⟩ t) (seg i t)) ∧\n      (∀ (i : Fin N) (t : ℝ), 0 ≤ t → 0 < GekhtmanPursuit.curveLength M (seg i t)) ∧\n        (∀ (i : Fin N) (t : ℝ),\n            0 ≤ t →\n              HasDerivWithinAt (agent i) ((1 / GekhtmanPursuit.curveLength M (seg i t)) • deriv (seg i t) 0) (Set.Ici 0)\n                t) ∧\n          ∀ (i : Fin N) (t : ℝ),\n            0 < t → HasDerivAt (agent i) ((1 / GekhtmanPursuit.curveLength M (seg i t)) • deriv (seg i t) 0) t",
+      "value_typed": "fun (M : GekhtmanPursuit.WarpedMetric) (N : ℕ) (hN : 0 < N) (agent : Fin N → ℝ → GekhtmanPursuit.T3Point)\n    (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point) =>\n  (∃ (r : ℝ),\n      GekhtmanPursuit.HasInjRadius M r ∧\n        ∀ (i : Fin N) (t : ℝ), 0 ≤ t → GekhtmanPursuit.t3Dist M (agent i t) (agent ⟨((↑i : ℕ) + 1) % N, ⋯⟩ t) < r) ∧\n    (∀ (i : Fin N) (t : ℝ),\n        0 ≤ t → GekhtmanPursuit.IsUniqueShortestGeodesic M (agent i t) (agent ⟨((↑i : ℕ) + 1) % N, ⋯⟩ t) (seg i t)) ∧\n      (∀ (i : Fin N) (t : ℝ), 0 ≤ t → 0 < GekhtmanPursuit.curveLength M (seg i t)) ∧\n        (∀ (i : Fin N) (t : ℝ),\n            0 ≤ t →\n              HasDerivWithinAt (agent i) ((1 / GekhtmanPursuit.curveLength M (seg i t)) • deriv (seg i t) 0) (Set.Ici 0)\n                t) ∧\n          ∀ (i : Fin N) (t : ℝ),\n            0 < t → HasDerivAt (agent i) ((1 / GekhtmanPursuit.curveLength M (seg i t)) • deriv (seg i t) 0) t"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.IsShortestGeodesic",
+      "type": "GekhtmanPursuit.WarpedMetric → GekhtmanPursuit.T3Point → GekhtmanPursuit.T3Point → (ℝ → GekhtmanPursuit.T3Point) → Prop",
+      "value": "fun (M : GekhtmanPursuit.WarpedMetric) (p q : GekhtmanPursuit.T3Point) (γ : ℝ → GekhtmanPursuit.T3Point) =>\n  GekhtmanPursuit.IsC1Curve γ ∧\n    γ 0 = p ∧\n      (∃ (k₀ : ℤ × ℤ × ℤ), γ 1 = GekhtmanPursuit.t3Shift q k₀) ∧\n        GekhtmanPursuit.IsConstSpeed M γ (GekhtmanPursuit.curveLength M γ) ∧\n          ∀ (η : ℝ → GekhtmanPursuit.T3Point) (k : ℤ × ℤ × ℤ),\n            GekhtmanPursuit.IsC1Curve η →\n              η 0 = p →\n                η 1 = GekhtmanPursuit.t3Shift q k → GekhtmanPursuit.curveLength M γ ≤ GekhtmanPursuit.curveLength M η"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.IsT3Loop",
+      "type": "(ℝ → GekhtmanPursuit.T3Point) → Prop",
+      "value": "fun (α : ℝ → GekhtmanPursuit.T3Point) => ∃ (k : ℤ × ℤ × ℤ), ∀ (s : ℝ), α (s + 1) = GekhtmanPursuit.t3Shift (α s) k"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.IsUniqueShortestGeodesic",
+      "type": "GekhtmanPursuit.WarpedMetric → GekhtmanPursuit.T3Point → GekhtmanPursuit.T3Point → (ℝ → GekhtmanPursuit.T3Point) → Prop",
+      "value": "fun (M : GekhtmanPursuit.WarpedMetric) (p q : GekhtmanPursuit.T3Point) (γ : ℝ → GekhtmanPursuit.T3Point) =>\n  GekhtmanPursuit.IsShortestGeodesic M p q γ ∧\n    ∀ (η : ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsShortestGeodesic M p q η → Set.EqOn η γ (Set.Icc 0 1)"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.T3Point",
+      "type": "Type",
+      "value": "ℝ × ℝ × ℝ"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "warp",
+              "type": "GekhtmanPursuit.BasePoint → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "smooth",
+              "type": "ContDiff ℝ (↑⊤) warp",
+              "type_typed": "ContDiff ℝ (↑⊤ : WithTop ℕ∞) warp"
+            },
+            {
+              "binder": "explicit",
+              "name": "periodic_x",
+              "type": "∀ (x y : ℝ), warp (x + 2 * Real.pi, y) = warp (x, y)"
+            },
+            {
+              "binder": "explicit",
+              "name": "periodic_y",
+              "type": "∀ (x y : ℝ), warp (x, y + 2 * Real.pi) = warp (x, y)"
+            },
+            {
+              "binder": "explicit",
+              "name": "pos",
+              "type": "∀ (b : GekhtmanPursuit.BasePoint), 0 < warp b"
+            }
+          ],
+          "name": "GekhtmanPursuit.WarpedMetric.mk",
+          "type": "(warp : GekhtmanPursuit.BasePoint → ℝ) →\n  ContDiff ℝ (↑⊤) warp →\n    (∀ (x y : ℝ), warp (x + 2 * Real.pi, y) = warp (x, y)) →\n      (∀ (x y : ℝ), warp (x, y + 2 * Real.pi) = warp (x, y)) →\n        (∀ (b : GekhtmanPursuit.BasePoint), 0 < warp b) → GekhtmanPursuit.WarpedMetric"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "warp",
+          "projection": "GekhtmanPursuit.WarpedMetric.warp",
+          "type": "GekhtmanPursuit.BasePoint → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "smooth",
+          "projection": "GekhtmanPursuit.WarpedMetric.smooth",
+          "type": "ContDiff ℝ (↑⊤) warp",
+          "type_typed": "ContDiff ℝ (↑⊤ : WithTop ℕ∞) warp"
+        },
+        {
+          "binder": "explicit",
+          "name": "periodic_x",
+          "projection": "GekhtmanPursuit.WarpedMetric.periodic_x",
+          "type": "∀ (x y : ℝ), warp (x + 2 * Real.pi, y) = warp (x, y)"
+        },
+        {
+          "binder": "explicit",
+          "name": "periodic_y",
+          "projection": "GekhtmanPursuit.WarpedMetric.periodic_y",
+          "type": "∀ (x y : ℝ), warp (x, y + 2 * Real.pi) = warp (x, y)"
+        },
+        {
+          "binder": "explicit",
+          "name": "pos",
+          "projection": "GekhtmanPursuit.WarpedMetric.pos",
+          "type": "∀ (b : GekhtmanPursuit.BasePoint), 0 < warp b"
+        }
+      ],
+      "kind": "structure",
+      "name": "GekhtmanPursuit.WarpedMetric",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.baseGrad",
+      "type": "(GekhtmanPursuit.BasePoint → ℝ) → GekhtmanPursuit.BasePoint → GekhtmanPursuit.BasePoint",
+      "value": "fun (a : GekhtmanPursuit.BasePoint → ℝ) (b : GekhtmanPursuit.BasePoint) =>\n  (deriv (fun (x : ℝ) => a (x, b.2)) b.1, deriv (fun (y : ℝ) => a (b.1, y)) b.2)"
+    },
+    {
+      "equations": [
+        {
+          "name": "GekhtmanPursuit.chiCutoff.eq_1",
+          "statement": "∀ (t : ℝ), GekhtmanPursuit.chiCutoff t = (2 - 4 * t ^ 2).smoothTransition"
+        }
+      ],
+      "kind": "def",
+      "name": "GekhtmanPursuit.chiCutoff",
+      "type": "ℝ → ℝ",
+      "value": "fun (t : ℝ) => (2 - 4 * t ^ 2).smoothTransition"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.curveLength",
+      "type": "GekhtmanPursuit.WarpedMetric → (ℝ → GekhtmanPursuit.T3Point) → ℝ",
+      "value": "fun (M : GekhtmanPursuit.WarpedMetric) (γ : ℝ → GekhtmanPursuit.T3Point) =>\n  ∫ (s : ℝ) in 0..1, GekhtmanPursuit.gNorm M (γ s) (deriv γ s)"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.gNorm",
+      "type": "GekhtmanPursuit.WarpedMetric → GekhtmanPursuit.T3Point → GekhtmanPursuit.T3Point → ℝ",
+      "value": "fun (M : GekhtmanPursuit.WarpedMetric) (p v : GekhtmanPursuit.T3Point) => √(GekhtmanPursuit.gNormSq M p v)"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.gNormSq",
+      "type": "GekhtmanPursuit.WarpedMetric → GekhtmanPursuit.T3Point → GekhtmanPursuit.T3Point → ℝ",
+      "value": "fun (M : GekhtmanPursuit.WarpedMetric) (p v : GekhtmanPursuit.T3Point) =>\n  v.1 ^ 2 + v.2.1 ^ 2 + M.warp (p.1, p.2.1) ^ 2 * v.2.2 ^ 2"
+    },
+    {
+      "equations": [
+        {
+          "name": "GekhtmanPursuit.gekhtmanWarp.eq_1",
+          "statement": "∀ (b : GekhtmanPursuit.BasePoint), GekhtmanPursuit.gekhtmanWarp b = 1 + GekhtmanPursuit.chiCutoff (GekhtmanPursuit.wrapPi b.1) * expNegInvGlue (GekhtmanPursuit.wrapPi b.1) * (1 + 4 / 5 * Real.sin (b.2 - (GekhtmanPursuit.wrapPi b.1)⁻¹))"
+        }
+      ],
+      "kind": "def",
+      "name": "GekhtmanPursuit.gekhtmanWarp",
+      "type": "GekhtmanPursuit.BasePoint → ℝ",
+      "value": "fun (b : GekhtmanPursuit.BasePoint) =>\n  1 +\n    GekhtmanPursuit.chiCutoff (GekhtmanPursuit.wrapPi b.1) * expNegInvGlue (GekhtmanPursuit.wrapPi b.1) *\n      (1 + 4 / 5 * Real.sin (b.2 - (GekhtmanPursuit.wrapPi b.1)⁻¹))"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Int.cast : ℤ → ℝ",
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "GekhtmanPursuit.pursuitLoop.eq_1",
+          "statement": "∀ (N : ℕ) (hN : 0 < N) (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point) (t s : ℝ), GekhtmanPursuit.pursuitLoop N hN seg t s = seg ⟨min (N - 1) ⌊(↑N : ℝ) * (s - (↑⌊s⌋ : ℝ))⌋₊, ⋯⟩ t ((↑N : ℝ) * (s - (↑⌊s⌋ : ℝ)) - (↑(min (N - 1) ⌊(↑N : ℝ) * (s - (↑⌊s⌋ : ℝ))⌋₊) : ℝ))"
+        }
+      ],
+      "kind": "def",
+      "name": "GekhtmanPursuit.pursuitLoop",
+      "type": "(N : ℕ) → 0 < N → (Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point) → ℝ → ℝ → GekhtmanPursuit.T3Point",
+      "value": "fun (N : ℕ) (hN : 0 < N) (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point) (t s : ℝ) =>\n  let u := s - ↑⌊s⌋;\n  let jNat := min (N - 1) ⌊↑N * u⌋₊;\n  seg ⟨jNat, ⋯⟩ t (↑N * u - ↑jNat)",
+      "value_typed": "fun (N : ℕ) (hN : 0 < N) (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point) (t s : ℝ) =>\n  let u := s - (↑⌊s⌋ : ℝ);\n  let jNat := min (N - 1) ⌊(↑N : ℝ) * u⌋₊;\n  seg ⟨jNat, ⋯⟩ t ((↑N : ℝ) * u - (↑jNat : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "GekhtmanPursuit.t3Dist",
+      "type": "GekhtmanPursuit.WarpedMetric → GekhtmanPursuit.T3Point → GekhtmanPursuit.T3Point → ℝ",
+      "value": "fun (M : GekhtmanPursuit.WarpedMetric) (p q : GekhtmanPursuit.T3Point) =>\n  sInf\n    {L : ℝ |\n      ∃ (γ : ℝ → GekhtmanPursuit.T3Point) (k : ℤ × ℤ × ℤ),\n        GekhtmanPursuit.IsC1Curve γ ∧ γ 0 = p ∧ γ 1 = GekhtmanPursuit.t3Shift q k ∧ L = GekhtmanPursuit.curveLength M γ}"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Int.cast : ℤ → ℝ"
+          ],
+          "name": "GekhtmanPursuit.t3Shift.eq_1",
+          "statement": "∀ (p : GekhtmanPursuit.T3Point) (k : ℤ × ℤ × ℤ), GekhtmanPursuit.t3Shift p k = (p.1 + 2 * Real.pi * (↑k.1 : ℝ), p.2.1 + 2 * Real.pi * (↑k.2.1 : ℝ), p.2.2 + 2 * Real.pi * (↑k.2.2 : ℝ))"
+        }
+      ],
+      "kind": "def",
+      "name": "GekhtmanPursuit.t3Shift",
+      "type": "GekhtmanPursuit.T3Point → ℤ × ℤ × ℤ → GekhtmanPursuit.T3Point",
+      "value": "fun (p : GekhtmanPursuit.T3Point) (k : ℤ × ℤ × ℤ) =>\n  (p.1 + 2 * Real.pi * ↑k.1, p.2.1 + 2 * Real.pi * ↑k.2.1, p.2.2 + 2 * Real.pi * ↑k.2.2)",
+      "value_typed": "fun (p : GekhtmanPursuit.T3Point) (k : ℤ × ℤ × ℤ) =>\n  (p.1 + 2 * Real.pi * (↑k.1 : ℝ), p.2.1 + 2 * Real.pi * (↑k.2.1 : ℝ), p.2.2 + 2 * Real.pi * (↑k.2.2 : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "GekhtmanPursuit.wrapPi",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => x - 2 * Real.pi * ↑(round (x / (2 * Real.pi)))",
+      "value_typed": "fun (x : ℝ) => x - 2 * Real.pi * (↑(round (x / (2 * Real.pi))) : ℝ)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "GekhtmanPursuit.IsC1Curve",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GekhtmanPursuit.IsClosedGeodesic",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GekhtmanPursuit.IsConstSpeed",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GekhtmanPursuit.IsCyclicPursuit",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "GekhtmanPursuit.baseGrad",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GekhtmanPursuit.curveLength",
+      "details": [
+        "deriv",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GekhtmanPursuit.cyclic_pursuit_infinite_winding",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GekhtmanPursuit.gNorm",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GekhtmanPursuit.gekhtmanWarp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GekhtmanPursuit.pursuitLoop",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GekhtmanPursuit.pursuit_velocity_asymptotic",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GekhtmanPursuit.pursuit_velocity_asymptotic",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GekhtmanPursuit.t3Dist",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "GekhtmanPursuit.unique_shortest_fiber_geodesic",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GekhtmanPursuit.wrapPi",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "GekhtmanPursuit.cyclic_pursuit_infinite_winding",
+      "statement": "∀ (M : GekhtmanPursuit.WarpedMetric),\n  M.warp = GekhtmanPursuit.gekhtmanWarp →\n    ∃ (N : ℕ) (hN : 3 ≤ N) (x : ℝ → ℝ) (y : ℝ → ℝ) (z : ℝ → ℝ) (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point),\n      have agent := fun (i : Fin N) (t : ℝ) => (x t, y t, z t + ↑↑i * (2 * Real.pi / ↑N));\n      GekhtmanPursuit.IsCyclicPursuit M N ⋯ agent seg ∧ (∀ (t : ℝ), 0 ≤ t → ∀ (i : Fin N), 2 * Real.pi / ↑N ≤ GekhtmanPursuit.curveLength M (seg i t)) ∧ (∀ (t : ℝ), 0 ≤ t → 0 < x t) ∧ Filter.Tendsto y Filter.atTop Filter.atTop ∧ Filter.Tendsto x Filter.atTop (nhds 0)",
+      "statement_sha256": "ad3a03af193dc67cd4ad413e868d3d75cbafbb1f600be9442687c6b9d1f0c460",
+      "statement_typed": "∀ (M : GekhtmanPursuit.WarpedMetric),\n  M.warp = GekhtmanPursuit.gekhtmanWarp →\n    ∃ (N : ℕ) (hN : 3 ≤ N) (x : ℝ → ℝ) (y : ℝ → ℝ) (z : ℝ → ℝ) (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point),\n      have agent := fun (i : Fin N) (t : ℝ) => (x t, y t, z t + (↑(↑i : ℕ) : ℝ) * (2 * Real.pi / (↑N : ℝ)));\n      GekhtmanPursuit.IsCyclicPursuit M N ⋯ agent seg ∧ (∀ (t : ℝ), 0 ≤ t → ∀ (i : Fin N), 2 * Real.pi / (↑N : ℝ) ≤ GekhtmanPursuit.curveLength M (seg i t)) ∧ (∀ (t : ℝ), 0 ≤ t → 0 < x t) ∧ Filter.Tendsto y Filter.atTop Filter.atTop ∧ Filter.Tendsto x Filter.atTop (nhds 0)"
+    },
+    {
+      "name": "GekhtmanPursuit.gekhtman_metric_smooth_and_ge_one",
+      "statement": "∃ (M : GekhtmanPursuit.WarpedMetric), M.warp = GekhtmanPursuit.gekhtmanWarp ∧ (∀ (b : GekhtmanPursuit.BasePoint), 1 ≤ M.warp b ∧ M.warp b ≤ 2) ∧ (∀ (x y : ℝ), 0 < x → x < 1 / 2 → M.warp (x, y) = 1 + Real.exp (-1 / x) * (1 + 4 / 5 * Real.sin (y - 1 / x))) ∧ ∀ (y₀ z₀ : ℝ), GekhtmanPursuit.IsClosedGeodesic M fun (s : ℝ) => (0, y₀, z₀ + 2 * Real.pi * s)",
+      "statement_sha256": "de36a261c75d72964c4747c023dbcc623b60fb5b584931a62084c96a41479125"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "GekhtmanPursuit.pursuit_velocity_asymptotic",
+      "statement": "∀ (M : GekhtmanPursuit.WarpedMetric),\n  M.warp = GekhtmanPursuit.gekhtmanWarp →\n    ∃ (N₀ : ℕ),\n      3 ≤ N₀ ∧\n        ∀ (N : ℕ),\n          N₀ ≤ N →\n            have h := 2 * Real.pi / ↑N;\n            ∀ (δ : ℝ),\n              0 < δ →\n                ∃ (ε : ℝ),\n                  0 < ε ∧\n                    ∀ (x y z : ℝ) (γ : ℝ → GekhtmanPursuit.T3Point),\n                      0 < x →\n                        x < ε →\n                          GekhtmanPursuit.IsShortestGeodesic M (x, y, z) (x, y, z + h) γ →\n                            have L := GekhtmanPursuit.curveLength M γ;\n                            have g := GekhtmanPursuit.baseGrad M.warp (x, y);\n                            |(deriv γ 0).1 / L + h / 2 * g.1| ≤ δ * Real.exp (-1 / x) ∧ |(deriv γ 0).2.1 / L + h / 2 * g.2| ≤ δ * Real.exp (-1 / x)",
+      "statement_sha256": "c15ad5f71320cca48996f2d520902c4d897617536afa9074ca908e5ea1690e55",
+      "statement_typed": "∀ (M : GekhtmanPursuit.WarpedMetric),\n  M.warp = GekhtmanPursuit.gekhtmanWarp →\n    ∃ (N₀ : ℕ),\n      3 ≤ N₀ ∧\n        ∀ (N : ℕ),\n          N₀ ≤ N →\n            have h := 2 * Real.pi / (↑N : ℝ);\n            ∀ (δ : ℝ),\n              0 < δ →\n                ∃ (ε : ℝ),\n                  0 < ε ∧\n                    ∀ (x y z : ℝ) (γ : ℝ → GekhtmanPursuit.T3Point),\n                      0 < x →\n                        x < ε →\n                          GekhtmanPursuit.IsShortestGeodesic M (x, y, z) (x, y, z + h) γ →\n                            have L := GekhtmanPursuit.curveLength M γ;\n                            have g := GekhtmanPursuit.baseGrad M.warp (x, y);\n                            |(deriv γ 0).1 / L + h / 2 * g.1| ≤ δ * Real.exp (-1 / x) ∧ |(deriv γ 0).2.1 / L + h / 2 * g.2| ≤ δ * Real.exp (-1 / x)"
+    },
+    {
+      "name": "GekhtmanPursuit.refutation_gekhtman_conjecture_4_1",
+      "statement": "∃ (M : GekhtmanPursuit.WarpedMetric) (N : ℕ) (hN : 3 ≤ N) (agent : Fin N → ℝ → GekhtmanPursuit.T3Point) (seg : Fin N → ℝ → ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsCyclicPursuit M N ⋯ agent seg ∧ (∀ (t : ℝ), 0 ≤ t → ∀ (i j : Fin N), GekhtmanPursuit.curveLength M (seg i t) = GekhtmanPursuit.curveLength M (seg j t)) ∧ (∀ (t : ℝ), 0 ≤ t → 2 * Real.pi ≤ ∑ i : Fin N, GekhtmanPursuit.curveLength M (seg i t)) ∧ (∀ (yStar : ℝ), ∃ (seq : ℕ → ℝ) (zStar : ℝ), Filter.Tendsto seq Filter.atTop Filter.atTop ∧ (GekhtmanPursuit.IsClosedGeodesic M fun (s : ℝ) => (0, yStar, zStar + 2 * Real.pi * s)) ∧ ∀ (ε : ℝ), 0 < ε → ∃ (K : ℕ), ∀ (k : ℕ), K ≤ k → ∀ s ∈ Set.Icc 0 1, GekhtmanPursuit.t3Dist M (GekhtmanPursuit.pursuitLoop N ⋯ seg (seq k) s) (0, yStar, zStar + 2 * Real.pi * s) < ε) ∧ ∀ (α : ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsT3Loop α → ¬GekhtmanPursuit.ConvergesModRot M (GekhtmanPursuit.pursuitLoop N ⋯ seg) α",
+      "statement_sha256": "0dda92fc4782691b6f702a6e24c7538734597028ca94735dd448e89e4659cdf3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "GekhtmanPursuit.unique_shortest_fiber_geodesic",
+      "statement": "∀ (M : GekhtmanPursuit.WarpedMetric),\n  M.warp = GekhtmanPursuit.gekhtmanWarp →\n    ∃ (N₀ : ℕ),\n      3 ≤ N₀ ∧\n        ∀ (N : ℕ),\n          N₀ ≤ N →\n            have h := 2 * Real.pi / ↑N;\n            ∀ (b : GekhtmanPursuit.BasePoint) (z : ℝ), ∃ (γ : ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsUniqueShortestGeodesic M (b.1, b.2, z) (b.1, b.2, z + h) γ ∧ h ≤ GekhtmanPursuit.curveLength M γ ∧ GekhtmanPursuit.curveLength M γ ≤ h * M.warp b",
+      "statement_sha256": "5337d0ce9a0255f20ea11320cefa1cec889632d08f635c086249dd00b2ed0b95",
+      "statement_typed": "∀ (M : GekhtmanPursuit.WarpedMetric),\n  M.warp = GekhtmanPursuit.gekhtmanWarp →\n    ∃ (N₀ : ℕ),\n      3 ≤ N₀ ∧\n        ∀ (N : ℕ),\n          N₀ ≤ N →\n            have h := 2 * Real.pi / (↑N : ℝ);\n            ∀ (b : GekhtmanPursuit.BasePoint) (z : ℝ), ∃ (γ : ℝ → GekhtmanPursuit.T3Point), GekhtmanPursuit.IsUniqueShortestGeodesic M (b.1, b.2, z) (b.1, b.2, z + h) γ ∧ h ≤ GekhtmanPursuit.curveLength M γ ∧ GekhtmanPursuit.curveLength M γ ≤ h * M.warp b"
+    }
+  ]
+}

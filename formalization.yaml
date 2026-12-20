@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Refutation of Gekhtman's Cyclic Geodesic Pursuit Conjecture 4.1 on a Smooth 3-Torus"
+  description: "Dmitri Gekhtman (arXiv:1602.03259v5, Section 4, Conjecture 4.1) conjectured that cyclic geodesic pursuit on a compact smooth Riemannian manifold with consecutive distances below the injectivity radius either collapses in finite time or converges uniformly modulo parameter-circle rotations to a single closed geodesic. This pure-kernel Lean 4 package proves all 5 compared theorems refuting Conjecture 4.1 on a smooth warped-product 3-torus (T^3, dx^2 + dy^2 + a(x, y)^2 dz^2): C-infinity 2pi-periodic warping metric a >= 1 with closed fiber geodesics along x = 0, unique minimizing fiber-shifted geodesics for large N >= 3 via Dirichlet Green's operator contraction, uniform base velocity asymptotic V(b) = -(h/2) grad a(b) + o(exp(-1/x)), global symmetric non-collapsing cyclic pursuit admissible below a positive global injectivity-radius lower bound with y(t) -> +infinity and x(t) -> 0+, and equal-length constant-speed pursuit loops accumulating along every base level y* on fiber closed geodesics and failing to converge modulo rotations to any loop. Zero sorry in any proof, zero native_decide, standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.DG", "math.DS"]
+  msc2020: ["53C22", "37C10", "53C20"]
+
+sources:
+  - title: "Refutation of Gekhtman's Cyclic Geodesic Pursuit Conjecture 4.1 on a Smooth 3-Torus"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1"
+    type: original-proof
+    location: "https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1"
+    relationship: other
+    author_endorsement: participated
+    note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Cyclic Pursuit on Compact Manifolds"
+    authors:
+      - "Dmitri Gekhtman"
+    id: "https://arxiv.org/abs/1602.03259"
+    type: paper
+    location: "https://arxiv.org/abs/1602.03259"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:1602.03259v5, Section 4, equation (2), equation (3), and Conjecture 4.1."
+  - title: "Cyclic pursuit on compact manifolds"
+    authors:
+      - "Dmitri Gekhtman"
+    id: "https://doi.org/10.2140/pjm.2017.289.153"
+    type: paper
+    location: "https://doi.org/10.2140/pjm.2017.289.153"
+    relationship: background
+    author_endorsement: n/a
+    note: "Pacific Journal of Mathematics 289 (2017), no. 1, 153-168, Section 4, equations (2)-(3), and Conjecture 4.1."
+  - title: "Nonunique tangent maps at isolated singularities of harmonic maps"
+    authors:
+      - "Brian White"
+    id: "https://arxiv.org/abs/math/9201270"
+    type: paper
+    location: "https://arxiv.org/abs/math/9201270"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bull. Amer. Math. Soc. (N.S.) 26 (1992), no. 1, 125-130; arXiv:math/9201270, Theorem 2. Background: a smooth warped metric built from the flat spiral potential V = -exp(-1/y^2) sin(x + 1/y) gives nonunique tangent maps; the counterexample torus uses a spiral of the same shape in a different problem."
+
+related_formalizations: []
+
+status:
+  scope: "Proves all 5 compared theorems in Solution.lean and GekhtmanPursuit (5 of 5 compared declarations in comparator.json) in pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) across 121 explicitly listed public theorems and lemmas in GekhtmanPursuit/Verify.lean (5 compared, 116 supporting; excluding Sanity.lean and unqueried internal helpers), with zero sorry outside Challenge.lean's 5 intentional specification placeholders, zero native_decide, and standard axioms only. The smooth (C-infinity) counterexample makes no claim about the real-analytic case and leaves the nonpositive-curvature convergence theorem unaffected."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing proofs; autonomous AI systems produced the written proof and Lean 4 formalization; mechanical proof checking is performed by the Lean 4 kernel (lake build, GekhtmanPursuit/Verify.lean axiom checks, and GekhtmanPursuit/Sanity.lean witness checks), with Palomar Comparator verification running after submission."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "ephemeral cloud build"
+      prompting_notes: "The human author built and operated the automated discovery and formalization pipeline; AI systems formalized the smooth warped-product 3-torus metric, Dirichlet Green's operator geodesic BVP contraction, global length minimization and uniqueness across all homotopy classes, positive global injectivity-radius lower bound, uniform velocity asymptotic, Picard-Lindelof global pursuit flow, invariant phase strip, equal-length constant-speed pursuit loops, and failure of convergence modulo rotations in Lean 4."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems; specific AI model identities and versions are unrecorded in the standalone export. Role split: human maintainer directed problem selection, workflow operation, and release curation; autonomous AI systems handled mathematical discovery and Lean 4 formalization; the Lean 4 kernel (lake build, GekhtmanPursuit/Verify.lean, and GekhtmanPursuit/Sanity.lean) performs mechanical verification, with Palomar Comparator verification running after submission. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "The compact 3-torus T^3 = (R / 2pi Z)^3 is represented via its universal cover R^3 with explicit deck translations t3Shift p k = p + 2pi k (k in Z^3), smooth 2pi-periodic warping functions ContDiff R ((top : ENat) : WithTop ENat) (genuine C-infinity, distinct from real-analytic C-omega), exact Riemannian length integrals of C^1 curves over [0, 1], infimal deck-quotient distance t3Dist, global injectivity-radius lower bound HasInjRadius M r (unique shortest geodesic for all pairs at distance < r), and 1-periodic loops IsT3Loop on R / Z."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Automated statement-fidelity assessment documented in GekhtmanPursuit/fidelity.json examined all 5 compared theorem statements in Solution.lean and comparator.json, all 22 specification definitions, all non-vacuity witnesses, and all 18 flagged operations / domain guards by mapping and comparing the formal Lean statements against the informal mathematical statements (rating 5 of 5 compared claims exact), alongside the full-kernel Lean 4.35.0 receipt (GekhtmanPursuit/receipt.json) covering 121 explicitly listed public theorems and lemmas in GekhtmanPursuit/Verify.lean and 44 Sanity theorems with standard axioms only (propext, Classical.choice, Quot.sound), zero sorry outside Challenge.lean's 5 specification stubs, and zero native_decide. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "GekhtmanPursuit"
+  theorems:
+    - name: "gekhtman_metric_smooth_and_ge_one"
+      informal: "Constructs the C-infinity 2pi-periodic warped-product metric dx^2 + dy^2 + a(x, y)^2 dz^2 on T^3 with 1 <= a <= 2, matching 1 + exp(-1/x)(1 + (4/5) sin(y - 1/x)) on 0 < x < 1/2, and admitting every fiber s |-> (0, y0, z0 + 2pi s) as a closed geodesic."
+    - name: "unique_shortest_fiber_geodesic"
+      informal: "For all sufficiently large N >= 3 (h = 2pi / N), every base point b, and every fiber shift z, there exists a unique shortest constant-speed geodesic segment on (T^3, M) from (b, z) to (b, z + h), with length in [h, h a(b)]."
+    - name: "pursuit_velocity_asymptotic"
+      informal: "Uniform asymptotic V(b) = -(h/2) grad a(b) + o(exp(-1/x)) as x -> 0+, uniformly in y, for the initial unit tangent of the minimizing fiber-shifted geodesic."
+    - name: "cyclic_pursuit_infinite_winding"
+      informal: "Existence of a global non-colliding symmetric N-agent cyclic geodesic pursuit solution on (T^3, M) admissible below a global injectivity-radius lower bound r <= inj(T^3, M) for all t >= 0, with consecutive segment lengths >= 2pi/N, 0 < x(t), y(t) -> +infinity, and x(t) -> 0+."
+    - name: "refutation_gekhtman_conjecture_4_1"
+      informal: "Refutation of Conjecture 4.1 on compact smooth Riemannian manifolds: non-collapsing cyclic geodesic pursuit admissible below a global injectivity-radius lower bound r <= inj(T^3, M) with equal consecutive segment lengths (so pursuitLoop is constant-speed), total loop length >= 2pi, uniform subsequential accumulation along every base level y* on a fiber closed geodesic (0, y*, z* + 2pi s), and failure of convergence modulo parameter-circle rotations to any loop on T^3."

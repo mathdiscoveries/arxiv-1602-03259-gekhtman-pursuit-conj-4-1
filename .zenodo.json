@@ -1,0 +1,44 @@
+{
+  "title": "Refutation of Gekhtman's Cyclic Geodesic Pursuit Conjecture 4.1 on a Smooth 3-Torus (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Standalone pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) formalization proving all 5 compared theorems refuting Dmitri Gekhtman's Cyclic Geodesic Pursuit Conjecture 4.1 (arXiv:1602.03259v5, Section 4) on a compact smooth warped-product 3-torus (T^3, dx^2 + dy^2 + a(x, y)^2 dz^2): C-infinity 2pi-periodic warping metric a >= 1 with closed fiber geodesics along x = 0, unique shortest fiber-shifted geodesics for large N >= 3 via Dirichlet Green's operator contraction, uniform base velocity asymptotic V(b) = -(h/2) grad a(b) + o(exp(-1/x)), global symmetric non-collapsing cyclic pursuit admissible below a positive global injectivity-radius lower bound with y(t) -> +infinity and x(t) -> 0+, and equal-length constant-speed pursuit loops accumulating along every base level y* on fiber closed geodesics and failing to converge modulo rotations to any loop. Zero sorry in proofs, zero native_decide, standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "apache-2.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1602.03259",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://doi.org/10.2140/pjm.2017.289.153",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:math/9201270",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formalization",
+    "differential geometry",
+    "Riemannian geometry",
+    "cyclic pursuit",
+    "geodesics",
+    "warped product"
+  ]
+}
