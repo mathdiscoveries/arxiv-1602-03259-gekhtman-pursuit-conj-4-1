@@ -11,6 +11,11 @@
   "license": "apache-2.0",
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25467619",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1",
       "relation": "isSupplementTo",
       "scheme": "url"

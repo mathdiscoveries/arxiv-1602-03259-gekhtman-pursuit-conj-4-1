@@ -18,12 +18,12 @@ sources:
   - title: "Refutation of Gekhtman's Cyclic Geodesic Pursuit Conjecture 4.1 on a Smooth 3-Torus"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1"
+    id: "https://doi.org/10.5281/zenodo.25467619"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1"
+    location: "https://doi.org/10.5281/zenodo.25467619"
     relationship: other
     author_endorsement: participated
-    note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1."
   - title: "Cyclic Pursuit on Compact Manifolds"
     authors:
       - "Dmitri Gekhtman"
