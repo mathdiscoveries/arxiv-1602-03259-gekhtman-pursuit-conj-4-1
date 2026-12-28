@@ -389,7 +389,8 @@ def make_body_figure(trace: dict[str, np.ndarray]) -> None:
     ax = axes[0]
     ax.set_title('A. Three-Revolution Reduced Trajectory ($N=16$)', loc='left', pad=8)
 
-    # Asymptotic slow-manifold law x_asym(Delta y) = 1 / (1/x_cap + Delta y)
+    # Constant phase psi = psi_cap: x_asym(Delta y) = 1 / (1/x_cap + Delta y).
+    # It approximates the trajectory and is not an invariant curve.
     x_asym = 1.0 / (1.0 / rev_x[0] + rev_dy_post)
     ax.plot(
         rev_turns,
@@ -405,7 +406,7 @@ def make_body_figure(trace: dict[str, np.ndarray]) -> None:
         color=AMBER,
         linewidth=1.4,
         linestyle='--',
-        label='Slow manifold $(1/x_{\\mathrm{cap}} + \\Delta y)^{-1}$',
+        label='Constant-phase approximation $(1/x_{\\mathrm{cap}} + \\Delta y)^{-1}$',
         zorder=4,
     )
     ax.fill_between(rev_turns, 0.0, rev_x, color='#EBF1F8', alpha=0.55, zorder=1)
