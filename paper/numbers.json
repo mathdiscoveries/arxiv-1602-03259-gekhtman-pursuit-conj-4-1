@@ -1,0 +1,397 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "int_32_gt_25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "int_25_gt_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "int_H_A_margin_1_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "int_H_B_margin_1_100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "int_cos_margin_1_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "H_A_lt_neg_tenth",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "H_B_gt_hundredth",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cos_B_lt_neg_quarter",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "psi_star_in_strip",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "H_psi_star_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "warp_upper_lt_1_67",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "warp_rat_upper_lt_1_67",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bvp_x02_decimal_digits_suffice",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bvp_decimal_matches_double_at_x03",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bvp_x02_below_x03",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bvp_sample_count_171",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bvp_all_vy_positive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bvp_boundaries_strictly_inward",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bvp_length_bounds_satisfied",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bvp_overall_err_lt_1e6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bvp_grid_refinement_stable",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "neg_ctrl_wrong_sign_rejected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "neg_ctrl_cos_vanishes_at_3pi2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "neg_ctrl_H_pi_positive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "orbit_post_capture_x_monotone",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "orbit_psi_trapped_in_strip",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "orbit_loop_len_ge_2pi",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "orbit_three_full_revs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "orbit_refine_within_bisection",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "bvp_sample_count": {
+      "auxiliary": false,
+      "key": "bvp_sample_count",
+      "note": "Total (N, x, phase) BVP velocity diagnostic samples",
+      "ratio": null,
+      "raw": "171",
+      "tex": "171",
+      "word": "one hundred seventy-one"
+    },
+    "cos_at_b_dec": {
+      "auxiliary": false,
+      "key": "cos_at_b_dec",
+      "note": "Exact maximum cos(17pi/12) = -(sqrt(6) - sqrt(2)) / 4 on [A, B]",
+      "ratio": null,
+      "raw": "-0.258819",
+      "tex": "-0.258819",
+      "word": null
+    },
+    "disp_n16_x02_sci": {
+      "auxiliary": false,
+      "key": "disp_n16_x02_sci",
+      "note": "Upper-rounded max base displacement over the 256 cell midpoints at N=16, x=0.02",
+      "ratio": null,
+      "raw": "1.23 \\times 10^{-21}",
+      "tex": "1.23 \\times 10^{-21}",
+      "word": null
+    },
+    "disp_n16_x04_sci": {
+      "auxiliary": false,
+      "key": "disp_n16_x04_sci",
+      "note": "Upper-rounded max base displacement over the 256 cell midpoints at N=16, x=0.04",
+      "ratio": null,
+      "raw": "2.20 \\times 10^{-11}",
+      "tex": "2.20 \\times 10^{-11}",
+      "word": null
+    },
+    "err_n100_x02": {
+      "auxiliary": false,
+      "key": "err_n100_x02",
+      "note": "Max scaled velocity error at N=100, x=0.02 (30-digit decimal evaluation)",
+      "ratio": null,
+      "raw": "2.09 \\times 10^{-17}",
+      "tex": "2.09 \\times 10^{-17}",
+      "word": null
+    },
+    "err_n100_x03": {
+      "auxiliary": false,
+      "key": "err_n100_x03",
+      "note": "Max scaled velocity error at N=100, x=0.03",
+      "ratio": null,
+      "raw": "3.21 \\times 10^{-11}",
+      "tex": "3.21 \\times 10^{-11}",
+      "word": null
+    },
+    "err_n100_x04": {
+      "auxiliary": false,
+      "key": "err_n100_x04",
+      "note": "Max scaled velocity error at N=100, x=0.04",
+      "ratio": null,
+      "raw": "2.37 \\times 10^{-8}",
+      "tex": "2.37 \\times 10^{-8}",
+      "word": null
+    },
+    "err_n16_x02": {
+      "auxiliary": false,
+      "key": "err_n16_x02",
+      "note": "Max scaled velocity error at N=16, x=0.02 (30-digit decimal evaluation)",
+      "ratio": null,
+      "raw": "8.16 \\times 10^{-16}",
+      "tex": "8.16 \\times 10^{-16}",
+      "word": null
+    },
+    "err_n16_x03": {
+      "auxiliary": false,
+      "key": "err_n16_x03",
+      "note": "Max scaled velocity error at N=16, x=0.03",
+      "ratio": null,
+      "raw": "1.25 \\times 10^{-9}",
+      "tex": "1.25 \\times 10^{-9}",
+      "word": null
+    },
+    "err_n16_x04": {
+      "auxiliary": false,
+      "key": "err_n16_x04",
+      "note": "Max scaled velocity error at N=16, x=0.04",
+      "ratio": null,
+      "raw": "9.27 \\times 10^{-7}",
+      "tex": "9.27 \\times 10^{-7}",
+      "word": null
+    },
+    "err_n40_x02": {
+      "auxiliary": false,
+      "key": "err_n40_x02",
+      "note": "Max scaled velocity error at N=40, x=0.02 (30-digit decimal evaluation)",
+      "ratio": null,
+      "raw": "1.31 \\times 10^{-16}",
+      "tex": "1.31 \\times 10^{-16}",
+      "word": null
+    },
+    "err_n40_x03": {
+      "auxiliary": false,
+      "key": "err_n40_x03",
+      "note": "Max scaled velocity error at N=40, x=0.03",
+      "ratio": null,
+      "raw": "2.00 \\times 10^{-10}",
+      "tex": "2.00 \\times 10^{-10}",
+      "word": null
+    },
+    "err_n40_x04": {
+      "auxiliary": false,
+      "key": "err_n40_x04",
+      "note": "Max scaled velocity error at N=40, x=0.04",
+      "ratio": null,
+      "raw": "1.48 \\times 10^{-7}",
+      "tex": "1.48 \\times 10^{-7}",
+      "word": null
+    },
+    "h_at_a_dec": {
+      "auxiliary": false,
+      "key": "h_at_a_dec",
+      "note": "Exact value 1 - 4 sqrt(2) / 5 at A = 5pi/4",
+      "ratio": null,
+      "raw": "-0.131371",
+      "tex": "-0.131371",
+      "word": null
+    },
+    "h_at_b_dec": {
+      "auxiliary": false,
+      "key": "h_at_b_dec",
+      "note": "Exact value 1 - 2 sqrt(6) / 5 at B = 17pi/12",
+      "ratio": null,
+      "raw": "0.020204",
+      "tex": "0.020204",
+      "word": null
+    },
+    "max_scaled_err_sci": {
+      "auxiliary": false,
+      "key": "max_scaled_err_sci",
+      "note": "Maximum scaled velocity residual across all 171 samples",
+      "ratio": null,
+      "raw": "9.27 \\times 10^{-7}",
+      "tex": "9.27 \\times 10^{-7}",
+      "word": null
+    },
+    "orbit_bisect_res_sci": {
+      "auxiliary": false,
+      "key": "orbit_bisect_res_sci",
+      "note": "Upper-rounded tight-bisection resolution 6e-5/2^22; the refined run (60 steps/rev, 96 cells, 8 iters) matches the base run (30, 48, 5) in psi_end and relative x_end within it",
+      "ratio": null,
+      "raw": "1.44 \\times 10^{-11}",
+      "tex": "1.44 \\times 10^{-11}",
+      "word": null
+    },
+    "orbit_delta_y": {
+      "auxiliary": false,
+      "key": "orbit_delta_y",
+      "note": "Total accumulated y-displacement (> 6 pi radians)",
+      "ratio": null,
+      "raw": "18.850",
+      "tex": "18.850",
+      "word": null
+    },
+    "orbit_min_len": {
+      "auxiliary": false,
+      "key": "orbit_min_len",
+      "note": "Minimum computed total loop length along the reduced trajectory (checked >= 2pi - 1e-12)",
+      "ratio": null,
+      "raw": "6.283185",
+      "tex": "6.283185",
+      "word": null
+    },
+    "orbit_psi_max": {
+      "auxiliary": false,
+      "key": "orbit_psi_max",
+      "note": "Maximum slow-manifold phase psi = y - 1/x over 3 revolutions",
+      "ratio": null,
+      "raw": "4.413692",
+      "tex": "4.413692",
+      "word": null
+    },
+    "orbit_psi_min": {
+      "auxiliary": false,
+      "key": "orbit_psi_min",
+      "note": "Minimum slow-manifold phase psi = y - 1/x over 3 revolutions",
+      "ratio": null,
+      "raw": "4.413686",
+      "tex": "4.413686",
+      "word": null
+    },
+    "orbit_x_captured": {
+      "auxiliary": false,
+      "key": "orbit_x_captured",
+      "note": "Base coordinate x immediately after boundary-layer capture",
+      "ratio": null,
+      "raw": "0.0608",
+      "tex": "0.0608",
+      "word": null
+    },
+    "orbit_x_end": {
+      "auxiliary": false,
+      "key": "orbit_x_end",
+      "note": "Final base coordinate x after 3 full revolutions",
+      "ratio": null,
+      "raw": "0.0283",
+      "tex": "0.0283",
+      "word": null
+    },
+    "orbit_x_start": {
+      "auxiliary": false,
+      "key": "orbit_x_start",
+      "note": "Initial base coordinate x(0) in 3-revolution integration",
+      "ratio": null,
+      "raw": "0.0600",
+      "tex": "0.0600",
+      "word": null
+    },
+    "psi_star_dec": {
+      "auxiliary": false,
+      "key": "psi_star_dec",
+      "note": "Attracting nullcline zero H(psi*) = 0 inside (5pi/4, 17pi/12)",
+      "ratio": null,
+      "raw": "4.41369",
+      "tex": "4.41369",
+      "word": null
+    },
+    "refine_diff_sci": {
+      "auxiliary": false,
+      "key": "refine_diff_sci",
+      "note": "Grid-refinement stability diff (512/10 vs 256/6) at N=16, x=0.04, one digit: 4.08e-12 under Python 3.11, 3.97e-12 under 3.14",
+      "ratio": null,
+      "raw": "4 \\times 10^{-12}",
+      "tex": "4 \\times 10^{-12}",
+      "word": null
+    },
+    "warp_upper_dec": {
+      "auxiliary": false,
+      "key": "warp_upper_dec",
+      "note": "Global upper bound 1 + (9/5) exp(-1) on a(x, y)",
+      "ratio": null,
+      "raw": "1.6622",
+      "tex": "1.6622",
+      "word": null
+    }
+  }
+}
