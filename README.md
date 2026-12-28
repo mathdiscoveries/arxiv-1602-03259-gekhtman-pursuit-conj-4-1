@@ -40,7 +40,7 @@ The five compared theorems formalize Theorems 1–5 of Tyler B. Hughes, [*A Smoo
 
 This `C^∞` counterexample makes no claim about the real-analytic (`C^ω`) case and leaves Gekhtman's nonpositive-curvature convergence theorem unaffected.
 
-In the statement audit, 5 of 6 graded claims are exact in Lean (5 of 5 compared theorems). The sixth claim, passing from `HasInjRadius M r` (every pair of points at distance `< r` has a unique shortest constant-speed geodesic) to the Riemannian injectivity-radius bound `r ≤ inj(T³, M)` in Gekhtman's hypothesis, is not formalized and rests on the cited theorem of R. L. Bishop (*Decomposition of cut loci*, 1977), not on Lean.
+In the statement audit, all 5 compared theorems are graded exact. One further step is not formalized and was not graded there: passing from `HasInjRadius M r` (every pair of points at distance `< r` has a unique shortest constant-speed geodesic) to the Riemannian injectivity-radius bound `r ≤ inj(T³, M)` in Gekhtman's hypothesis rests on the cited theorem of R. L. Bishop (*Decomposition of cut loci*, 1977), not on Lean.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 

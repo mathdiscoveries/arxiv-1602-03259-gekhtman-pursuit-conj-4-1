@@ -8,7 +8,7 @@
     "specification_definitions": 30,
     "compared_theorems": 5,
     "supporting": 117,
-    "note": "GekhtmanPursuit/Verify.lean runs #print axioms on 122 declarations: the 5 compared theorems and 117 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+    "note": "GekhtmanPursuit/Verify.lean runs #print axioms on 122 declarations: the 5 compared theorems and 117 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. The 30 specification definitions are the 22 that Challenge.lean declares (19 definitions, two abbreviations and the structure WarpedMetric), the constructor `mk` and the projection `warp` that Lean generates for WarpedMetric, and six proof constants that Lean generates, one each for t3Shift, IsC1Curve, IsCyclicPursuit, pursuitLoop, chiCutoff and gekhtmanWarp. In C4 and C5, 'see note below' means the note on `HasInjRadius M r` in the informal claim ledger, from which these statements are taken: the step from `HasInjRadius M r` to `r ≤ inj(T³, M)` is not proved in Lean and uses Bishop (1977). Words of this record were corrected after the audit with AI systems of automated AI system. Each new passage was read in a fresh session that had not written it, the last by automated AI system."
   },
   "claims": [
     {

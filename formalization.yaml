@@ -50,7 +50,7 @@ sources:
     location: "https://doi.org/10.1090/s0002-9939-1977-0478066-x"
     relationship: adapts
     author_endorsement: n/a
-    note: "Proc. Amer. Math. Soc. 65 (1977), no. 1, 133–136. Claim 6 of GekhtmanPursuit/fidelity.json applies Bishop's density of ordinary cut points outside Lean to deduce r ≤ inj(T³, M) from HasInjRadius M r, the uniqueness condition used in refutation_gekhtman_conjecture_4_1. The theorem is used as quoted in Mitrea, Remark 2.9. The original article was not read, only its Crossref abstract."
+    note: "Proc. Amer. Math. Soc. 65 (1977), no. 1, 133–136. The step described in the docstring of HasInjRadius in Challenge.lean applies Bishop's density of ordinary cut points outside Lean to deduce r ≤ inj(T³, M) from HasInjRadius M r, the uniqueness condition used in refutation_gekhtman_conjecture_4_1. The theorem is used as quoted in Mitrea, Remark 2.9. The original article was not read, only its Crossref abstract."
   - title: "Geodesic Convexity Types in Riemannian Manifolds"
     authors:
       - "Octavian Mitrea"
@@ -59,7 +59,7 @@ sources:
     location: "https://arxiv.org/abs/1611.08643"
     relationship: adapts
     author_endorsement: n/a
-    note: "arXiv:1611.08643v1 (2016). Remark 2.9 states Bishop's theorem for complete Riemannian metrics: ordinary cut points are dense in each cut locus. Lemma 2.10 uses it to exclude cut points from open sets with unique shortest geodesics. Claim 6 of GekhtmanPursuit/fidelity.json uses the theorem in the same way outside Lean. Read in full."
+    note: "arXiv:1611.08643v1 (2016). Remark 2.9 states Bishop's theorem for complete Riemannian metrics: ordinary cut points are dense in each cut locus. Lemma 2.10 uses it to exclude cut points from open sets with unique shortest geodesics. The step described in the docstring of HasInjRadius in Challenge.lean uses the theorem in the same way outside Lean. Read in full."
   - title: "Synchronization on Riemannian manifolds: Multiply connected implies multistable"
     authors:
       - "Johan Markdahl"
@@ -129,7 +129,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Automated statement-fidelity assessment documented in GekhtmanPursuit/fidelity.json examined all 5 compared theorem statements in Challenge.lean and the proof modules (listed in comparator.json and imported by Solution.lean), all 22 specification definitions, all non-vacuity witnesses, and all 18 flagged operations / domain guards by mapping and comparing the formal Lean statements against the informal mathematical statements (rating 5 of 6 graded claims exact in Lean and 5 of 5 compared theorems exact, with the sixth claim being the unformalized step from HasInjRadius M r to r <= inj(T^3, M) resting on R. L. Bishop, Decomposition of cut loci, 1977), alongside the full-kernel Lean 4.35.0 receipt (GekhtmanPursuit/receipt.json) covering 122 explicitly listed declarations in GekhtmanPursuit/Verify.lean and 44 Sanity theorems with standard axioms only (propext, Classical.choice, Quot.sound), zero sorry outside Challenge.lean's 5 specification stubs, and zero native_decide. No human mathematician has yet refereed the proof."
+  notes: "Automated statement-fidelity assessment documented in GekhtmanPursuit/fidelity.json examined all 5 compared theorem statements in Challenge.lean and the proof modules (listed in comparator.json and imported by Solution.lean), all 22 specification definitions, all non-vacuity witnesses, and all 18 flagged operations / domain guards by mapping and comparing the formal Lean statements against the informal mathematical statements (rating all 5 compared theorems exact; the step from HasInjRadius M r to r <= inj(T^3, M) is not formalized, was not graded, and rests on R. L. Bishop, Decomposition of cut loci, 1977), alongside the full-kernel Lean 4.35.0 receipt (GekhtmanPursuit/receipt.json) covering 122 explicitly listed declarations in GekhtmanPursuit/Verify.lean and 44 Sanity theorems with standard axioms only (propext, Classical.choice, Quot.sound), zero sorry outside Challenge.lean's 5 specification stubs, and zero native_decide. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "GekhtmanPursuit"

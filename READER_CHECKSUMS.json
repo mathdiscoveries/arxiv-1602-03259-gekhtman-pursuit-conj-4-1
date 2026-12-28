@@ -962,15 +962,15 @@
     },
     {
       "path": "GekhtmanPursuit/fidelity.json",
-      "source_sha256": "9a5c8e50df585a845a0fd4b871a91c098a4da08fe707b37ef5c97aa23407b3c8",
+      "source_sha256": "3d9dd730acd63b4ba46d0f55b0237b145488005a78942550b05309da4bd8a21b",
       "source_lines": 187,
-      "reader_sha256": "58d62625f0cfca5b506b3c93cb356c15d2b81e6080a9569c68d916bbab3f75de",
+      "reader_sha256": "316168bfe2f6518a4d70193c5f039e09ada6ce99405dce5d4c3a1767a55d793e",
       "reader_lines": 169,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "GekhtmanPursuit/receipt.json",
-      "source_sha256": "6b529515ee0aafc3e58ad03340c3bb7b262aa99cea6ecac12754ab22885d586d",
+      "source_sha256": "e44db60049f7a9685bc442e5d02e7326a713c2c99fa8d8a6d1cc673f35e0cb13",
       "source_lines": 2756,
       "reader_sha256": "b113ad44a5bc2003cbed74e60e277f04562d734a76fa0be12a2ff0c88d4cf020",
       "reader_lines": 2434,
@@ -978,17 +978,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "b88efbe365db84efe6d664349f27ac76fcea9fe522026a1f9b42023510ad07ce",
+      "source_sha256": "b04915befdad57b3d7df5931d763054e1bfeae5424d19223909101f45b0d36f0",
       "source_lines": 45,
-      "reader_sha256": "f99dc6bb331774868204968b394beb874f17b325cefa286b5c197069b2ab941f",
+      "reader_sha256": "f55603187acfd1361478130295e3e9416e00e99d8f72cb78d4b067ca97f587bd",
       "reader_lines": 47,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "0d9b88df288651e37433c5fa328d75fdfcc5a60bced2658514bf0b74028a1419",
+      "source_sha256": "2b562f3b451ac322ba52bb02a2836e1d9a46ed4f204ba4261b4242555eb95000",
       "source_lines": 146,
-      "reader_sha256": "a3f5d5c5d9fd016c414e3d41661aed88f3da66fed7537bcb1422e22df73c059a",
+      "reader_sha256": "11c40dab2a87214490e69a38b1d9cb728dd6e7bc406159c1b0040af8c223fcae",
       "reader_lines": 146,
       "summary": "standalone reader metadata export"
     },
