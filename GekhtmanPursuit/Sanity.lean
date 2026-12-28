@@ -24,8 +24,8 @@ import Mathlib.Tactic.Ring
 # Specification Sanity and Non-Vacuity Tests for `GekhtmanPursuit`
 
 Provides 3 hypothesis-satisfiability witnesses (for the 3 conditional compared theorems
-parameterized by `M : WarpedMetric` with `M.warp = gekhtmanWarp`), 2 existential
-conclusion-instantiation checks (for the 2 closed existential compared theorems),
+parameterized by `M : WarpedMetric` with `M.warp = gekhtmanWarp`), 2 partial existential
+witnesses (a metric with `gekhtmanWarp`, and a closed geodesic that is a loop),
 concrete positive evaluations, and negative/boundary tests directly against the public
 specification definitions of `GekhtmanPursuit`.
 -/
@@ -34,9 +34,9 @@ specification definitions of `GekhtmanPursuit`.
 
 namespace GekhtmanPursuit.Sanity
 
-/-! ### Hypothesis-Satisfiability and Conclusion-Instantiation Witnesses -/
+/-! ### Hypothesis-Satisfiability and Partial Existential Witnesses -/
 
-/-- Existential conclusion-instantiation check for the closed theorem `gekhtman_metric_smooth_and_ge_one`. -/
+/-- Witness that a `WarpedMetric` with `M.warp = gekhtmanWarp` exists. -/
 theorem gekhtman_metric_smooth_and_ge_one_nonvacuous :
     ∃ (M : WarpedMetric) (_ : M.warp = gekhtmanWarp), True := by
   obtain ⟨M, hM, _, _, _⟩ := gekhtman_metric_smooth_and_ge_one
@@ -60,7 +60,7 @@ theorem cyclic_pursuit_infinite_winding_nonvacuous :
   obtain ⟨M, hM, _, _, _⟩ := gekhtman_metric_smooth_and_ge_one
   exact ⟨M, hM, trivial⟩
 
-/-- Existential conclusion-instantiation check for the closed theorem `refutation_gekhtman_conjecture_4_1`. -/
+/-- A metric, some `N ≥ 3`, and a closed geodesic loop exist (no pursuit or convergence). -/
 theorem refutation_gekhtman_conjecture_4_1_nonvacuous :
     ∃ (M : WarpedMetric) (N : ℕ) (_ : 3 ≤ N) (α : ℝ → T3Point)
       (_ : IsClosedGeodesic M α) (_ : IsT3Loop α), True := by
@@ -81,7 +81,7 @@ theorem sanity_chiCutoff_values :
     chiCutoff 0 = 1 ∧ chiCutoff 1 = 0 := by
   refine ⟨chiCutoff_eq_one (by norm_num), chiCutoff_eq_zero (by norm_num)⟩
 
-/-- Principal wrapping `wrapPi` fixes `0` and `gekhtmanWarp` equals `1` along `x = 0`. -/
+/-- Principal wrapping `wrapPi` fixes `0` and `gekhtmanWarp (0, 0) = 1`. -/
 theorem sanity_gekhtmanWarp_at_zero :
     wrapPi 0 = 0 ∧ gekhtmanWarp (0, 0) = 1 :=
   ⟨wrapPi_eq_self (by simp [Real.pi_pos]), gekhtmanWarp_zero_x 0⟩
@@ -96,7 +96,7 @@ theorem sanity_fiber_geodesic_isT3Loop (y₀ z₀ : ℝ) :
   · simp
   · push_cast; ring
 
-/-- The Riemannian distance `t3Dist M p p` from any point to itself is `0`. -/
+/-- For each `p`, there is a metric `M` with `M.warp = gekhtmanWarp` and `t3Dist M p p = 0`. -/
 theorem sanity_t3Dist_self (p : T3Point) :
     ∃ M : WarpedMetric, M.warp = gekhtmanWarp ∧ t3Dist M p p = 0 := by
   obtain ⟨M, hM, hbounds, _, _⟩ := gekhtman_metric_smooth_and_ge_one
@@ -159,7 +159,7 @@ theorem sanity_wrong_endpoint_not_shortest (M : WarpedMetric) :
   have h0 : (1 : ℝ) = 0 := congrArg Prod.fst h.2.1
   norm_num at h0
 
-/-- The counterexample pursuit loops do not converge modulo rotations to any closed geodesic. -/
+/-- Some cyclic pursuit's loops fail `ConvergesModRot` to any non-contractible closed geodesic. -/
 theorem sanity_refutation_excludes_all_closed_geodesics :
     ∃ (M : WarpedMetric) (N : ℕ) (hN : 3 ≤ N)
       (agent : Fin N → ℝ → T3Point) (seg : Fin N → ℝ → ℝ → T3Point),

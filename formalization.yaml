@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Refutation of Gekhtman's Cyclic Geodesic Pursuit Conjecture 4.1 on a Smooth 3-Torus"
-  description: "Dmitri Gekhtman (arXiv:1602.03259v5, Section 4, Conjecture 4.1) conjectured that cyclic geodesic pursuit on a compact smooth Riemannian manifold with consecutive distances below the injectivity radius either collapses in finite time or converges uniformly modulo parameter-circle rotations to a single closed geodesic. This pure-kernel Lean 4 package proves 5 compared theorems refuting Conjecture 4.1 on a smooth warped-product 3-torus (T^3, dx^2 + dy^2 + a(x, y)^2 dz^2): C-infinity 2pi-periodic warping a >= 1 with closed fiber geodesics along x = 0, unique minimizing constant-speed fiber-shifted geodesics for large N >= 3 via Dirichlet Green's operator contraction, uniform velocity asymptotic V(b) = -(h/2) grad a(b) + o(exp(-1/x)), global non-collapsing cyclic pursuit below a positive injectivity-radius bound with y(t) -> +infinity and x(t) -> 0+, and constant-speed pursuit loops accumulating along every base level y* on fiber closed geodesics without converging modulo rotations. Proved modules use standard axioms only (zero sorry in the proved library; specification placeholders separate). Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1"
+  description: "Dmitri Gekhtman's Conjecture 4.1 (arXiv:1602.03259v5) predicts finite-time collapse or uniform convergence modulo rotations to a closed geodesic for cyclic pursuit on compact smooth Riemannian manifolds when initial consecutive distances are below the injectivity radius. Lean 4 proves a counterexample on a smooth warped 3-torus with admissibility below a positive radius r of unique shortest geodesics. For each sufficiently large N ≥ 3 (h = 2π/N), the unique shortest constant-speed segment from (b,z) to (b,z+h) has initial unit tangent with base component −(h/2)∇a(b) + o(exp(−1/x)) uniformly in y as x ↓ 0, where b = (x,y) and a is the warp. For some N ≥ 3, consecutive agents never collide. The loops accumulate uniformly on a closed fiber geodesic over each (0,y*) without converging modulo rotations. Outside Lean, Bishop's theorem on the density of ordinary cut points gives r ≤ inj(T³, M), the comparison needed for Gekhtman's hypothesis. Proved modules use standard axioms only (zero sorry; specification placeholders separate). Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -15,15 +15,15 @@ classification:
   msc2020: ["53C22", "37C10", "53C20"]
 
 sources:
-  - title: "Refutation of Gekhtman's Cyclic Geodesic Pursuit Conjecture 4.1 on a Smooth 3-Torus"
+  - title: "A Smooth Three-Torus Counterexample to Gekhtman's Cyclic Geodesic Pursuit Conjecture"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25467619"
-    type: original-proof
+    type: paper
     location: "https://doi.org/10.5281/zenodo.25467619"
-    relationship: other
+    relationship: formalizes
     author_endorsement: participated
-    note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1."
+    note: "In Metric.lean, gekhtman_metric_smooth_and_ge_one formalizes Theorem 2 on the smooth metric and closed fibers. In GeodesicBVP.lean, unique_shortest_fiber_geodesic and pursuit_velocity_asymptotic formalize Theorems 3 and 4 on minimizing segments and the uniform velocity estimate. In Dynamics.lean, cyclic_pursuit_infinite_winding formalizes Theorem 5 on the winding orbit and refutation_gekhtman_conjecture_4_1 formalizes Theorem 1 on accumulation and nonconvergence modulo rotations. The comparison of the uniqueness radius with the Riemannian injectivity radius is outside Lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1602-03259-gekhtman-pursuit-conj-4-1."
   - title: "Cyclic Pursuit on Compact Manifolds"
     authors:
       - "Dmitri Gekhtman"
@@ -32,25 +32,34 @@ sources:
     location: "https://arxiv.org/abs/1602.03259"
     relationship: background
     author_endorsement: n/a
-    note: "arXiv:1602.03259v5, Section 4, equation (2), equation (3), and Conjecture 4.1."
-  - title: "Cyclic pursuit on compact manifolds"
-    authors:
-      - "Dmitri Gekhtman"
-    id: "https://doi.org/10.2140/pjm.2017.289.153"
-    type: paper
-    location: "https://doi.org/10.2140/pjm.2017.289.153"
-    relationship: background
-    author_endorsement: n/a
-    note: "Pacific Journal of Mathematics 289 (2017), no. 1, 153-168, Section 4, equations (2)-(3), and Conjecture 4.1."
+    note: "Section 4, equations (2)–(3) and Conjecture 4.1 in arXiv:1602.03259v5 also appear on pp. 156–157 of the published version in Pacific Journal of Mathematics 289 (2017), no. 1, 153–168, DOI 10.2140/pjm.2017.289.153."
   - title: "Nonunique tangent maps at isolated singularities of harmonic maps"
     authors:
       - "Brian White"
     id: "https://arxiv.org/abs/math/9201270"
     type: paper
     location: "https://arxiv.org/abs/math/9201270"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Bull. Amer. Math. Soc. (N.S.) 26 (1992), no. 1, 125-130; arXiv:math/9201270, Theorem 2. Background: a smooth warped metric built from the flat spiral potential V = -exp(-1/y^2) sin(x + 1/y) gives nonunique tangent maps; the counterexample torus uses a spiral of the same shape in a different problem."
+    note: "Bull. Amer. Math. Soc. (N.S.) 26 (1992), no. 1, 125–130. The construction of gekhtmanWarp in Challenge.lean and Defs.lean adapts the flat oscillating potential in the proof of White's Theorem 2. Metric.lean develops this warp in gekhtman_metric_smooth_and_ge_one."
+  - title: "Decomposition of cut loci"
+    authors:
+      - "R. L. Bishop"
+    id: "https://doi.org/10.1090/s0002-9939-1977-0478066-x"
+    type: paper
+    location: "https://doi.org/10.1090/s0002-9939-1977-0478066-x"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Proc. Amer. Math. Soc. 65 (1977), no. 1, 133–136. Claim 6 of GekhtmanPursuit/fidelity.json applies Bishop's density of ordinary cut points outside Lean to deduce r ≤ inj(T³, M) from HasInjRadius M r, the uniqueness condition used in refutation_gekhtman_conjecture_4_1. The theorem is used as quoted in Mitrea, Remark 2.9. The original article was not read, only its Crossref abstract."
+  - title: "Geodesic Convexity Types in Riemannian Manifolds"
+    authors:
+      - "Octavian Mitrea"
+    id: "arXiv:1611.08643"
+    type: paper
+    location: "https://arxiv.org/abs/1611.08643"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "arXiv:1611.08643v1 (2016). Remark 2.9 states Bishop's theorem for complete Riemannian metrics: ordinary cut points are dense in each cut locus. Lemma 2.10 uses it to exclude cut points from open sets with unique shortest geodesics. Claim 6 of GekhtmanPursuit/fidelity.json uses the theorem in the same way outside Lean. Read in full."
   - title: "Synchronization on Riemannian manifolds: Multiply connected implies multistable"
     authors:
       - "Johan Markdahl"
@@ -90,20 +99,11 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background prior-work reference surfaced in litsearch."
-  - title: "Decomposition of cut loci"
-    authors:
-      - "R. L. Bishop"
-    id: "https://doi.org/10.1090/s0002-9939-1977-0478066-x"
-    type: paper
-    location: "https://doi.org/10.1090/s0002-9939-1977-0478066-x"
-    relationship: adapts
-    author_endorsement: n/a
-    note: "Proc. Amer. Math. Soc. 65 (1977), no. 1, 133–136. Claim 6 of GekhtmanPursuit/fidelity.json applies Bishop's density of ordinary cut points outside Lean to deduce r ≤ inj(T³, M) from HasInjRadius M r, the uniqueness condition used in refutation_gekhtman_conjecture_4_1. The theorem is used as quoted in Mitrea, Remark 2.9. The original article was not read, only its Crossref abstract."
 
 related_formalizations: []
 
 status:
-  scope: "Proves all 5 compared theorems in Solution.lean and GekhtmanPursuit (5 of 5 compared declarations in comparator.json) in pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) across 121 explicitly listed public theorems and lemmas in GekhtmanPursuit/Verify.lean (5 compared, 116 supporting; excluding Sanity.lean and unqueried internal helpers), with zero sorry outside Challenge.lean's 5 intentional specification placeholders, zero native_decide, and standard axioms only. The smooth (C-infinity) counterexample makes no claim about the real-analytic case and leaves the nonpositive-curvature convergence theorem unaffected."
+  scope: "Proves all 5 compared theorems in Solution.lean and GekhtmanPursuit (5 of 5 compared declarations in comparator.json) in pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) across 122 explicitly listed declarations in GekhtmanPursuit/Verify.lean (5 compared, 117 supporting; excluding Sanity.lean and unqueried internal helpers), with zero sorry outside Challenge.lean's 5 intentional specification placeholders, zero native_decide, and standard axioms only. The step from HasInjRadius M r to the Riemannian injectivity-radius bound r <= inj(T^3, M) is not formalized and rests on the cited theorem of R. L. Bishop (Decomposition of cut loci, 1977), not on Lean. The smooth (C-infinity) counterexample makes no claim about the real-analytic case and leaves the nonpositive-curvature convergence theorem unaffected."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -118,18 +118,18 @@ automation:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "ephemeral cloud build"
-      prompting_notes: "The human author built and operated the automated discovery and formalization pipeline; AI systems formalized the smooth warped-product 3-torus metric, Dirichlet Green's operator geodesic BVP contraction, global length minimization and uniqueness across all homotopy classes, positive global injectivity-radius lower bound, uniform velocity asymptotic, Picard-Lindelof global pursuit flow, invariant phase strip, equal-length constant-speed pursuit loops, and failure of convergence modulo rotations in Lean 4."
+      prompting_notes: "The human author built and operated the automated discovery and formalization pipeline; AI systems formalized the smooth warped-product 3-torus metric, Dirichlet Green's operator geodesic BVP contraction, global length minimization and uniqueness across all homotopy classes, positive shortest-geodesic uniqueness radius (HasInjRadius M r), uniform velocity asymptotic, Picard-Lindelof global pursuit flow, phase-strip trapping for the chosen initial condition, concatenated pursuit loops whose consecutive segments have equal length at each t >= 0, piecewise constant speed of pursuitLoop, and failure of convergence modulo rotations in Lean 4."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems; specific AI model identities and versions are unrecorded in the standalone export. Role split: human maintainer directed problem selection, workflow operation, and release curation; autonomous AI systems handled mathematical discovery and Lean 4 formalization; the Lean 4 kernel (lake build, GekhtmanPursuit/Verify.lean, and GekhtmanPursuit/Sanity.lean) performs mechanical verification, with Palomar Comparator verification running after submission. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems; an AI system did the formalization. Role split: human maintainer directed problem selection, workflow operation, and release curation; autonomous AI systems handled mathematical discovery and Lean 4 formalization; the Lean 4 kernel (lake build, GekhtmanPursuit/Verify.lean, and GekhtmanPursuit/Sanity.lean) performs mechanical verification, with Palomar Comparator verification running after submission. No human mathematician has yet refereed the proof. Specific AI model names and versions are not included in this archive."
 
 fidelity:
-  divergences: "The compact 3-torus T^3 = (R / 2pi Z)^3 is represented via its universal cover R^3 with explicit deck translations t3Shift p k = p + 2pi k (k in Z^3), smooth 2pi-periodic warping functions ContDiff R ((top : ENat) : WithTop ENat) (genuine C-infinity, distinct from real-analytic C-omega), exact Riemannian length integrals of C^1 curves over [0, 1], infimal deck-quotient distance t3Dist, global injectivity-radius lower bound HasInjRadius M r (unique shortest geodesic for all pairs at distance < r), and 1-periodic loops IsT3Loop on R / Z."
+  divergences: "The compact 3-torus T^3 = (R / 2pi Z)^3 is represented via its universal cover R^3 with explicit deck translations t3Shift p k = p + 2pi k (k in Z^3), smooth 2pi-periodic warping functions ContDiff R ((top : ENat) : WithTop ENat) (genuine C-infinity, distinct from real-analytic C-omega), exact Riemannian length integrals of C^1 curves over [0, 1], infimal deck-quotient distance t3Dist, shortest-geodesic uniqueness radius HasInjRadius M r (unique shortest geodesic for all pairs at distance < r; see the docstring of HasInjRadius), and 1-periodic loops IsT3Loop on R / Z."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Automated statement-fidelity assessment documented in GekhtmanPursuit/fidelity.json examined all 5 compared theorem statements in Solution.lean and comparator.json, all 22 specification definitions, all non-vacuity witnesses, and all 18 flagged operations / domain guards by mapping and comparing the formal Lean statements against the informal mathematical statements (rating 5 of 5 compared claims exact), alongside the full-kernel Lean 4.35.0 receipt (GekhtmanPursuit/receipt.json) covering 121 explicitly listed public theorems and lemmas in GekhtmanPursuit/Verify.lean and 44 Sanity theorems with standard axioms only (propext, Classical.choice, Quot.sound), zero sorry outside Challenge.lean's 5 specification stubs, and zero native_decide. No human mathematician has yet refereed the proof."
+  notes: "Automated statement-fidelity assessment documented in GekhtmanPursuit/fidelity.json examined all 5 compared theorem statements in Challenge.lean and the proof modules (listed in comparator.json and imported by Solution.lean), all 22 specification definitions, all non-vacuity witnesses, and all 18 flagged operations / domain guards by mapping and comparing the formal Lean statements against the informal mathematical statements (rating 5 of 6 graded claims exact in Lean and 5 of 5 compared theorems exact, with the sixth claim being the unformalized step from HasInjRadius M r to r <= inj(T^3, M) resting on R. L. Bishop, Decomposition of cut loci, 1977), alongside the full-kernel Lean 4.35.0 receipt (GekhtmanPursuit/receipt.json) covering 122 explicitly listed declarations in GekhtmanPursuit/Verify.lean and 44 Sanity theorems with standard axioms only (propext, Classical.choice, Quot.sound), zero sorry outside Challenge.lean's 5 specification stubs, and zero native_decide. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "GekhtmanPursuit"
@@ -139,8 +139,8 @@ alignment:
     - name: "unique_shortest_fiber_geodesic"
       informal: "For all sufficiently large N >= 3 (h = 2pi / N), every base point b, and every fiber shift z, there exists a unique shortest constant-speed geodesic segment on (T^3, M) from (b, z) to (b, z + h), with length in [h, h a(b)]."
     - name: "pursuit_velocity_asymptotic"
-      informal: "Uniform asymptotic V(b) = -(h/2) grad a(b) + o(exp(-1/x)) as x -> 0+, uniformly in y, for the initial unit tangent of the minimizing fiber-shifted geodesic."
+      informal: "For a = M.warp = gekhtmanWarp, b = (x, y) and every fixed sufficiently large N >= 3 (h = 2pi / N), the base projection V(b) of the initial unit tangent of every shortest constant-speed geodesic segment from (x, y, z) to (x, y, z + h) satisfies V(b) = -(h/2) grad a(b) + o(exp(-1/x)) as x -> 0+, uniformly in y."
     - name: "cyclic_pursuit_infinite_winding"
-      informal: "Existence of a global non-colliding symmetric N-agent cyclic geodesic pursuit solution on (T^3, M) admissible below a global injectivity-radius lower bound r <= inj(T^3, M) for all t >= 0, with consecutive segment lengths >= 2pi/N, 0 < x(t), y(t) -> +infinity, and x(t) -> 0+."
+      informal: "Existence of some N >= 3 and a global symmetric N-agent cyclic geodesic pursuit solution on (T^3, M) in which consecutive agents never collide, admissible below a shortest-geodesic uniqueness radius HasInjRadius M r for all t >= 0, with consecutive segment lengths >= 2pi / N, 0 < x(t), y(t) -> +infinity, and x(t) -> 0+."
     - name: "refutation_gekhtman_conjecture_4_1"
-      informal: "Refutation of Conjecture 4.1 on compact smooth Riemannian manifolds: non-collapsing cyclic geodesic pursuit admissible below a global injectivity-radius lower bound r <= inj(T^3, M) with equal consecutive segment lengths (so pursuitLoop is constant-speed), total loop length >= 2pi, uniform subsequential accumulation along every base level y* on a fiber closed geodesic (0, y*, z* + 2pi s), and failure of convergence modulo parameter-circle rotations to any loop on T^3."
+      informal: "Refutation of Conjecture 4.1 on compact smooth Riemannian manifolds: non-collapsing cyclic geodesic pursuit admissible below a shortest-geodesic uniqueness radius HasInjRadius M r with equal consecutive segment lengths at every t >= 0, sum of the N segment lengths >= 2pi (with piecewise constant speed and lattice-matching joints of pursuitLoop proved in pursuitLoop_piecewise_constant_speed), uniform subsequential accumulation along every base level y* on a fiber closed geodesic (0, y*, z* + 2pi s), and failure of convergence modulo parameter-circle rotations to any loop on T^3."

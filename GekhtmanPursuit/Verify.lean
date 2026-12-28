@@ -10,7 +10,7 @@ public import GekhtmanPursuit
 /-!
 # Axiom Verification for `GekhtmanPursuit`
 
-Prints the axiom dependencies of 121 explicitly listed public theorems and lemmas in
+Prints the axiom dependencies of 122 explicitly listed declarations in
 `GekhtmanPursuit` (`Metric.lean`, `GeodesicBVP.lean`, `InjRadius.lean`, `Dynamics.lean`) to
 certify pure-kernel Lean 4 verification using only standard axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
@@ -143,4 +143,5 @@ certify pure-kernel Lean 4 verification using only standard axioms (`propext`,
 #print axioms GekhtmanPursuit.t3Dist_le_of_t3Shift
 #print axioms GekhtmanPursuit.distS1_le_t3Dist
 #print axioms GekhtmanPursuit.isT3Loop_add_int
+#print axioms GekhtmanPursuit.pursuitLoop_piecewise_constant_speed
 #print axioms GekhtmanPursuit.refutation_gekhtman_conjecture_4_1

@@ -1,7 +1,7 @@
 {
   "title": "Refutation of Gekhtman's Cyclic Geodesic Pursuit Conjecture 4.1 on a Smooth 3-Torus (Lean 4 Formalization)",
   "upload_type": "software",
-  "description": "Standalone pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) formalization proving all 5 compared theorems refuting Dmitri Gekhtman's Cyclic Geodesic Pursuit Conjecture 4.1 (arXiv:1602.03259v5, Section 4) on a compact smooth warped-product 3-torus (T^3, dx^2 + dy^2 + a(x, y)^2 dz^2): C-infinity 2pi-periodic warping metric a >= 1 with closed fiber geodesics along x = 0, unique shortest constant-speed fiber-shifted geodesics for large N >= 3 via Dirichlet Green's operator contraction, uniform base velocity asymptotic V(b) = -(h/2) grad a(b) + o(exp(-1/x)), global symmetric non-collapsing cyclic pursuit admissible below a positive global injectivity-radius lower bound with y(t) -> +infinity and x(t) -> 0+, and equal-length constant-speed pursuit loops accumulating along every base level y* on fiber closed geodesics and failing to converge modulo rotations to any loop. Solution.lean and the GekhtmanPursuit proof modules (121 queries in Verify.lean) have zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds 5 intentional Comparator sorry placeholders. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "This pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) package proves a counterexample to Dmitri Gekhtman's Cyclic Geodesic Pursuit Conjecture 4.1 (arXiv:1602.03259v5, Section 4) with admissibility below a positive radius r of unique shortest geodesics. Outside Lean, Bishop's theorem on the density of ordinary cut points gives r ≤ inj(T³, M), the comparison needed for Gekhtman's Riemannian injectivity-radius hypothesis. The example uses a compact smooth warped-product 3-torus with metric M = dx² + dy² + a(x,y)² dz², smooth 2π-periodic warp 1 ≤ a ≤ 2, and closed fiber geodesics along x = 0. For each sufficiently large N ≥ 3 (h = 2π/N), the shortest constant-speed segment from (b,z) to (b,z+h) is unique. Its initial unit tangent has base component V(b) = −(h/2)∇a(b) + o(exp(−1/x)) as x ↓ 0, uniformly in y for b = (x,y). For some N ≥ 3, a global symmetric pursuit keeps consecutive distances below r at every t ≥ 0, with y(t) → +∞ and x(t) → 0⁺. The N segments have equal positive lengths at each such time and total length at least 2π. For each y*, a subsequence of loops converges uniformly to a closed fiber geodesic over (0,y*). The family converges modulo rotations to no loop. Solution.lean and the GekhtmanPursuit proof modules (122 queries in Verify.lean) have zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds 5 intentional Comparator sorry placeholders. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "creators": [
     {
       "name": "Hughes, Tyler B.",
@@ -26,7 +26,7 @@
       "scheme": "arxiv"
     },
     {
-      "identifier": "https://doi.org/10.2140/pjm.2017.289.153",
+      "identifier": "10.1090/s0002-9939-1977-0478066-x",
       "relation": "references",
       "scheme": "doi"
     },

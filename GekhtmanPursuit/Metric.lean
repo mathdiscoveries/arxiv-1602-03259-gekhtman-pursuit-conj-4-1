@@ -26,7 +26,7 @@ import Mathlib.Topology.Order.Compact
 /-!
 # Smooth Warped 3-Torus Metric, Derivative Formulas, and Uniform Bounds
 
-Proves Theorem 1 (`gekhtman_metric_smooth_and_ge_one`):
+Proves `gekhtman_metric_smooth_and_ge_one`:
 - `chiCutoff` is `C^∞`, lies in `[0, 1]`, equals `1` on `|t| ≤ 1/2`, and vanishes on `|t| ≥ 1`.
 - `expSinGlue P Q` is `C^∞` for all polynomials `P, Q : ℝ[X]` by induction on derivative order.
 - `gekhtmanWarp` is `C^∞`, `2π`-periodic in `x` and `y`, takes values in `[1, 2]`, matches
@@ -177,7 +177,8 @@ lemma contDiff_expSinGlue {n : ℕ∞} (P Q : ℝ[X]) : ContDiff ℝ n (expSinGl
 
 /-! ## Local Bump `aLocal` and Principal Periodic Representative `wrapPi` -/
 
-/-- Non-periodized local warping bump on `ℝ²` supported in `(0, 3/4) × ℝ`. -/
+/-- Non-periodized local warping bump on `ℝ²`, zero outside `(0, 3/4) × ℝ`,
+with topological support contained in `[0, 1/√2] × ℝ`. -/
 noncomputable def aLocal (b : BasePoint) : ℝ :=
   chiCutoff b.1 * expNegInvGlue b.1 * (1 + (4 / 5 : ℝ) * Real.sin (b.2 - b.1⁻¹))
 
@@ -392,7 +393,7 @@ noncomputable def gekhtmanMetric : WarpedMetric where
   periodic_y := gekhtmanWarp_periodic_y
   pos b := lt_of_lt_of_le zero_lt_one (gekhtmanWarp_ge_one b)
 
-/-! ## Exact Derivatives on `x = 0` and on `0 < x < 1/2`, Plus Theorem 1 -/
+/-! ## Derivatives on `x = 0` and `(0, 1/2)`, and `gekhtman_metric_smooth_and_ge_one` -/
 
 lemma gekhtmanWarp_zero_x (y : ℝ) : gekhtmanWarp (0, y) = 1 := by
   have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
@@ -436,7 +437,7 @@ lemma deriv_gekhtmanWarp_y_at_zero (y : ℝ) :
   rw [hconst]
   exact deriv_const y 1
 
-/-- Theorem 1: `gekhtmanWarp` defines a smooth (`C^∞`) `2π`-periodic warped-product
+/-- `gekhtmanWarp` defines a smooth (`C^∞`) `2π`-periodic warped-product
 Riemannian metric `M` on `T³` with `1 ≤ M.warp b ≤ 2` everywhere, matching
 `1 + exp(-1/x) [1 + (4/5) sin(y - 1/x)]` on `0 < x < 1/2`, and admitting every fiber
 `s ↦ (0, y₀, z₀ + 2π s)` as a closed geodesic. -/
@@ -845,9 +846,9 @@ lemma baseGrad_gekhtmanWarp_lip_strip {x₁ x₂ : ℝ} (hx₁ : 0 < x₁) (hx�
     linarith
 
 /-- Global `C²` uniform bounds for any `WarpedMetric` on `T³`:
-there exist global constants `M₁, M₂ > 0` such that `a` is bounded in `[a_min, a_max]`,
-`baseGrad M.warp` is bounded by `M₁`, and `baseGrad M.warp` is globally `M₂`-Lipschitz
-(with respect to coordinate `ℓ¹` distance `|x₁ - x₂| + |y₁ - y₂|`). -/
+there exist `Amax, M1, M2 > 0` such that `M.warp ≤ Amax`, `baseGrad M.warp` has
+components bounded by `M1`, and `M.warp` is `M1`-Lipschitz while `baseGrad M.warp` is
+`M2`-Lipschitz (with respect to coordinate `ℓ¹` distance `|x₁ - x₂| + |y₁ - y₂|`). -/
 lemma warpedMetric_global_C2_bounds (M : WarpedMetric) :
     ∃ (Amax M1 M2 : ℝ), 0 < Amax ∧ 0 < M1 ∧ 0 < M2 ∧
       (∀ b : BasePoint, M.warp b ≤ Amax) ∧

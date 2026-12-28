@@ -30,13 +30,16 @@ Constructs the unique shortest geodesic segment `geoCurve` on `(T³, M)` from `(
 to `(b, z + h)` for all sufficiently small `h = 2π / N` (`M.warp ≥ 1`):
 - Explicit Dirichlet Green's operator `greenOp` on `[0, 1]` with `‖greenOp f‖_∞ ≤ (1/8) ‖f‖_∞`.
 - Global `(1/2)`-contraction `bvpOp` on `C([0, 1], ℝ²)` yielding unique fixed point `u_b`,
-  `C²` constant-speed geodesic `geoCurve`, and globally Lipschitz unit pursuit velocity `pursuitVel`.
+  `C¹` constant-speed curve `geoCurve`, and globally Lipschitz unit pursuit velocity `pursuitVel`.
 - Global length minimization across all `C¹` curves in all homotopy classes and strict uniqueness
   among constant-speed minimizers on `[0, 1]` via fiber Cauchy–Schwarz, pointwise Lipschitz Taylor
   expansion, integration by parts, Poincaré's inequality, and `ε`-arclength reparametrization
-  (proving Theorem 2: `unique_shortest_fiber_geodesic`).
-- Uniform velocity asymptotic `V(b) = -(h / 2) ∇a(b) + o(exp(-1/x))` as `x ↓ 0` directly from
-  `‖u_b‖_∞ ≤ 2 ‖T_b 0‖_∞` (proving Theorem 3: `pursuit_velocity_asymptotic`).
+  (proving `unique_shortest_fiber_geodesic`).
+- For `M.warp = gekhtmanWarp` and each fixed sufficiently large `N ≥ 3` (`h = 2π / N`),
+  the base components `V(b)` of the initial unit tangent satisfy
+  `V(b) = -(h/2) ∇a(b) + o(exp(-1/x))` as `x ↓ 0`, uniformly in `y` and `z`,
+  where `a = M.warp` and `b = (x, y)` (`pursuit_velocity_asymptotic`).
+  The proof uses the fixed-point estimate `‖u_b‖_∞ ≤ 2 ‖T_b 0‖_∞`.
 -/
 
 @[expose] public section
@@ -64,7 +67,7 @@ lemma continuous_clamp01 : Continuous clamp01 := @continuous_projIcc ℝ _ 0 1 z
 noncomputable def greenScalar (f : ℝ → ℝ) (s : ℝ) : ℝ :=
   (s - 1) * (∫ t in (0 : ℝ)..s, t * f t) - s * (∫ t in s..(1 : ℝ), (1 - t) * f t)
 
-/-- First derivative of `greenScalar f`. -/
+/-- First derivative of `greenScalar f` when `f` is continuous. -/
 noncomputable def greenScalarDeriv (f : ℝ → ℝ) (s : ℝ) : ℝ :=
   (∫ t in (0 : ℝ)..s, t * f t) - (∫ t in s..(1 : ℝ), (1 - t) * f t)
 
@@ -282,7 +285,8 @@ lemma continuous_bvpAccel (M : WarpedMetric) (h : ℝ) (b : BasePoint) (u : Loop
   refine ((continuous_const.mul (continuous_fst.comp hg)).div (ha.pow 3) hane).prodMk ?_
   exact (continuous_const.mul (continuous_snd.comp hg)).div (ha.pow 3) hane
 
-/-- Contraction operator `T_b : LoopSpace → LoopSpace` solving the geodesic BVP. -/
+/-- Fixed-point operator for the geodesic BVP,
+a contraction for `0 ≤ h` under the smallness condition of `bvpOp_contractingWith`. -/
 noncomputable def bvpOp (M : WarpedMetric) (h : ℝ) (b : BasePoint) (u : LoopSpace) : LoopSpace where
   toFun s := greenOp (bvpAccel M h b u) s.1
   continuous_toFun :=
@@ -719,7 +723,7 @@ lemma dist_bvpFixed_le {M : WarpedMetric} (B : MetricBounds M) {h : ℝ}
   change dist u₁ u₂ ≤ _
   linarith
 
-/-- The `C²` fiber-shifted geodesic curve `geoCurve` from `(b, z)` to `(b, z + h)`. -/
+/-- The `C¹` fiber-shifted geodesic curve `geoCurve` from `(b, z)` to `(b, z + h)`. -/
 noncomputable def geoCurve {M : WarpedMetric} (B : MetricBounds M) {h : ℝ}
     (hh : 0 ≤ h) (hsmall : h ^ 2 * B.Kbvp ≤ 1 / 2) (b : BasePoint) (z : ℝ) (s : ℝ) : T3Point :=
   let u := bvpFixed B hh hsmall b
@@ -977,7 +981,8 @@ lemma poincare_Icc_zero_one {f f' : ℝ → ℝ}
     _ = ∫ r in (0 : ℝ)..1, (f' r) ^ 2 := by simp
 
 set_option maxHeartbeats 800000 in
-/-- Strict global energy minimization of `geoCurve` in the `(0, 0, 0)` homotopy class! -/
+/-- Same-lift energy lower bound for `geoCurve` with a quadratic penalty
+on the difference of the base velocities. -/
 lemma curveEnergy_ge_geoCurve {M : WarpedMetric} (B : MetricBounds M) {h : ℝ}
     (hh : 0 ≤ h) (hsmall : h ^ 2 * B.Kbvp ≤ 1 / 2)
     (hconv : h ^ 2 * B.Amax ^ 4 * (12 * B.M1 ^ 2 + 4 * B.M2) ≤ 1)
@@ -2061,7 +2066,7 @@ lemma geoCurve_isUniqueShortestGeodesic {M : WarpedMetric} (B : MetricBounds M) 
   simp only [γ, hη0, hγ_end.1] at h3
   exact Prod.ext (hbase_eq s hs).1 (Prod.ext (hbase_eq s hs).2 (by linarith))
 
-/-! ## Canonical Metric Bounds for `gekhtmanWarp` & Compared Theorems 2 and 3 -/
+/-! ## Metric Bounds, `unique_shortest_fiber_geodesic`, and `pursuit_velocity_asymptotic` -/
 
 lemma exists_metricBounds_gekhtman (M : WarpedMetric) (hM : M.warp = gekhtmanWarp) :
     ∃ B : MetricBounds M, B.Amax = 2 := by
@@ -2129,7 +2134,7 @@ lemma exists_N0_for_bounds {M : WarpedMetric} (B : MetricBounds M) :
     rw [div_mul_eq_mul_div, div_lt_iff₀ hNpos]
     nlinarith [Real.pi_pos]
 
-/-- Theorem 2: Existence and uniqueness of the minimizing fiber-shifted geodesic segment
+/-- Existence and uniqueness of the minimizing fiber-shifted geodesic segment
 on `(T³, M)` for all sufficiently large `N ≥ 3` (`h = 2π / N`), every base point `b`,
 and every fiber shift `z`, with length bounded in `[h, h * M.warp b]`. -/
 theorem unique_shortest_fiber_geodesic (M : WarpedMetric) (hM : M.warp = gekhtmanWarp) :
@@ -2148,8 +2153,11 @@ theorem unique_shortest_fiber_geodesic (M : WarpedMetric) (hM : M.warp = gekhtma
     geoCurve_isUniqueShortestGeodesic B hh_pos hsmall hconv hshort b z⟩
 
 set_option maxHeartbeats 800000 in
-/-- Theorem 3: Uniform estimate of the actual geodesic pursuit base velocity
-`V(b) = -(h / 2) ∇a(b) + o(exp(-1/x))` as `x ↓ 0`, uniformly in `y`. -/
+/-- Assume `M.warp = gekhtmanWarp` and fix a sufficiently large `N ≥ 3` with `h = 2π / N`.
+For any shortest constant-speed geodesic `γ` of length `L` from `(b, z)` to `(b, z + h)`,
+where `b = (x, y)`, the base components `V(b)` of the initial unit tangent `γ'(0) / L`
+satisfy `V(b) = -(h / 2) ∇a(b) + o(exp(-1/x))` as `x ↓ 0`, uniformly in `y` and `z`,
+with `a = M.warp`. -/
 theorem pursuit_velocity_asymptotic (M : WarpedMetric) (hM : M.warp = gekhtmanWarp) :
     ∃ N₀ : ℕ, 3 ≤ N₀ ∧ ∀ N : ℕ, N₀ ≤ N →
       let h : ℝ := 2 * Real.pi / (N : ℝ)
@@ -2166,7 +2174,8 @@ theorem pursuit_velocity_asymptotic (M : WarpedMetric) (hM : M.warp = gekhtmanWa
   refine ⟨N₀, hN₀3, fun N hN => ?_⟩
   intro h δ hδ
   obtain ⟨hh_pos, hsmall, hconv, hshort⟩ := hN₀ N hN
-  -- Choose `ε ∈ (0, 1/8)` so small that on `(0, ε)`, `exp(-2 / (3 x)) / x^6` dominates all error terms!
+  -- Choose `0 < ε ≤ 1/8` to make `C_err * exp(-1 / (2 x)) / x^6` sufficiently small on `(0, ε)`,
+  -- using the relaxed exponential bound below.
   -- Using `exp(u) ≥ u^7 / 5040` for `u ≥ 0` (from `Real.sum_le_exp_of_nonneg` or `u^8`), even simpler:
   -- use `exp(-1/(2x)) / x^6 → 0` via `expNegInvGlue.tendsto_polynomial_inv_mul_zero`!
   let hmax : ℝ := max 1 h
@@ -2638,14 +2647,14 @@ theorem pursuit_velocity_asymptotic (M : WarpedMetric) (hM : M.warp = gekhtmanWa
 
 /-! ## Global Lipschitz Pursuit Velocity Field `pursuitVel` -/
 
-/-- Unit initial tangent vector `(1 / L) • γ'(0)` of `geoCurve` at base point `b`
-(independent of fiber coordinate `z`). -/
+/-- Initial tangent `(1 / L) • γ'(0)` of `geoCurve` at base point `b`, independent of `z`.
+It is unit for `h > 0` and zero for `h = 0`. -/
 noncomputable def pursuitVel {M : WarpedMetric} (B : MetricBounds M) {h : ℝ}
     (hh : 0 ≤ h) (hsmall : h ^ 2 * B.Kbvp ≤ 1 / 2) (b : BasePoint) : T3Point :=
   let γ := geoCurve B hh hsmall b 0
   (1 / curveLength M γ) • deriv γ 0
 
-/-- `pursuitVel` has Riemannian norm `1` and Euclidean/product norm at most `1` (since `M.warp ≥ 1`). -/
+/-- For `0 < h`, `hsmall`, `hconv`, `hshort`, each `pursuitVel` component has absolute value ≤ 1. -/
 lemma pursuitVel_norm_le_one {M : WarpedMetric} (B : MetricBounds M) {h : ℝ}
     (hh_pos : 0 < h) (hsmall : h ^ 2 * B.Kbvp ≤ 1 / 2)
     (hconv : h ^ 2 * B.Amax ^ 4 * (12 * B.M1 ^ 2 + 4 * B.M2) ≤ 1)

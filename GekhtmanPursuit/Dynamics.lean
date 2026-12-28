@@ -20,16 +20,18 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Sequences
 
 /-!
-# Global Cyclic Pursuit Dynamics, Invariant Phase Strip, and Refutation of Conjecture 4.1
+# Global Cyclic Pursuit Dynamics, Phase Trapping, and Refutation of Conjecture 4.1
 
-Constructs the global symmetric `N`-agent cyclic geodesic pursuit flow on `(T³, M)`
-(`M.warp = gekhtmanWarp`), proves positive invariance of the phase strip
+Constructs, for some `N ≥ 3`, a global symmetric `N`-agent cyclic geodesic pursuit flow on
+`(T³, M)` (`M.warp = gekhtmanWarp`), proves that the chosen trajectory stays in the strip
 `5π/4 ≤ y(t) - 1 / x(t) ≤ 17π/12` with `0 < x(t) < ε₀`, deduces `y(t) → +∞` and
-`x(t) → 0⁺` (Theorem 4: `cyclic_pursuit_infinite_winding`), proves that for every base level `y*`
-there exist times `t_k → +∞` and a fiber phase `z*` along which the constant-speed concatenated
+`x(t) → 0⁺` (`cyclic_pursuit_infinite_winding`), proves that the concatenated pursuit loop
+joins at the agents modulo the lattice and runs at piecewise constant speed on its `N`
+parameter pieces (`pursuitLoop_piecewise_constant_speed`), proves that for every base level `y*`
+there exist times `t_k → +∞` and a fiber phase `z*` along which the concatenated
 pursuit loops `β^t` converge uniformly on `[0, 1]` to the fiber closed geodesic
 `s ↦ (0, y*, z* + 2π s)`, and proves failure of convergence modulo rotations of
-the parameter circle to any loop `α` on `T³` (Theorem 5:
+the parameter circle to any loop `α` on `T³` (proved in
 `refutation_gekhtman_conjecture_4_1`).
 -/
 
@@ -40,15 +42,15 @@ namespace GekhtmanPursuit
 open scoped Topology NNReal
 open MeasureTheory Filter Set
 
-/-! ## Global Autonomous ODE Existence and Uniqueness on `[0, ∞)` -/
+/-! ## Global Autonomous ODE Existence on `[0, ∞)` -/
 
 /-- Helper: `[0, T]` belongs to `𝓝[≥] t` whenever `0 ≤ t < T`. -/
 lemma Icc_mem_nhdsGE_of_Ico {a b t : ℝ} (ht : t ∈ Set.Ico a b) :
     Set.Icc a b ∈ 𝓝[Set.Ici t] t :=
   mem_nhdsWithin.mpr ⟨Set.Iio b, isOpen_Iio, ht.2, fun y hy => ⟨le_trans ht.1 hy.2, le_of_lt hy.1⟩⟩
 
-/-- Global existence of a `C¹` forward trajectory on `[0, ∞)` for a globally bounded,
-globally Lipschitz autonomous vector field on `T3Point`. -/
+/-- Global existence of a `C¹` forward trajectory on `[0, ∞)` for a globally Lipschitz
+autonomous vector field on `T3Point` bounded in norm by 1. -/
 lemma exists_global_autonomous_ODE {f : T3Point → T3Point} {K : ℝ≥0}
     (hK : LipschitzWith K f) (hbound : ∀ p : T3Point, ‖f p‖ ≤ 1) (p₀ : T3Point) :
     ∃ φ : ℝ → T3Point,
@@ -251,7 +253,7 @@ lemma exists_gt_of_hasDerivAt_neg {f : ℝ → ℝ} {T c : ℝ}
   simp only [Pi.neg_apply] at hlt
   exact ⟨t, ht0, htT, by linarith⟩
 
-/-! ## Core Symmetric Pursuit Construction (Theorem 4 + Auxiliary Exports for Theorem 5) -/
+/-! ## Core Symmetric Pursuit Construction (for `cyclic_pursuit_infinite_winding` & refutation) -/
 
 /-- Structured witness bundle for the symmetric cyclic pursuit orbit on `(T³, M)`. -/
 structure PursuitOrbitWitness (M : WarpedMetric) where
@@ -279,7 +281,8 @@ structure PursuitOrbitWitness (M : WarpedMetric) where
   hx_zero : Filter.Tendsto x Filter.atTop (nhds 0)
 
 set_option maxHeartbeats 800000 in
-/-- Constructs the invariant-strip symmetric pursuit orbit for any `M` with `M.warp = gekhtmanWarp`. -/
+/-- For `M.warp = gekhtmanWarp`, constructs a `PursuitOrbitWitness M` for a symmetric orbit.
+The proof uses `hGood_all` to show that the chosen trajectory stays in the phase strip. -/
 lemma build_pursuit_orbit (M : WarpedMetric) (hM : M.warp = gekhtmanWarp) :
     Nonempty (PursuitOrbitWitness M) := by
   obtain ⟨B, hA2⟩ := exists_metricBounds_gekhtman M hM
@@ -308,7 +311,7 @@ lemma build_pursuit_orbit (M : WarpedMetric) (hM : M.warp = gekhtmanWarp) :
     have h2h : 2 * h = 4 * Real.pi / (N : ℝ) := by dsimp only [h]; ring
     rw [h2h, div_lt_iff₀ hNposR]
     linarith
-  -- Obtain `ε_asymp > 0` for `δ = h / 1000` from Theorem 3 (`pursuit_velocity_asymptotic`).
+  -- Obtain `ε_asymp > 0` for `δ = h / 1000` from `pursuit_velocity_asymptotic`.
   obtain ⟨ε_asymp, hε_asymp_pos, hε_asymp⟩ := hN₂ N hN2_le (h / 1000) (by positivity)
   let ε₀ : ℝ := min (1 / 10) ε_asymp
   have hε₀_pos : 0 < ε₀ := lt_min (by norm_num) hε_asymp_pos
@@ -506,7 +509,8 @@ lemma build_pursuit_orbit (M : WarpedMetric) (hM : M.warp = gekhtmanWarp) :
       rw [hrew]
       exact mul_neg_of_pos_of_neg (by positivity) (by linarith)
     linarith
-  -- Positive invariance of the strip `0 < x t < ε₀ ∧ phaseA ≤ y t - 1 / x t ≤ phaseB` for all `t ≥ 0`.
+  -- For this initial condition, prove
+  -- `0 < x t < ε₀ ∧ phaseA ≤ y t - 1 / x t ≤ phaseB` for all `t ≥ 0`.
   let Good : ℝ → Prop := fun t =>
     0 < x t ∧ x t < ε₀ ∧ phaseA ≤ y t - 1 / x t ∧ y t - 1 / x t ≤ phaseB
   have hGood_all : ∀ t : ℝ, 0 ≤ t → Good t := by
@@ -844,10 +848,11 @@ lemma build_pursuit_orbit (M : WarpedMetric) (hM : M.warp = gekhtmanWarp) :
     hy_top := hy_top
     hx_zero := hx_zero }⟩
 
-/-- Theorem 4: Existence of a global non-colliding symmetric cyclic geodesic pursuit
-solution on `(T³, M)` (admissible below a global injectivity-radius lower bound
-`r ≤ inj(T³, M)` for all `t ≥ 0`) with segment lengths at least `2π / N`, positive base
-coordinate `x(t) > 0`, `y(t) → +∞`, and `x(t) → 0⁺` as `t → +∞`. -/
+/-- Existence of some `N ≥ 3` and a global symmetric `N`-agent cyclic geodesic pursuit
+solution on `(T³, M)` in which consecutive agents never collide (admissible below a
+shortest-geodesic uniqueness radius `HasInjRadius M r` for all `t ≥ 0`; see the docstring of
+`HasInjRadius`), with segment lengths at least `2π / N`, positive base coordinate `x(t) > 0`,
+`y(t) → +∞`, and `x(t) → 0⁺` as `t → +∞`. -/
 theorem cyclic_pursuit_infinite_winding (M : WarpedMetric) (hM : M.warp = gekhtmanWarp) :
     ∃ (N : ℕ) (hN : 3 ≤ N)
       (x y z : ℝ → ℝ)
@@ -1106,18 +1111,169 @@ lemma isT3Loop_add_int {α : ℝ → T3Point} {k : ℤ × ℤ × ℤ}
       linarith [show 2 * Real.pi * ((-(m : ℝ) - 1) * (k.2.2 : ℝ)) =
         2 * Real.pi * (-(m : ℝ) * (k.2.2 : ℝ)) - 2 * Real.pi * (k.2.2 : ℝ) by ring]
 
-/-! ## Theorem 5: Refutation of Gekhtman's Conjecture 4.1 -/
+/-! ## Piecewise Constant Speed of `pursuitLoop` -/
+
+/-- For any cyclic geodesic pursuit `(agent, seg)` on `(T³, M)` and any time `t ≥ 0`:
+(1) at each parameter joint `j / N`, `pursuitLoop N hN seg t` equals `agent j t`, and
+`seg j t 1` equals the next agent `agent ((j + 1) mod N) t` up to a lattice shift `t3Shift`;
+(2) on each open piece `(j / N, (j + 1) / N)`, `pursuitLoop N hN seg t` has derivative
+`(N : ℝ) • deriv (seg j t) ((N : ℝ) * s - j)` and speed `gNorm` equal to
+`N * curveLength M (seg j t)`;
+(3) if all segment lengths `curveLength M (seg i t)` are equal at time `t`, then that speed
+equals `∑ i : Fin N, curveLength M (seg i t)` on every piece. -/
+theorem pursuitLoop_piecewise_constant_speed
+    (M : WarpedMetric) (N : ℕ) (hN : 0 < N)
+    (agent : Fin N → ℝ → T3Point) (seg : Fin N → ℝ → ℝ → T3Point)
+    (hpursuit : IsCyclicPursuit M N hN agent seg)
+    (t : ℝ) (ht : 0 ≤ t) :
+    (∀ j : Fin N,
+      pursuitLoop N hN seg t ((j.1 : ℝ) / (N : ℝ)) = agent j t ∧
+      ∃ k₀ : ℤ × ℤ × ℤ,
+        seg j t 1 = t3Shift (agent ⟨(j.1 + 1) % N, Nat.mod_lt _ hN⟩ t) k₀) ∧
+    (∀ (j : Fin N) (s : ℝ),
+      (j.1 : ℝ) / (N : ℝ) < s → s < ((j.1 : ℝ) + 1) / (N : ℝ) →
+      HasDerivAt (pursuitLoop N hN seg t)
+        ((N : ℝ) • deriv (seg j t) ((N : ℝ) * s - (j.1 : ℝ))) s ∧
+      gNorm M (pursuitLoop N hN seg t s) (deriv (pursuitLoop N hN seg t) s) =
+        (N : ℝ) * curveLength M (seg j t)) ∧
+    ((∀ i j : Fin N, curveLength M (seg i t) = curveLength M (seg j t)) →
+      ∀ (j : Fin N) (s : ℝ),
+        (j.1 : ℝ) / (N : ℝ) < s → s < ((j.1 : ℝ) + 1) / (N : ℝ) →
+        gNorm M (pursuitLoop N hN seg t s) (deriv (pursuitLoop N hN seg t) s) =
+          ∑ i : Fin N, curveLength M (seg i t)) := by
+  have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hN
+  have hN_ne : (N : ℝ) ≠ 0 := hN_pos.ne'
+  have hseg_geo : ∀ j : Fin N,
+      IsShortestGeodesic M (agent j t)
+        (agent ⟨(j.1 + 1) % N, Nat.mod_lt _ hN⟩ t) (seg j t) :=
+    fun j => (hpursuit.2.1 j t ht).1
+  have hloop_piece : ∀ (j : Fin N) (u : ℝ),
+      (j.1 : ℝ) / (N : ℝ) ≤ u → u < ((j.1 : ℝ) + 1) / (N : ℝ) →
+      pursuitLoop N hN seg t u = seg j t ((N : ℝ) * u - (j.1 : ℝ)) := by
+    intro j u hu_lo hu_hi
+    have hj_lt : j.1 < N := j.2
+    have hu_nn : 0 ≤ u :=
+      le_trans (div_nonneg (Nat.cast_nonneg j.1) hN_pos.le) hu_lo
+    have hj1_nat : j.1 + 1 ≤ N := hj_lt
+    have hj1_le : (j.1 : ℝ) + 1 ≤ (N : ℝ) := by exact_mod_cast hj1_nat
+    have hu_lt1 : u < 1 :=
+      lt_of_lt_of_le hu_hi ((div_le_one hN_pos).mpr hj1_le)
+    have hfl_u : Int.floor u = 0 :=
+      Int.floor_eq_iff.mpr ⟨by simpa using hu_nn, by simpa using hu_lt1⟩
+    have hu₀ : u - (Int.floor u : ℝ) = u := by
+      rw [hfl_u, Int.cast_zero, sub_zero]
+    have hNu_lo : (j.1 : ℝ) ≤ (N : ℝ) * u := by
+      have h1 := mul_le_mul_of_nonneg_left hu_lo hN_pos.le
+      rwa [mul_div_cancel₀ _ hN_ne] at h1
+    have hNu_hi : (N : ℝ) * u < (j.1 : ℝ) + 1 := by
+      have h1 := mul_lt_mul_of_pos_left hu_hi hN_pos
+      rwa [mul_div_cancel₀ _ hN_ne] at h1
+    have hfl_Nu : Nat.floor ((N : ℝ) * u) = j.1 := by
+      have hm_le : (Nat.floor ((N : ℝ) * u) : ℝ) ≤ (N : ℝ) * u :=
+        Nat.floor_le (mul_nonneg hN_pos.le hu_nn)
+      have hm_lt : (N : ℝ) * u < (Nat.floor ((N : ℝ) * u) : ℝ) + 1 :=
+        Nat.lt_floor_add_one ((N : ℝ) * u)
+      have h1 : (Nat.floor ((N : ℝ) * u) : ℝ) < (j.1 : ℝ) + 1 := by linarith
+      have h2 : (j.1 : ℝ) < (Nat.floor ((N : ℝ) * u) : ℝ) + 1 := by linarith
+      have h1' : Nat.floor ((N : ℝ) * u) < j.1 + 1 := by exact_mod_cast h1
+      have h2' : j.1 < Nat.floor ((N : ℝ) * u) + 1 := by exact_mod_cast h2
+      omega
+    have hjNat :
+        min (N - 1) (Nat.floor ((N : ℝ) * (u - (Int.floor u : ℝ)))) = j.1 := by
+      rw [hu₀, hfl_Nu]
+      exact min_eq_right (by omega)
+    have harg : (N : ℝ) * (u - (Int.floor u : ℝ)) -
+        ((min (N - 1) (Nat.floor ((N : ℝ) * (u - (Int.floor u : ℝ)))) : ℕ) : ℝ) =
+        (N : ℝ) * u - (j.1 : ℝ) := by
+      rw [hjNat, hu₀]
+    unfold pursuitLoop
+    dsimp only
+    rw [harg]
+    refine congrArg (fun i : Fin N => seg i t ((N : ℝ) * u - (j.1 : ℝ))) ?_
+    exact Fin.ext hjNat
+  have hspeed : ∀ (j : Fin N) (s : ℝ),
+      (j.1 : ℝ) / (N : ℝ) < s → s < ((j.1 : ℝ) + 1) / (N : ℝ) →
+      HasDerivAt (pursuitLoop N hN seg t)
+        ((N : ℝ) • deriv (seg j t) ((N : ℝ) * s - (j.1 : ℝ))) s ∧
+      gNorm M (pursuitLoop N hN seg t s) (deriv (pursuitLoop N hN seg t) s) =
+        (N : ℝ) * curveLength M (seg j t) := by
+    intro j s hs_lo hs_hi
+    obtain ⟨hC1, _, _, hcs, _⟩ := hseg_geo j
+    let τ : ℝ := (N : ℝ) * s - (j.1 : ℝ)
+    have hτ_lo : 0 < τ := by
+      have h1 := mul_lt_mul_of_pos_left hs_lo hN_pos
+      rw [mul_div_cancel₀ _ hN_ne] at h1
+      dsimp only [τ]; linarith
+    have hτ_hi : τ < 1 := by
+      have h1 := mul_lt_mul_of_pos_left hs_hi hN_pos
+      rw [mul_div_cancel₀ _ hN_ne] at h1
+      dsimp only [τ]; linarith
+    have hτ_mem : τ ∈ Set.Icc (0 : ℝ) 1 := ⟨hτ_lo.le, hτ_hi.le⟩
+    have haff : HasDerivAt (fun u : ℝ => (N : ℝ) * u - (j.1 : ℝ)) (N : ℝ) s := by
+      have h1 : HasDerivAt (fun u : ℝ => (N : ℝ) * u) ((N : ℝ) * 1) s :=
+        (hasDerivAt_id s).const_mul (N : ℝ)
+      have h2 : HasDerivAt (fun u : ℝ => (N : ℝ) * u - (j.1 : ℝ)) ((N : ℝ) * 1 - 0) s :=
+        h1.sub (hasDerivAt_const s (j.1 : ℝ))
+      exact h2.congr_deriv (by ring)
+    have hcomp : HasDerivAt (fun u : ℝ => seg j t ((N : ℝ) * u - (j.1 : ℝ)))
+        ((N : ℝ) • deriv (seg j t) τ) s :=
+      (hC1.1 τ hτ_mem).scomp s haff
+    have hev : pursuitLoop N hN seg t =ᶠ[𝓝 s]
+        (fun u : ℝ => seg j t ((N : ℝ) * u - (j.1 : ℝ))) :=
+      Filter.mem_of_superset (Ioo_mem_nhds hs_lo hs_hi) fun u hu =>
+        hloop_piece j u hu.1.le hu.2
+    have hderiv : HasDerivAt (pursuitLoop N hN seg t)
+        ((N : ℝ) • deriv (seg j t) τ) s :=
+      hcomp.congr_of_eventuallyEq hev
+    refine ⟨hderiv, ?_⟩
+    rw [hderiv.deriv, hloop_piece j s hs_lo.le hs_hi]
+    change gNorm M (seg j t τ) ((N : ℝ) • deriv (seg j t) τ) =
+      (N : ℝ) * curveLength M (seg j t)
+    have hscale : gNormSq M (seg j t τ) ((N : ℝ) • deriv (seg j t) τ) =
+        (N : ℝ) ^ 2 * gNormSq M (seg j t τ) (deriv (seg j t) τ) := by
+      unfold gNormSq
+      simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+      ring
+    unfold gNorm
+    rw [hscale, Real.sqrt_mul (sq_nonneg (N : ℝ)), Real.sqrt_sq hN_pos.le]
+    change (N : ℝ) * gNorm M (seg j t τ) (deriv (seg j t) τ) =
+      (N : ℝ) * curveLength M (seg j t)
+    rw [hcs τ hτ_mem]
+  refine ⟨?_, hspeed, ?_⟩
+  · intro j
+    obtain ⟨_, hstart, hend, _, _⟩ := hseg_geo j
+    refine ⟨?_, hend⟩
+    have hlt : (j.1 : ℝ) / (N : ℝ) < ((j.1 : ℝ) + 1) / (N : ℝ) := by
+      rw [add_div]
+      linarith [div_pos (zero_lt_one : (0 : ℝ) < 1) hN_pos]
+    rw [hloop_piece j ((j.1 : ℝ) / (N : ℝ)) le_rfl hlt]
+    have h0 : (N : ℝ) * ((j.1 : ℝ) / (N : ℝ)) - (j.1 : ℝ) = 0 := by
+      rw [mul_div_cancel₀ _ hN_ne, sub_self]
+    rw [h0, hstart]
+  · intro heq j s hs_lo hs_hi
+    rw [(hspeed j s hs_lo hs_hi).2]
+    have hsum : ∑ i : Fin N, curveLength M (seg i t) =
+        (N : ℝ) * curveLength M (seg j t) := by
+      calc ∑ i : Fin N, curveLength M (seg i t)
+          = ∑ _i : Fin N, curveLength M (seg j t) :=
+            Finset.sum_congr rfl fun i _ => heq i j
+        _ = (N : ℝ) * curveLength M (seg j t) := by
+            simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    rw [hsum]
+
+/-! ## Refutation of Gekhtman's Conjecture 4.1 (`refutation_gekhtman_conjecture_4_1`) -/
 
 set_option maxHeartbeats 800000 in
-/-- Theorem 5 (Refutation of Gekhtman's Conjecture 4.1 on compact smooth Riemannian
-manifolds): there exists a smooth warped-product 3-torus `(T³, M)`, `N ≥ 3`, and a
-global non-collapsing cyclic geodesic pursuit solution `(agent, seg)` admissible below a
-global injectivity-radius lower bound `r ≤ inj(T³, M)` with equal consecutive segment
-lengths at every `t ≥ 0` (so `pursuitLoop` is literally constant-speed on `ℝ / ℤ`), total
-length at least `2π` for all `t ≥ 0`, uniform subsequential accumulation on the entire
-circle of fiber closed geodesics `s ↦ (0, y*, z* + 2π s)`, and failure to converge modulo
-rotations of the parameter circle to any loop `α` (and in particular to any closed
-geodesic). -/
+/-- Refutation of Gekhtman's Conjecture 4.1 on compact smooth Riemannian manifolds: there exist
+a smooth warped-product 3-torus `(T³, M)`, `N ≥ 3`, and a global non-collapsing cyclic geodesic
+pursuit solution `(agent, seg)` admissible below `HasInjRadius M r` with equal consecutive
+segment lengths at every `t ≥ 0` and sum of the `N` segment lengths at least `2π` (by
+`pursuitLoop_piecewise_constant_speed` in `GekhtmanPursuit/Dynamics.lean`, the pieces join at
+the agents modulo the lattice and `pursuitLoop` runs on each of its `N` parameter pieces at
+one and the same constant speed, the sum of the segment lengths), uniform subsequential
+accumulation on the circle of fiber closed geodesics `s ↦ (0, y*, z* + 2π s)`, and failure to
+converge modulo rotations of the parameter circle to any loop `α` (and in particular to any
+closed geodesic). -/
 theorem refutation_gekhtman_conjecture_4_1 :
     ∃ (M : WarpedMetric) (N : ℕ) (hN : 3 ≤ N)
       (agent : Fin N → ℝ → T3Point) (seg : Fin N → ℝ → ℝ → T3Point),
@@ -1136,7 +1292,7 @@ theorem refutation_gekhtman_conjecture_4_1 :
   have hNpos : 0 < W.N := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) W.hN3
   let h : ℝ := 2 * Real.pi / (W.N : ℝ)
   let agent : Fin W.N → ℝ → T3Point := fun i t => (W.x t, W.y t, W.z t + (i.1 : ℝ) * h)
-  -- Subsequential convergence helper (reused both for conjunct 3 and for conjunct 4).
+  -- Subsequential convergence helper (reused both for conjunct 4 and for conjunct 5).
   have hsubseq : ∀ yStar : ℝ, ∃ (seq : ℕ → ℝ) (zStar : ℝ),
       Filter.Tendsto seq Filter.atTop Filter.atTop ∧
       IsClosedGeodesic M (fun s => (0, yStar, zStar + 2 * Real.pi * s)) ∧
@@ -1517,7 +1673,7 @@ theorem refutation_gekhtman_conjecture_4_1 :
         p_loop (0, yStar, zStar + 2 * Real.pi * s) (0, mSeq (φ k), qSeq (φ k))
       simp only [t3Shift, Int.cast_zero, mul_zero, add_zero] at hd
       linarith
-  -- Assemble all five conjuncts of Theorem 5!
+  -- Assemble all five conjuncts of `refutation_gekhtman_conjecture_4_1`.
   refine ⟨M, W.N, W.hN3, agent, W.seg, W.hpursuit, ?_, ?_, hsubseq, ?_⟩
   · -- Conjunct 2: equal segment lengths at every `t ≥ 0` (by `z`-translation symmetry of `geoCurve`).
     intro t _ i j
@@ -1540,7 +1696,7 @@ theorem refutation_gekhtman_conjecture_4_1 :
     have heq : (W.N : ℝ) * (2 * Real.pi / (W.N : ℝ)) = 2 * Real.pi :=
       mul_div_cancel₀ _ (by positivity : (W.N : ℝ) ≠ 0)
     linarith
-  · -- Conjunct 4: no 1-periodic loop `α` on `T³` satisfies `ConvergesModRot`.
+  · -- Conjunct 5: no 1-periodic loop `α` on `T³` satisfies `ConvergesModRot`.
     intro α ⟨k_per, hper⟩ hconv_rot
     obtain ⟨T, hT⟩ := hconv_rot (Real.pi / 8) (by positivity)
     obtain ⟨seq0, z0, hseq0_top, _, hseq0_conv⟩ := hsubseq 0

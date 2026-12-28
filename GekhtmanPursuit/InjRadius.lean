@@ -22,14 +22,14 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.MonotoneContinuity
 
 /-!
-# Positive Global Injectivity Radius for Smooth Warped Metrics on `T³`
+# Positive Shortest-Geodesic Uniqueness Radius for Smooth Warped Metrics on `T³`
 
 Generalizes the Dirichlet Green's-operator geodesic BVP of `GeodesicBVP.lean` to arbitrary
 close endpoint pairs `p = (b₀, z₀)` and `q' = (b₁, z₀ + Δz)` with signed fiber increment
 `Δz ∈ ℝ`, proving global existence, energy minimization, and strict uniqueness of the
 minimizing constant-speed geodesic segment on `(T³, M)` whenever `t3Dist M p q < r`.
-Exports `exists_hasInjRadius`, certifying a strictly positive global injectivity-radius
-lower bound `r ≤ inj(T³, M)` (`HasInjRadius M r`) for every `MetricBounds M`.
+Exports `exists_hasInjRadius`, certifying a positive shortest-geodesic uniqueness radius
+(`HasInjRadius M r`; see the docstring of `HasInjRadius`) for every `MetricBounds M`.
 -/
 
 @[expose] public section
@@ -190,7 +190,8 @@ private lemma hasDerivAt_warp_comp_gen (M : WarpedMetric) {p : ℝ → BasePoint
     ring
   rwa [hdecomp] at hc
 
-/-- Base path joining `b₀` to `b₁` with continuous displacement `u : LoopSpace`. -/
+/-- Affine interpolation plus a continuous displacement `u : LoopSpace`.
+It joins `b₀` to `b₁` when the endpoint displacements vanish. -/
 noncomputable def evalPathGen (b₀ b₁ : BasePoint) (u : LoopSpace) (t : ℝ) : BasePoint :=
   ((1 - t) * b₀.1 + t * b₁.1 + (u (clamp01 t)).1,
    (1 - t) * b₀.2 + t * b₁.2 + (u (clamp01 t)).2)
@@ -230,7 +231,8 @@ lemma continuous_bvpAccelGen (M : WarpedMetric) (b₀ b₁ : BasePoint) (Δz : �
   refine ((continuous_const.mul (continuous_fst.comp hg)).div (ha.pow 3) hane).prodMk ?_
   exact (continuous_const.mul (continuous_snd.comp hg)).div (ha.pow 3) hane
 
-/-- General-endpoint Dirichlet Green's contraction operator on `LoopSpace`. -/
+/-- General-endpoint Dirichlet Green’s operator on `LoopSpace`,
+contractive under the smallness hypothesis of `bvpOpGen_contractingWith`. -/
 noncomputable def bvpOpGen (M : WarpedMetric) (b₀ b₁ : BasePoint) (Δz : ℝ)
     (u : LoopSpace) : LoopSpace where
   toFun s := greenOp (bvpAccelGen M b₀ b₁ Δz u) s.1
@@ -548,7 +550,7 @@ lemma bvpFixedGen_eq {M : WarpedMetric} (B : MetricBounds M)
     bvpOpGen M b₀ b₁ Δz (bvpFixedGen B b₀ b₁ hsmall) = bvpFixedGen B b₀ b₁ hsmall :=
   (bvpOpGen_contractingWith B b₀ b₁ hsmall).fixedPoint_isFixedPt
 
-/-- General-endpoint `C²` geodesic curve from `(b₀, z₀)` to `(b₁, z₀ + Δz)`. -/
+/-- General-endpoint `C¹` geodesic curve from `(b₀, z₀)` to `(b₁, z₀ + Δz)`. -/
 noncomputable def geoCurveGen {M : WarpedMetric} (B : MetricBounds M)
     (b₀ b₁ : BasePoint) (z₀ : ℝ) {Δz : ℝ} (hsmall : Δz ^ 2 * B.Kbvp ≤ 1 / 2) (s : ℝ) : T3Point :=
   let u := bvpFixedGen B b₀ b₁ hsmall
@@ -748,8 +750,9 @@ lemma curveLength_geoCurveGen_sq {M : WarpedMetric} (B : MetricBounds M)
   simp
 
 set_option maxHeartbeats 800000 in
-/-- Strict global energy minimization of `geoCurveGen` in the `(0, 0, 0)` homotopy class for
-arbitrary `(b₀, b₁)` and signed `Δz`. -/
+/-- Same-lift energy lower bound for `geoCurveGen` with a quadratic penalty
+on the difference of the base velocities, for arbitrary base endpoints and signed `Δz`
+satisfying `hsmall` and `hconv`. -/
 lemma curveEnergy_ge_geoCurveGen {M : WarpedMetric} (B : MetricBounds M)
     (b₀ b₁ : BasePoint) (z₀ : ℝ) {Δz : ℝ}
     (hsmall : Δz ^ 2 * B.Kbvp ≤ 1 / 2)
@@ -1274,9 +1277,9 @@ lemma curveEnergy_ge_geoCurveGen {M : WarpedMetric} (B : MetricBounds M)
   linarith only [hfiber_CS, hfiber_γ, hinv_conv, hibp, hg_diff_bound, hpoinc_mul, hbase_diff, hEη_split, hEγ_split]
 
 set_option maxHeartbeats 800000 in
-/-- Global length minimization of `geoCurveGen` among all `C¹` curves and strict uniqueness among
-constant-speed minimizers on `[0, 1]` on `(T³, M)` from `(b₀, z₀)` to `(b₁, z₀ + Δz)` whenever a
-`(0, 0, 0)`-class `C¹` curve of length `< r ≤ π` exists. -/
+/-- Global length minimization of `geoCurveGen` among `C¹` curves and strict uniqueness among
+constant-speed minimizers from `(b₀, z₀)` to `(b₁, z₀ + Δz)` under the two smallness conditions
+on `Δz` (`hsmall`, `hconv`) and a `(0, 0, 0)`-class `C¹` curve of length `< r ≤ π`. -/
 lemma geoCurveGen_isUniqueShortestGeodesic {M : WarpedMetric} (B : MetricBounds M)
     {r : ℝ} (hr_pi : r ≤ Real.pi)
     (b₀ b₁ : BasePoint) (z₀ : ℝ) {Δz : ℝ}
@@ -1727,10 +1730,11 @@ lemma geoCurveGen_isUniqueShortestGeodesic {M : WarpedMetric} (B : MetricBounds 
   · exact (hbase_eq s hs).2
   · linarith
 
-/-! ## Positive Global Injectivity Radius `exists_hasInjRadius` -/
+/-! ## Positive Shortest-Geodesic Uniqueness Radius `exists_hasInjRadius` -/
 
-/-- Every smooth warped metric `M` on `T³` satisfying `MetricBounds M` admits a strictly
-positive global injectivity-radius lower bound `r ≤ inj(T³, M)` (`HasInjRadius M r`). -/
+/-- Every smooth warped metric `M` on `T³` satisfying `MetricBounds M` admits a positive
+shortest-geodesic uniqueness radius (`HasInjRadius M r`; see the docstring of
+`HasInjRadius`). -/
 theorem exists_hasInjRadius {M : WarpedMetric} (B : MetricBounds M) :
     ∃ r : ℝ, HasInjRadius M r := by
   let K₂ : ℝ := B.Amax ^ 4 * (12 * B.M1 ^ 2 + 4 * B.M2)

@@ -118,4 +118,5 @@
 'GekhtmanPursuit.t3Dist_le_of_t3Shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GekhtmanPursuit.distS1_le_t3Dist' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GekhtmanPursuit.isT3Loop_add_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GekhtmanPursuit.pursuitLoop_piecewise_constant_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GekhtmanPursuit.refutation_gekhtman_conjecture_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
