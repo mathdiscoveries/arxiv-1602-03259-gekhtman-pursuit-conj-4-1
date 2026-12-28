@@ -27,6 +27,11 @@ lake env lean GekhtmanPursuit/Sanity.lean
 
 - Dmitri Gekhtman, *Cyclic Pursuit on Compact Manifolds*, `arXiv:1602.03259v5` (§4, eqs. (2)–(3), and Conjecture 4.1) and *Pacific Journal of Mathematics* **289** (2017), no. 1, 153–168, DOI `10.2140/pjm.2017.289.153`.
 - Brian White, *Nonunique tangent maps at isolated singularities of harmonic maps*, *Bull. Amer. Math. Soc. (N.S.)* **26** (1992), no. 1, 125–130, `arXiv:math/9201270` (Theorem 2: a warped metric $dx^2+dy^2+(2-V)dz^2$ with flat potential $V=-\exp(-1/y^2)\sin(x+1/y)$ gives a continuum of limits; geometric precedent for the flat spiral mechanism used here).
+- Johan Markdahl, "Synchronization on Riemannian manifolds: Multiply connected implies multistable" ([arXiv:1906.07452](https://arxiv.org/abs/1906.07452)).
+- Shrey Aryan, Tang-Kai Lee, "Non-uniqueness of geodesic limits and a question of Grayson and Gage" ([arXiv:2608.04855](https://arxiv.org/abs/2608.04855)).
+- Aprameya Girish Hebbar, Guanhua Shao, Qi Sun, "Immortal Curve Shortening Flow on Analytic Surfaces" ([arXiv:2609.10197](https://arxiv.org/abs/2609.10197)).
+- Ruiwu Niu, "When Does Loop Topology Determine Synchronization?" ([arXiv:2612.23868](https://arxiv.org/abs/2612.23868)).
+- R. L. Bishop, *Decomposition of cut loci*, *Proc. Amer. Math. Soc.* **65** (1977), no. 1, 133–136, DOI `10.1090/s0002-9939-1977-0478066-x`. The paper applies Bishop’s density of ordinary cut points outside Lean to deduce `r ≤ inj(T³, M)` from `HasInjRadius M r`. The theorem is used as quoted in Mitrea, Remark 2.9. Of the original article only the Crossref abstract was read.
 
 ## Scope & Disclosure
 

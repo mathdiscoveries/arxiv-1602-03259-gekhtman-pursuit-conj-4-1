@@ -51,6 +51,54 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Bull. Amer. Math. Soc. (N.S.) 26 (1992), no. 1, 125-130; arXiv:math/9201270, Theorem 2. Background: a smooth warped metric built from the flat spiral potential V = -exp(-1/y^2) sin(x + 1/y) gives nonunique tangent maps; the counterexample torus uses a spiral of the same shape in a different problem."
+  - title: "Synchronization on Riemannian manifolds: Multiply connected implies multistable"
+    authors:
+      - "Johan Markdahl"
+    id: "arXiv:1906.07452"
+    type: paper
+    location: "https://arxiv.org/abs/1906.07452"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Non-uniqueness of geodesic limits and a question of Grayson and Gage"
+    authors:
+      - "Shrey Aryan"
+      - "Tang-Kai Lee"
+    id: "arXiv:2608.04855"
+    type: paper
+    location: "https://arxiv.org/abs/2608.04855"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Immortal Curve Shortening Flow on Analytic Surfaces"
+    authors:
+      - "Aprameya Girish Hebbar"
+      - "Guanhua Shao"
+      - "Qi Sun"
+    id: "arXiv:2609.10197"
+    type: paper
+    location: "https://arxiv.org/abs/2609.10197"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "When Does Loop Topology Determine Synchronization?"
+    authors:
+      - "Ruiwu Niu"
+    id: "arXiv:2612.23868"
+    type: paper
+    location: "https://arxiv.org/abs/2612.23868"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Decomposition of cut loci"
+    authors:
+      - "R. L. Bishop"
+    id: "https://doi.org/10.1090/s0002-9939-1977-0478066-x"
+    type: paper
+    location: "https://doi.org/10.1090/s0002-9939-1977-0478066-x"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Proc. Amer. Math. Soc. 65 (1977), no. 1, 133–136. Claim 6 of GekhtmanPursuit/fidelity.json applies Bishop's density of ordinary cut points outside Lean to deduce r ≤ inj(T³, M) from HasInjRadius M r, the uniqueness condition used in refutation_gekhtman_conjecture_4_1. The theorem is used as quoted in Mitrea, Remark 2.9. The original article was not read, only its Crossref abstract."
 
 related_formalizations: []
 
