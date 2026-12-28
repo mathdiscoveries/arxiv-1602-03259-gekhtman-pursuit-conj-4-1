@@ -964,7 +964,7 @@
       "path": "GekhtmanPursuit/fidelity.json",
       "source_sha256": "3d9dd730acd63b4ba46d0f55b0237b145488005a78942550b05309da4bd8a21b",
       "source_lines": 187,
-      "reader_sha256": "316168bfe2f6518a4d70193c5f039e09ada6ce99405dce5d4c3a1767a55d793e",
+      "reader_sha256": "bd11b4d25eb16b05c307138b1117d517f61341c79345fc2bdf78bac809f6cadd",
       "reader_lines": 169,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
